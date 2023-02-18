@@ -1,6 +1,6 @@
 {
-	"name": "",
-	"version": "2.1.0",
+	"name": "chronos-pages",
+	"version": "1.0.0",
 	"scripts": {
 		"dev": "astro dev",
 		"start": "astro dev",
