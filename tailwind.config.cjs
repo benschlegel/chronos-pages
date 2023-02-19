@@ -21,6 +21,11 @@ module.exports = {
     // Uncomment the following extend
     // if existing Tailwind color palette will be used
 
+    extend: {
+      textUnderlineOffset: {
+        6: '6px',
+      }
+    },
     // extend: {
     textColor: {
       skin: {
