@@ -46,17 +46,17 @@ const { activeNav } = Astro.props;
         </button>
         <ul id="menu-items" class="display-none sm:flex">
           <li>
-            <a href="/posts" class={activeNav === "posts" ? "active" : ""}>
+            <a href="/posts" class={activeNav === "posts" ? "active" : "hover-underline-animation"}>
               Commands
             </a>
           </li>
           <li>
-            <a href="/tags" class={activeNav === "tags" ? "active" : ""}>
+            <a href="/tags" class={activeNav === "tags" ? "active" : "hover-underline-animation"}>
               Docs
             </a>
           </li>
           <li>
-            <a href="/about" class={activeNav === "about" ? "active" : ""}>
+            <a href="/about" class={activeNav === "about" ? "active" : "hover-underline-animation"}>
               About
             </a>
           </li>
@@ -106,6 +106,7 @@ const { activeNav } = Astro.props;
 </header>
 
 <style>
+
   #skip-to-content {
     @apply absolute -top-full left-16 z-50 bg-skin-accent py-2 px-3 text-skin-inverted transition-all focus:top-4;
   }
@@ -138,7 +139,10 @@ const { activeNav } = Astro.props;
     @apply col-span-2 flex items-center justify-center;
   }
   nav ul li a {
-    @apply w-full px-4 py-3 text-center font-medium hover:text-skin-accent sm:my-0 sm:px-2 sm:py-1;
+    @apply w-full px-4 py-3 text-center font-medium sm:my-0 sm:px-2 sm:py-1;
+    /* hover:text-skin-accent
+      add this back to change text color on hover
+      */
   }
   nav ul li:nth-child(4) a {
     @apply w-auto;
@@ -146,6 +150,31 @@ const { activeNav } = Astro.props;
   nav ul li:nth-child(4),
   nav ul li:nth-child(5) {
     @apply col-span-1;
+  }
+
+  /* hover animation */
+  .hover-underline-animation {
+  display: inline-block;
+  position: relative;
+  color: theme(textColor.skin.base);
+}
+
+  .hover-underline-animation::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: theme(textColor.skin.accent);;
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+  }
+
+  .hover-underline-animation:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
   }
   nav a.active {
     @apply underline decoration-2 underline-offset-6;
