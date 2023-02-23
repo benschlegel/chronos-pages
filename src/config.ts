@@ -5,7 +5,7 @@ export const SITE = {
   author: "Ben Schlegel",
   desc: "A user friendly discord bot that let's you set reminders via natural language parsing.",
   title: "Chronos",
-  ogImage: "astropaper-og.jpg",
+  ogImage: "chronos_logo_min.png",
   lightAndDarkMode: true,
   postPerPage: 3,
 };
