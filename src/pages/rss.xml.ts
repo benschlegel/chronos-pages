@@ -9,6 +9,7 @@ export async function get() {
     title: SITE.title,
     description: SITE.desc,
     site: SITE.website,
+    stylesheet: '/rss/styles.xsl',
     items: posts.map(({ data }) => ({
       link: `posts/${slugify(data)}`,
       title: data.title,
