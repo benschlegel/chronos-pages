@@ -7,7 +7,7 @@ export const SITE = {
   title: "Chronos",
   ogImage: "chronos_logo_min.png",
   lightAndDarkMode: true,
-  postPerPage: 3,
+  postPerPage: 4,
 };
 
 export const LOGO_IMAGE = {
