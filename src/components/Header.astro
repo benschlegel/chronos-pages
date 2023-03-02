@@ -31,7 +31,7 @@ const { activeNav } = Astro.props;
           )
         }
       </a> -->
-      <a href="/">
+      <a href="/" class="highlight-color-none">
         <svg class="chronos-svg" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560.11 87.89">
           <defs>
             <style>
@@ -163,6 +163,13 @@ const { activeNav } = Astro.props;
 
   .chronos-svg {
     transform: scale(1200%) translateX(45%);
+    user-select: none;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .highlight-color-none {
+    -webkit-tap-highlight-color: transparent;
   }
 
   #Hour {
