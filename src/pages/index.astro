@@ -54,16 +54,17 @@ const socialCount = SOCIALS.filter(social => social.active).length;
       </p>
       {
         // only display if at least one social link is enabled
-        socialCount > 0 && (
+         (
           <div class="social-wrapper">
-            <div class="social-links">Social Links:</div>
+            <div class="social-links">Links:</div>
             <Socials />
           </div>
         )
       }
     </section>
 
-    <Hr />
+    <div style="margin-top: 1rem"/>
+    <Hr/>
 
     {
       featuredPosts.length > 0 && (
