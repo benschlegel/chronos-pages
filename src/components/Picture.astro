@@ -1,0 +1,50 @@
+---
+import { Picture } from "astro-imagetools/components";
+const { height, width, path } = Astro.props;
+---
+
+<div class="custom-img">
+<Picture
+  src={path}
+  alt="A landscape image"
+  placeholder="dominantColor"
+  height={height}
+  width={width}
+  position="center"
+  fadeInTransition={{
+    delay: "0s",
+    duration: "0.5s",
+    timingFunction: "ease-in",
+  }}
+  attributes={{
+    link: {
+      fetchpriority: "high"
+    }
+  }}
+  loading="eager"
+  flatten={true}
+  quality={80}
+  formatOptions={{
+    jpg: {
+      quality: 80,
+    },
+    png: {
+      quality: 80,
+    },
+    webp: {
+      quality: 92,
+    },
+    avif: {
+      quality: 78,
+    }
+
+  }}
+  />
+</div>
+
+<style>
+  .margin {
+    margin-top: 10em!important;
+    margin-bottom: 10em!important;
+  }
+</style>
