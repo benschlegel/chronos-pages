@@ -65,9 +65,9 @@
     prose-ul:overflow-x-clip prose-ul:!text-skin-base prose-li:marker:!text-skin-accent
     prose-table:text-skin-base prose-th:border
     prose-th:border-skin-line prose-td:border
-    prose-td:border-skin-line prose-img:mx-auto
+    /* prose-td:border-skin-line prose-img:mx-auto
     prose-img:!mt-2 prose-img:border-2
-    prose-img:border-skin-line prose-hr:!border-skin-line;
+    prose-img:border-skin-line prose-hr:!border-skin-line; */
   }
   .prose a {
     @apply hover:!text-skin-accent;
@@ -127,4 +127,17 @@
   .focus-outline {
     @apply outline-2 outline-offset-1 outline-skin-fill focus-visible:no-underline focus-visible:outline-dashed;
   }
+}
+
+img {
+  margin: 0 !important;
+  box-shadow: 0px 10px 15px 17px rgba(0,0,0,0.1);
+}
+
+.custom-img {
+  margin-top: 3em;
+  margin-bottom: 3em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

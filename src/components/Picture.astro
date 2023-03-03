@@ -1,0 +1,22 @@
+---
+import { Picture } from "astro-imagetools/components";
+const { height, width, path } = Astro.props;
+---
+
+<div class="custom-img">
+<Picture
+  src={path}
+  alt="A landscape image"
+  placeholder="dominantColor"
+  height={height}
+  width={width}
+  position="center"
+  />
+</div>
+
+<style>
+  .margin {
+    margin-top: 10em!important;
+    margin-bottom: 10em!important;
+  }
+</style>
