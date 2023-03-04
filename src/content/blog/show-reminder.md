@@ -1,6 +1,6 @@
 ---
 author: Ben Schlegel
-title: 'show-reminder'
+title: '/show-reminder'
 postSlug: show-reminder
 featured: true
 draft: false
