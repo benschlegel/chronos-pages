@@ -1,7 +1,7 @@
 ---
 author: Ben Schlegel
-title: list-reminders
-postSlug: adding-new-posts-in-astropaper-theme
+title: 'list-reminders'
+postSlug: list-reminders
 featured: true
 draft: false
 tags:
@@ -15,7 +15,11 @@ Here are some rules/recommendations, tips & ticks for creating new posts in Astr
 
 ## Table of contents
 
-## Frontmatter
+## Usage
+
+```yaml
+/list-reminders <test>
+```
 
 Frontmatter is the main place to store some important information about the post (article). Frontmatter lies at the top of the article and is written in YAML format. Read more about frontmatter and its usage in [astro documentation](https://docs.astro.build/en/guides/markdown-content/).
 

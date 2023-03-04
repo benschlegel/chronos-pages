@@ -9,58 +9,74 @@ import Card from "@components/Card";
 import Socials from "@components/Socials.astro";
 import getSortedPosts from "@utils/getSortedPosts";
 import slugify from "@utils/slugify";
-import { SOCIALS } from "@config";
 
 const posts = await getCollection("blog");
 
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-
-const socialCount = SOCIALS.filter(social => social.active).length;
 ---
 
 <Layout>
   <Header />
   <main id="main-content">
     <section id="hero">
-      <h1>Easy reminders</h1>
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="rss-link"
-        aria-label="rss feed"
-        title="RSS Feed"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="rss-icon"
-          ><path
-            d="M19 20.001C19 11.729 12.271 5 4 5v2c7.168 0 13 5.832 13 13.001h2z"
-          ></path><path
-            d="M12 20.001h2C14 14.486 9.514 10 4 10v2c4.411 0 8 3.589 8 8.001z"
-          ></path><circle cx="6" cy="18" r="2"></circle>
-        </svg>
-      </a>
-
-      <p>
-        A user friendly discord bot that let's you set reminders via natural language parsing.
-      </p>
-      <p>
-        Read the docs or check
-        <LinkButton
-          className="hover:text-skin-accent underline underline-offset-4 decoration-dashed"
-          href="https://github.com/satnaing/astro-paper#readme"
+      <div class="overflow-hidden">
+        <h1 class="drop-in">Easy reminders</h1>
+        <a
+          target="_blank"
+          href="/rss.xml"
+          class="rss-link drop-in"
+          aria-label="rss feed"
+          title="RSS Feed"
         >
-          getting-started
-        </LinkButton> for more info.
-      </p>
-      {
-        // only display if at least one social link is enabled
-         (
-          <div class="social-wrapper">
-            <div class="social-links">Links:</div>
-            <Socials />
+          <svg xmlns="http://www.w3.org/2000/svg" class="rss-icon drop-in"
+            ><path
+              d="M19 20.001C19 11.729 12.271 5 4 5v2c7.168 0 13 5.832 13 13.001h2z"
+            ></path><path
+              d="M12 20.001h2C14 14.486 9.514 10 4 10v2c4.411 0 8 3.589 8 8.001z"
+            ></path><circle cx="6" cy="18" r="2"></circle>
+          </svg>
+        </a>
+      </div>
+
+      <div class="overflow-hidden">
+        <div class="drop-in-2">
+          <p>
+            A user friendly discord bot that let's you set reminders via natural language parsing.
+          </p>
+          <p>
+            Read the docs or check
+            <LinkButton
+              className="hover:text-skin-accent underline underline-offset-4 decoration-dashed"
+              href="https://github.com/satnaing/astro-paper#readme"
+            >
+              getting-started
+            </LinkButton> for more info.
+          </p>
+        {
+          // only display if at least one social link is enabled
+          (
+            <div class="overflow-hidden">
+              <div class="flex-row drop-in-3">
+                <div class="social-wrapper">
+                  <div class="social-links">Links:</div>
+                  <Socials />
+                </div>
+                {
+                  /**
+                  <div class="flex-row gap">
+                    <a class="accent-button" target="_blank" href="/rss.xml">See features</a>
+                    <a class="primary-button" target="_blank" href="/rss.xml">Add to Discord</a>
+                  </div>
+
+                  */
+                }
+              </div>
           </div>
-        )
-      }
+          )
+        }
+        </div>
+      </div>
     </section>
 
     <div style="margin-top: 1rem"/>
@@ -140,6 +156,10 @@ const socialCount = SOCIALS.filter(social => social.active).length;
   }
   .social-links {
     @apply mr-2 mb-1 whitespace-nowrap sm:mb-0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
   }
 
   /* ===== Featured & Recent Posts Sections ===== */
@@ -154,4 +174,64 @@ const socialCount = SOCIALS.filter(social => social.active).length;
   .all-posts-btn-wrapper {
     @apply my-8 text-center;
   }
+  .primary-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 8rem;
+    height: 3rem;
+    background-color: theme(textColor.skin.accent);
+    /* color: rgb(246, 238, 225); */
+    color: theme(textColor.skin.inverted);
+    border-radius: 0.6rem;
+    font-size: 0.8rem;
+  }
+  .accent-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 8rem;
+    height: 3rem;
+    background-color: theme(textColor.skin.base);
+    color: theme(textColor.skin.inverted);
+    border-radius: 0.6rem;
+    font-size: 0.8rem;
+  }
+  .gap {
+    gap: 1rem;
+  }
+  .flex-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  /* animation class and keyframes */
+  .overflow-hidden {
+  overflow: hidden;
+  }
+
+  .drop-in {
+  animation: drop-in 1s ease 200ms backwards;
+  }
+
+  .drop-in-2 {
+  animation: drop-in 1200ms ease 500ms backwards;
+  }
+
+  .drop-in-3 {
+  animation: drop-in 1200ms ease 750ms backwards;
+  }
+
+  @keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0px);
+  }
+  }
+
 </style>
