@@ -85,8 +85,8 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
     {
       featuredPosts.length > 0 && (
         <>
-          <section id="featured">
-            <h2>Commands</h2>
+          <section id="documentation">
+            <h2>Docs</h2>
             <ul>
               {featuredPosts.map(({ data }) => (
                 <Card
@@ -96,19 +96,54 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
                 />
               ))}
             </ul>
+            <div class="all-posts-btn-wrapper">
+            <LinkButton href="/commands">
+              Documentation
+              <svg xmlns="http://www.w3.org/2000/svg"
+                ><path
+                  d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
+                ></path>
+              </svg>
+            </LinkButton>
+          </div>
           </section>
           <Hr />
         </>
       )
     }
 
-    <section id="recent-posts">
-      <h2>Recent Posts</h2>
+    <section id="commands">
+      <h2>Commands</h2>
+      <ul>
+        {featuredPosts.map(({ data }) => (
+          <Card
+            href={`/posts/${slugify(data)}`}
+            frontmatter={data}
+            secHeading={false}
+          />
+        ))}
+      </ul>
+      <div class="all-posts-btn-wrapper">
+      <LinkButton href="/commands">
+        All Commands
+        <svg xmlns="http://www.w3.org/2000/svg"
+          ><path
+            d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
+          ></path>
+        </svg>
+      </LinkButton>
+    </div>
+    </section>
+
+    <Hr/>
+
+    <section id="changelog">
+      <h2>Changelog</h2>
       <ul>
         {
           sortedPosts.map(
             ({ data }, index) =>
-              index < 4 && (
+              index < 3 && (
                 <Card
                   href={`/posts/${slugify(data)}`}
                   frontmatter={data}
@@ -119,8 +154,8 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
         }
       </ul>
       <div class="all-posts-btn-wrapper">
-        <LinkButton href="/posts">
-          All Posts
+        <LinkButton href="/changelog">
+          Full changelog
           <svg xmlns="http://www.w3.org/2000/svg"
             ><path
               d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
@@ -163,12 +198,14 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
   }
 
   /* ===== Featured & Recent Posts Sections ===== */
-  #featured,
-  #recent-posts {
+  #documentation,
+  #changelog,
+  #commands {
     @apply pt-12 pb-6;
   }
-  #featured h2,
-  #recent-posts h2 {
+  #documentation h2,
+  #changelog h2,
+  #commands h2 {
     @apply text-2xl font-semibold tracking-wide;
   }
   .all-posts-btn-wrapper {
