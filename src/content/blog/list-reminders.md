@@ -1,7 +1,7 @@
 ---
 author: Ben Schlegel
-title: list-reminders
-postSlug: adding-new-posts-in-astropaper-theme
+title: '/list-reminders'
+postSlug: list-reminders
 featured: true
 draft: false
 tags:

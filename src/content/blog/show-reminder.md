@@ -1,7 +1,7 @@
 ---
 author: Ben Schlegel
-title: show-reminder
-postSlug: how-to-configure-astropaper-theme
+title: '/show-reminder'
+postSlug: show-reminder
 featured: true
 draft: false
 tags:
