@@ -55,9 +55,12 @@ const socialCount = SOCIALS.filter(social => social.active).length;
       {
         // only display if at least one social link is enabled
          (
-          <div class="social-wrapper">
-            <div class="social-links">Links:</div>
-            <Socials />
+          <div class="flex-row">
+            <div class="social-wrapper">
+              <div class="social-links">Links:</div>
+              <Socials />
+            </div>
+            <a class="accent-button" target="_blank" href="/rss.xml">Add to Discord</a>
           </div>
         )
       }
@@ -136,7 +139,7 @@ const socialCount = SOCIALS.filter(social => social.active).length;
     @apply my-2;
   }
   .social-wrapper {
-    @apply mt-4 flex flex-col sm:flex-row sm:items-center;
+    @apply mt-4 flex flex-col sm:flex-row sm:items-center justify-center items-center;
   }
   .social-links {
     @apply mr-2 mb-1 whitespace-nowrap sm:mb-0;
@@ -153,5 +156,23 @@ const socialCount = SOCIALS.filter(social => social.active).length;
   }
   .all-posts-btn-wrapper {
     @apply my-8 text-center;
+  }
+  .accent-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 8rem;
+    height: 3rem;
+    /* background-color: theme(textColor.skin.base);
+    color: theme(textColor.skin.accent); */
+    background-color: theme(textColor.skin.accent);
+    color: theme(textColor.skin.base);
+    border-radius: 0.6rem;
+    font-size: 0.8rem;
+  }
+  .flex-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
   }
 </style>
