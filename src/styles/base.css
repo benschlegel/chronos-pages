@@ -83,6 +83,7 @@
   }
   .prose details {
     @apply inline-block cursor-pointer select-none text-skin-base;
+    -webkit-tap-highlight-color: transparent;
   }
   .prose summary {
     @apply focus-outline;

@@ -31,7 +31,7 @@ const { activeNav } = Astro.props;
           )
         }
       </a> -->
-      <a href="/" class="highlight-color-none" aria-label="home">
+      <a href="/" class="highlight-color-none" style="display: block; width: 29.5rem" aria-label="home">
         <svg class="chronos-svg" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560.11 87.89">
           <defs>
             <style>
@@ -146,7 +146,7 @@ const { activeNav } = Astro.props;
     @apply mx-auto flex max-w-3xl flex-col items-center justify-between sm:flex-row;
   }
   .top-nav-wrap {
-    @apply relative flex w-full items-start justify-between p-4 sm:items-center sm:py-8;
+    @apply relative flex w-full items-start justify-between p-4 pt-6 pb-5 sm:items-center sm:pb-8 sm:pt-8;
   }
   .logo {
     @apply absolute py-1 text-xl font-semibold sm:static sm:text-2xl;
