@@ -1,6 +1,6 @@
 ---
 author: Ben Schlegel
-title: '/list-reminders'
+title: 'list-reminders'
 postSlug: list-reminders
 featured: true
 draft: false
