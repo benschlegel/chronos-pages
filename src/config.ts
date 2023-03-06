@@ -45,7 +45,7 @@ export const SOCIALS: SocialObjects = [
   {
     name: "Mail",
     href: "mailto:contact@bschlegel.com",
-    linkTitle: `Send an email to ${SITE.title}`,
+    linkTitle: `Send an email to me`,
     active: true,
   },
   {
