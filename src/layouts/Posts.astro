@@ -12,13 +12,14 @@ import type { CollectionEntry } from "astro:content";
 export interface Props {
   pageNum: number;
   totalPages: number;
-  posts: CollectionEntry<"blog">[] | CollectionEntry<"docs">[] | CollectionEntry<"changelog">[];
+  posts: CollectionEntry<"commands">[] | CollectionEntry<"docs">[] | CollectionEntry<"changelog">[];
   title: string;
   activeNav?: activeNavType;
+  href?: string;
   pageDesc?: string;
 }
 
-const { pageNum, totalPages, posts, activeNav, title, pageDesc } = Astro.props;
+const { pageNum, totalPages, posts, activeNav, title, pageDesc, href } = Astro.props;
 
 const prev = pageNum > 1 ? "" : "disabled";
 const next = pageNum < totalPages ? "" : "disabled";
@@ -30,7 +31,7 @@ const next = pageNum < totalPages ? "" : "disabled";
     <ul>
       {
         posts.map(({ data }) => (
-          <Card href={`/${activeNav}/${slugify(data)}`} frontmatter={data} />
+          <Card href={`/${href ? href : activeNav}/${slugify(data)}`} frontmatter={data} />
         ))
       }
     </ul>

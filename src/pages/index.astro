@@ -7,15 +7,14 @@ import LinkButton from "@components/LinkButton.astro";
 import Hr from "@components/Hr.astro";
 import Card from "@components/Card";
 import Socials from "@components/Socials.astro";
-import getSortedPosts from "@utils/getSortedPosts";
 import slugify from "@utils/slugify";
 
-const posts = await getCollection("blog");
+const commandPosts = await getCollection("commands");
 const docsPosts = await getCollection("docs");
 const changelogPosts = await getCollection("changelog");
 
-const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
+// const sortedPosts = getSortedPosts(commandPosts);
+const featuredCommandPosts = commandPosts.filter(({ data }) => data.featured);
 const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
 ---
 
@@ -76,7 +75,7 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
     <Hr/>
 
     {
-      featuredPosts.length > 0 && (
+      featuredCommandPosts.length > 0 && (
         <>
           <section id="documentation">
             <h2>Docs</h2>
@@ -108,16 +107,16 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
     <section id="commands">
       <h2>Commands</h2>
       <ul>
-        {featuredPosts.map(({ data }) => (
+        {featuredCommandPosts.map(({ data }) => (
           <Card
-            href={`/commands/${slugify(data)}`}
+            href={`/docs/commands/${slugify(data)}`}
             frontmatter={data}
             secHeading={false}
           />
         ))}
       </ul>
       <div class="all-posts-btn-wrapper">
-      <LinkButton href="/commands">
+      <LinkButton href="/docs/commands">
         All Commands
         <svg xmlns="http://www.w3.org/2000/svg"
           ><path
