@@ -11,36 +11,35 @@ import getSortedPosts from "@utils/getSortedPosts";
 import slugify from "@utils/slugify";
 
 const posts = await getCollection("blog");
+const docsPosts = await getCollection("docs");
 
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
+const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
 ---
 
 <Layout>
   <Header />
   <main id="main-content">
     <section id="hero">
-      <div class="overflow-hidden">
-        <h1 class="drop-in">Easy reminders</h1>
-        <a
-          target="_blank"
-          href="/rss.xml"
-          class="rss-link drop-in"
-          aria-label="rss feed"
-          title="RSS Feed"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class="rss-icon drop-in"
-            ><path
-              d="M19 20.001C19 11.729 12.271 5 4 5v2c7.168 0 13 5.832 13 13.001h2z"
-            ></path><path
-              d="M12 20.001h2C14 14.486 9.514 10 4 10v2c4.411 0 8 3.589 8 8.001z"
-            ></path><circle cx="6" cy="18" r="2"></circle>
-          </svg>
-        </a>
-      </div>
+      <h1>Easy reminders</h1>
+      <a
+        target="_blank"
+        href="/rss.xml"
+        class="rss-link"
+        aria-label="rss feed"
+        title="RSS Feed"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="rss-icon"
+          ><path
+            d="M19 20.001C19 11.729 12.271 5 4 5v2c7.168 0 13 5.832 13 13.001h2z"
+          ></path><path
+            d="M12 20.001h2C14 14.486 9.514 10 4 10v2c4.411 0 8 3.589 8 8.001z"
+          ></path><circle cx="6" cy="18" r="2"></circle>
+        </svg>
+      </a>
 
-      <div class="overflow-hidden">
-        <div class="drop-in-2">
+
           <p>
             A user friendly discord bot that let's you set reminders via natural language parsing.
           </p>
@@ -56,27 +55,20 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
         {
           // only display if at least one social link is enabled
           (
-            <div class="overflow-hidden">
-              <div class="flex-row drop-in-3">
-                <div class="social-wrapper">
-                  <div class="social-links">Links:</div>
-                  <Socials />
-                </div>
-                {
-                  /**
-                  <div class="flex-row gap">
-                    <a class="accent-button" target="_blank" href="/rss.xml">See features</a>
-                    <a class="primary-button" target="_blank" href="/rss.xml">Add to Discord</a>
-                  </div>
-
-                  */
-                }
+            <div class="flex-row mt-8">
+              <div class="social-wrapper">
+                <div class="social-links">Links:</div>
+                <Socials />
               </div>
-          </div>
+
+              <div class="flex-row gap">
+                <a class="accent button" target="_blank" href="/rss.xml">See features</a>
+                <a class="primary button" target="_blank" href="https://discord.com/api/oauth2/authorize?client_id=1073523890439073852&permissions=2147494976&scope=bot%20applications.commands">Add to Discord</a>
+              </div>
+
+            </div>
           )
         }
-        </div>
-      </div>
     </section>
 
     <div style="margin-top: 1rem"/>
@@ -88,7 +80,7 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
           <section id="documentation">
             <h2>Docs</h2>
             <ul>
-              {featuredPosts.map(({ data }) => (
+              {featuredDocsPosts.map(({ data }) => (
                 <Card
                   href={`/posts/${slugify(data)}`}
                   frontmatter={data}
@@ -97,7 +89,7 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
               ))}
             </ul>
             <div class="all-posts-btn-wrapper">
-            <LinkButton href="/commands">
+            <LinkButton href="/docs">
               Documentation
               <svg xmlns="http://www.w3.org/2000/svg"
                 ><path
@@ -187,7 +179,7 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
     @apply my-2;
   }
   .social-wrapper {
-    @apply mt-4 flex flex-col sm:flex-row sm:items-center;
+    @apply flex w-full flex-row items-center sm:w-auto sm:flex-row sm:items-center;
   }
   .social-links {
     @apply mr-2 mb-1 whitespace-nowrap sm:mb-0;
@@ -211,41 +203,84 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
   .all-posts-btn-wrapper {
     @apply my-8 text-center;
   }
-  .primary-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 8rem;
-    height: 3rem;
-    background-color: theme(textColor.skin.accent);
-    /* color: rgb(246, 238, 225); */
-    color: theme(textColor.skin.inverted);
-    border-radius: 0.6rem;
-    font-size: 0.8rem;
+
+  .primary {
+    transition-property: background-color, color;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+    color: theme(textColor.skin.accent);
+    border-color: theme(textColor.skin.accent);
+    background-color: inherit;
   }
-  .accent-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 8rem;
-    height: 3rem;
+
+  .primary:hover {
+    transition-property: background-color, color;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+    background-color: theme(textColor.skin.accent);
+    color: theme(textColor.skin.inverted);
+  }
+
+  .accent {
+    transition-property: background-color, color;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+    color: theme(textColor.skin.base);
+    border-color: theme(textColor.skin.base);
+    background-color: inherit;
+  }
+
+  .accent:hover {
+    transition-property: background-color, color;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
     background-color: theme(textColor.skin.base);
     color: theme(textColor.skin.inverted);
-    border-radius: 0.6rem;
-    font-size: 0.8rem;
   }
+
+  .button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-width: 2px;
+    border-radius: 0.6rem;
+    font-size: 1rem;
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .gap {
     gap: 1rem;
   }
+
   .flex-row {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    align-items: center;
+  }
+
+  @media(max-width: 675px) {
+    .flex-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .social-wrapper {
+      flex-direction: row;
+      margin-bottom: 1rem;
+    }
+  }
+
+  .flex-row-5 {
+    @apply flex-row sm:flex-col
   }
 
   /* animation class and keyframes */
   .overflow-hidden {
-  overflow: hidden;
+    overflow: hidden;
   }
 
   .drop-in {
@@ -261,14 +296,14 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
   }
 
   @keyframes drop-in {
-  from {
-    opacity: 0;
-    transform: translateY(-100px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(0px);
-  }
+    from {
+      opacity: 0;
+      transform: translateY(-100px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0px);
+    }
   }
 
 </style>

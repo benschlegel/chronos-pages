@@ -3,7 +3,7 @@ import { Picture } from "astro-imagetools/components";
 const { height, width, path } = Astro.props;
 ---
 
-<div class="custom-img">
+<div class="custom-img-div">
 <Picture
   src={path}
   alt="A landscape image"
@@ -11,14 +11,18 @@ const { height, width, path } = Astro.props;
   height={height}
   width={width}
   position="center"
+  class="test"
   fadeInTransition={{
     delay: "0s",
-    duration: "0.5s",
+    duration: "0s",
     timingFunction: "ease-in",
   }}
   attributes={{
     link: {
       fetchpriority: "high"
+    },
+    class: {
+      class: "rounded"
     }
   }}
   loading="eager"
@@ -46,5 +50,8 @@ const { height, width, path } = Astro.props;
   .margin {
     margin-top: 10em!important;
     margin-bottom: 10em!important;
+  }
+  .rounded {
+    border-radius: 0.8rem!important;
   }
 </style>

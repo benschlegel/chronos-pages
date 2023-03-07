@@ -45,7 +45,7 @@ export const SOCIALS: SocialObjects = [
   {
     name: "Mail",
     href: "mailto:contact@bschlegel.com",
-    linkTitle: `Send an email to ${SITE.title}`,
+    linkTitle: `Send an email to me`,
     active: true,
   },
   {
@@ -100,7 +100,7 @@ export const SOCIALS: SocialObjects = [
     name: "Discord",
     href: "https://github.com/satnaing/astro-paper",
     linkTitle: `Check out the community server`,
-    active: false,
+    active: true,
   },
   {
     name: "GitLab",
