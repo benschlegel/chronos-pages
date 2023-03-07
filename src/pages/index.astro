@@ -55,7 +55,7 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
         {
           // only display if at least one social link is enabled
           (
-            <div class="flex-row">
+            <div class="flex-row mt-8">
               <div class="social-wrapper">
                 <div class="social-links">Links:</div>
                 <Socials />
@@ -179,7 +179,7 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
     @apply my-2;
   }
   .social-wrapper {
-    @apply mt-4 flex w-full flex-row items-center sm:w-auto sm:flex-row sm:items-center;
+    @apply flex w-full flex-row items-center sm:w-auto sm:flex-row sm:items-center;
   }
   .social-links {
     @apply mr-2 mb-1 whitespace-nowrap sm:mb-0;
@@ -245,9 +245,10 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
     border-width: 2px;
     border-radius: 0.6rem;
     font-size: 1rem;
-    padding: 0.25rem 1rem;
+    padding: 0.6rem 1rem;
     font-weight: 600;
     overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .gap {
@@ -258,16 +259,13 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    align-items: center;
   }
 
   @media(max-width: 675px) {
     .flex-row {
       flex-direction: column;
-    }
-
-    .button {
-      padding-top: 0.5rem;
-      padding-bottom: 0.5rem;
+      align-items: stretch;
     }
 
     .social-wrapper {
@@ -298,14 +296,14 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
   }
 
   @keyframes drop-in {
-  from {
-    opacity: 0;
-    transform: translateY(-100px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(0px);
-  }
+    from {
+      opacity: 0;
+      transform: translateY(-100px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0px);
+    }
   }
 
 </style>
