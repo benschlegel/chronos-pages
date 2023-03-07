@@ -1,16 +1,17 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import Header from "@components/Header.astro";
+import Header, { activeNavType } from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import Tag from "@components/Tag.astro";
 import Datetime from "@components/Datetime";
 import type { CollectionEntry } from "astro:content";
 
 export interface Props {
-  post: CollectionEntry<"blog"> | CollectionEntry<"docs">;
+  post: CollectionEntry<"commands"> | CollectionEntry<"docs"> | CollectionEntry<"changelog">;
+  activeNav?: activeNavType;
 }
 
-const { post } = Astro.props;
+const { post, activeNav } = Astro.props;
 
 const { title, author, description, ogImage, pubDatetime, tags } = post.data;
 
@@ -21,7 +22,7 @@ const ogUrl = new URL(ogImage ? ogImage : `${title}.svg`, Astro.url.origin)
 ---
 
 <Layout title={title} author={author} description={description} ogImage={ogUrl}>
-  <Header />
+  <Header activeNav={activeNav}/>
   <div class="mx-auto flex w-full max-w-3xl justify-start px-2">
     <button
       class="focus-outline mt-8 mb-2 flex hover:opacity-75"

@@ -6,7 +6,7 @@ import getPageNumbers from "@utils/getPageNumbers";
 
 import { getCollection } from "astro:content";
 
-const posts = await getCollection("docs");
+const posts = await getCollection("changelog");
 
 const sortedPosts = getSortedPosts(posts);
 
@@ -15,4 +15,4 @@ const totalPages = getPageNumbers(sortedPosts.length);
 const paginatedPosts = sortedPosts.slice(0, SITE.postPerPage);
 ---
 
-<Posts posts={paginatedPosts} pageNum={1} totalPages={totalPages.length} />
+<Posts posts={paginatedPosts} pageNum={1} totalPages={totalPages.length} activeNav="changelog" title="Changelog" pageDesc="See what new features and changes Chronos got."/>

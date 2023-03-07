@@ -47,12 +47,14 @@ const paginatedPosts = sortedPosts.slice(startPost, lastPost);
 
 {
   post ? (
-    <PostDetails post={post} />
+    <PostDetails post={post} activeNav="docs"/>
   ) : (
     <Posts
       posts={paginatedPosts}
       pageNum={currentPage}
       totalPages={totalPages.length}
+      title="Docs"
+      activeNav="docs"
     />
   )
 }
