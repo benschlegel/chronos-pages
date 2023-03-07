@@ -98,7 +98,7 @@ export const SOCIALS: SocialObjects = [
   },
   {
     name: "Discord",
-    href: "https://github.com/satnaing/astro-paper",
+    href: "https://discord.gg/UrR82XDA",
     linkTitle: `Check out the community server`,
     active: true,
   },
