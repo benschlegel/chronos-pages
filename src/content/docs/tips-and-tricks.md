@@ -1,6 +1,6 @@
 ---
 author: Ben Schlegel
-title: tips-and-tricks
+title: 'Tips and tricks'
 postSlug: tips-and-tricks
 featured: true
 ogImage: ""

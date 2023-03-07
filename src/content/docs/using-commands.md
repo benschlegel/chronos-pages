@@ -1,6 +1,6 @@
 ---
 author: Ben Schlegel
-title: using-commands
+title: 'Using commands'
 postSlug: using-commands
 featured: true
 ogImage: ""
