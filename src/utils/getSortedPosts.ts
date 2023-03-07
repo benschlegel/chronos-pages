@@ -1,6 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 
-const getSortedPosts = (posts: CollectionEntry<"blog">[] | CollectionEntry<"docs">[]): CollectionEntry<"blog">[] | CollectionEntry<"docs">[] =>
+const getSortedPosts = (posts: CollectionEntry<"blog">[] | CollectionEntry<"docs">[] | CollectionEntry<"changelog">[]): CollectionEntry<"blog">[] | CollectionEntry<"docs">[] | CollectionEntry<"changelog">[] =>
   posts
     .filter(({ data }) => !data.draft)
     .sort(

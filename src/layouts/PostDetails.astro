@@ -7,7 +7,7 @@ import Datetime from "@components/Datetime";
 import type { CollectionEntry } from "astro:content";
 
 export interface Props {
-  post: CollectionEntry<"blog"> | CollectionEntry<"docs">;
+  post: CollectionEntry<"blog"> | CollectionEntry<"docs"> | CollectionEntry<"changelog">;
 }
 
 const { post } = Astro.props;

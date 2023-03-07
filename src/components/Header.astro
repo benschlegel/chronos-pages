@@ -6,8 +6,14 @@ import LinkButton from "./LinkButton.astro";
 // import logoPNG from "/assets/logo.png";
 // import logoSVG from "/assets/logo.svg";
 
+/**
+ * Also used for routing. E.g. posts with `activeNavType` "docs" link to `/docs/{slug}`
+ * Has to be correctly linked in Header as
+ */
+export type activeNavType = "changelog" | "docs" | "tags" | "about" | "search" | undefined;
+
 export interface Props {
-  activeNav?: "posts" | "tags" | "about" | "search";
+  activeNav?: activeNavType;
 }
 
 const { activeNav } = Astro.props;
@@ -78,12 +84,12 @@ const { activeNav } = Astro.props;
         </button>
         <ul id="menu-items" class="display-none sm:flex">
           <li>
-            <a href="/posts" class={activeNav === "posts" ? "active" : "hover-underline-animation"}>
+            <a href="/docs" class={activeNav === "docs" ? "active" : "hover-underline-animation"}>
               Docs
             </a>
           </li>
           <li>
-            <a href="/tags" class={activeNav === "tags" ? "active" : "hover-underline-animation"}>
+            <a href="/changelog" class={activeNav === "changelog" ? "active" : "hover-underline-animation"}>
               Changelog
             </a>
           </li>
