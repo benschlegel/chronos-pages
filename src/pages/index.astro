@@ -21,24 +21,28 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
   <Header />
   <main id="main-content">
     <section id="hero">
-      <h1>Easy reminders</h1>
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="rss-link"
-        aria-label="rss feed"
-        title="RSS Feed"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="rss-icon"
-          ><path
-            d="M19 20.001C19 11.729 12.271 5 4 5v2c7.168 0 13 5.832 13 13.001h2z"
-          ></path><path
-            d="M12 20.001h2C14 14.486 9.514 10 4 10v2c4.411 0 8 3.589 8 8.001z"
-          ></path><circle cx="6" cy="18" r="2"></circle>
-        </svg>
-      </a>
-
-
+      <div class="overflow-hidden">
+        <div class="drop-in">
+          <h1>Easy reminders</h1>
+          <a
+            target="_blank"
+            href="/rss.xml"
+            class="rss-link"
+            aria-label="rss feed"
+            title="RSS Feed"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="rss-icon"
+              ><path
+                d="M19 20.001C19 11.729 12.271 5 4 5v2c7.168 0 13 5.832 13 13.001h2z"
+              ></path><path
+                d="M12 20.001h2C14 14.486 9.514 10 4 10v2c4.411 0 8 3.589 8 8.001z"
+              ></path><circle cx="6" cy="18" r="2"></circle>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="overflow-hidden">
+        <div class="drop-in-2">
           <p>
             A user friendly discord bot that let's you set reminders via natural language parsing.
           </p>
@@ -68,6 +72,8 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
             </div>
           )
         }
+        </div>
+      </div>
     </section>
 
     <Hr/>
@@ -200,7 +206,7 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
   }
 
   .drop-in-2 {
-  animation: drop-in 1200ms ease 500ms backwards;
+  animation: drop-in 1100ms ease 600ms backwards;
   }
 
   .drop-in-3 {
