@@ -31,12 +31,14 @@ const { sectionName, redirectHref, redirectName, posts } = Astro.props;
         </ul>
         <div class="all-posts-btn-wrapper">
           <LinkButton href={`${redirectHref}/`}>
-            {redirectName ? redirectName : sectionName}
-            <svg xmlns="http://www.w3.org/2000/svg"
-              ><path
-                d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
-              ></path>
-            </svg>
+            <div class=" hover-scale-svg flex-row">
+              <p class="hover-underline-animation">{redirectName ? redirectName : sectionName}</p>
+              <svg xmlns="http://www.w3.org/2000/svg"
+                ><path
+                  d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
+                ></path>
+              </svg>
+            </div>
           </LinkButton>
         </div>
         </section>
@@ -48,7 +50,7 @@ const { sectionName, redirectHref, redirectName, posts } = Astro.props;
 <style>
 /* ===== Featured & Recent Posts Sections ===== */
 .section {
-  @apply pt-12 pb-6;
+  @apply pt-12 pb-2;
 }
 .section h2 {
   @apply text-2xl font-semibold tracking-wide;
@@ -59,4 +61,46 @@ const { sectionName, redirectHref, redirectName, posts } = Astro.props;
 .all-posts-btn-wrapper {
   @apply my-8 text-center;
 }
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+/* hover animation */
+.hover-underline-animation {
+  display: inline-block;
+  position: relative;
+  color: theme(textColor.skin.base);
+}
+
+.hover-underline-animation::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: theme(textColor.skin.accent);;
+  transform-origin: bottom right;
+  transition: transform 0.25s ease-out;
+}
+
+.hover-underline-animation:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+.hover-scale-svg svg {
+  transition: all 200ms;
+  transform: scale(1);
+}
+
+.hover-scale-svg:hover svg {
+  transform: scale(1.25) translateX(4px) translateY(0.02rem);
+}
+
 </style>
