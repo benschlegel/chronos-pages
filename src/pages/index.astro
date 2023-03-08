@@ -5,9 +5,8 @@ import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import LinkButton from "@components/LinkButton.astro";
 import Hr from "@components/Hr.astro";
-import Card from "@components/Card";
 import Socials from "@components/Socials.astro";
-import slugify from "@utils/slugify";
+import PreviewSection from "@components/PreviewSection.astro";
 
 const commandPosts = await getCollection("commands");
 const docsPosts = await getCollection("docs");
@@ -71,91 +70,14 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
         }
     </section>
 
-    <div style="margin-top: 1rem"/>
     <Hr/>
 
-    {
-      featuredCommandPosts.length > 0 && (
-        <>
-          <section id="documentation">
-            <h2>Docs</h2>
-            <ul>
-              {featuredDocsPosts.map(({ data }) => (
-                <Card
-                  href={`/docs/${slugify(data)}`}
-                  frontmatter={data}
-                  secHeading={false}
-                />
-              ))}
-            </ul>
-            <div class="all-posts-btn-wrapper">
-            <LinkButton href="/docs">
-              Documentation
-              <svg xmlns="http://www.w3.org/2000/svg"
-                ><path
-                  d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
-                ></path>
-              </svg>
-            </LinkButton>
-          </div>
-          </section>
-          <Hr />
-        </>
-      )
-    }
 
-    <section id="commands">
-      <h2>Commands</h2>
-      <ul>
-        {featuredCommandPosts.map(({ data }) => (
-          <Card
-            href={`/docs/commands/${slugify(data)}`}
-            frontmatter={data}
-            secHeading={false}
-          />
-        ))}
-      </ul>
-      <div class="all-posts-btn-wrapper">
-      <LinkButton href="/docs/commands">
-        All Commands
-        <svg xmlns="http://www.w3.org/2000/svg"
-          ><path
-            d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
-          ></path>
-        </svg>
-      </LinkButton>
-    </div>
-    </section>
+    <PreviewSection posts={featuredDocsPosts} redirectHref="/docs" sectionName="Docs" redirectName="Documentation" />
 
-    <Hr/>
+    <PreviewSection posts={featuredCommandPosts} redirectHref="/docs/commands" sectionName="Commands" redirectName="All Commands" />
 
-    <section id="changelog">
-      <h2>Changelog</h2>
-      <ul>
-        {
-          changelogPosts.map(
-            ({ data }, index) =>
-              index < 3 && (
-                <Card
-                  href={`/changelog/${slugify(data)}`}
-                  frontmatter={data}
-                  secHeading={false}
-                />
-              )
-          )
-        }
-      </ul>
-      <div class="all-posts-btn-wrapper">
-        <LinkButton href="/changelog">
-          Full changelog
-          <svg xmlns="http://www.w3.org/2000/svg"
-            ><path
-              d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
-            ></path>
-          </svg>
-        </LinkButton>
-      </div>
-    </section>
+    <PreviewSection posts={changelogPosts} redirectHref="/changelog" sectionName="Changelog" redirectName="Full Changelog" />
   </main>
 
   <Footer />
@@ -165,6 +87,7 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
   /* ===== Hero Section ===== */
   #hero {
     @apply pt-8 pb-6;
+    margin-bottom: 1rem;
   }
   #hero h1 {
     @apply my-4 inline-block text-3xl font-bold sm:my-8 sm:text-5xl;
@@ -189,17 +112,6 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
     align-self: center;
   }
 
-  /* ===== Featured & Recent Posts Sections ===== */
-  #documentation,
-  #changelog,
-  #commands {
-    @apply pt-12 pb-6;
-  }
-  #documentation h2,
-  #changelog h2,
-  #commands h2 {
-    @apply text-2xl font-semibold tracking-wide;
-  }
   .all-posts-btn-wrapper {
     @apply my-8 text-center;
   }
