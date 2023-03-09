@@ -5,9 +5,8 @@ import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import LinkButton from "@components/LinkButton.astro";
 import Hr from "@components/Hr.astro";
-import Card from "@components/Card";
 import Socials from "@components/Socials.astro";
-import slugify from "@utils/slugify";
+import PreviewSection from "@components/PreviewSection.astro";
 
 const commandPosts = await getCollection("commands");
 const docsPosts = await getCollection("docs");
@@ -22,24 +21,28 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
   <Header />
   <main id="main-content">
     <section id="hero">
-      <h1>Easy reminders</h1>
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="rss-link"
-        aria-label="rss feed"
-        title="RSS Feed"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="rss-icon"
-          ><path
-            d="M19 20.001C19 11.729 12.271 5 4 5v2c7.168 0 13 5.832 13 13.001h2z"
-          ></path><path
-            d="M12 20.001h2C14 14.486 9.514 10 4 10v2c4.411 0 8 3.589 8 8.001z"
-          ></path><circle cx="6" cy="18" r="2"></circle>
-        </svg>
-      </a>
-
-
+      <div class="overflow-hidden">
+        <div class="drop-in">
+          <h1>Easy reminders</h1>
+          <a
+            target="_blank"
+            href="/rss.xml"
+            class="rss-link"
+            aria-label="rss feed"
+            title="RSS Feed"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="rss-icon"
+              ><path
+                d="M19 20.001C19 11.729 12.271 5 4 5v2c7.168 0 13 5.832 13 13.001h2z"
+              ></path><path
+                d="M12 20.001h2C14 14.486 9.514 10 4 10v2c4.411 0 8 3.589 8 8.001z"
+              ></path><circle cx="6" cy="18" r="2"></circle>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="overflow-hidden">
+        <div class="drop-in-2">
           <p>
             A user friendly discord bot that let's you set reminders via natural language parsing.
           </p>
@@ -69,93 +72,18 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
             </div>
           )
         }
-    </section>
-
-    <div style="margin-top: 1rem"/>
-    <Hr/>
-
-    {
-      featuredCommandPosts.length > 0 && (
-        <>
-          <section id="documentation">
-            <h2>Docs</h2>
-            <ul>
-              {featuredDocsPosts.map(({ data }) => (
-                <Card
-                  href={`/docs/${slugify(data)}`}
-                  frontmatter={data}
-                  secHeading={false}
-                />
-              ))}
-            </ul>
-            <div class="all-posts-btn-wrapper">
-            <LinkButton href="/docs">
-              Documentation
-              <svg xmlns="http://www.w3.org/2000/svg"
-                ><path
-                  d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
-                ></path>
-              </svg>
-            </LinkButton>
-          </div>
-          </section>
-          <Hr />
-        </>
-      )
-    }
-
-    <section id="commands">
-      <h2>Commands</h2>
-      <ul>
-        {featuredCommandPosts.map(({ data }) => (
-          <Card
-            href={`/docs/commands/${slugify(data)}`}
-            frontmatter={data}
-            secHeading={false}
-          />
-        ))}
-      </ul>
-      <div class="all-posts-btn-wrapper">
-      <LinkButton href="/docs/commands">
-        All Commands
-        <svg xmlns="http://www.w3.org/2000/svg"
-          ><path
-            d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
-          ></path>
-        </svg>
-      </LinkButton>
-    </div>
-    </section>
-
-    <Hr/>
-
-    <section id="changelog">
-      <h2>Changelog</h2>
-      <ul>
-        {
-          changelogPosts.map(
-            ({ data }, index) =>
-              index < 3 && (
-                <Card
-                  href={`/changelog/${slugify(data)}`}
-                  frontmatter={data}
-                  secHeading={false}
-                />
-              )
-          )
-        }
-      </ul>
-      <div class="all-posts-btn-wrapper">
-        <LinkButton href="/changelog">
-          Full changelog
-          <svg xmlns="http://www.w3.org/2000/svg"
-            ><path
-              d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
-            ></path>
-          </svg>
-        </LinkButton>
+        </div>
       </div>
     </section>
+
+    <Hr/>
+
+
+    <PreviewSection posts={featuredDocsPosts} redirectHref="/docs" sectionName="Docs" redirectName="Documentation" />
+
+    <PreviewSection posts={featuredCommandPosts} redirectHref="/docs/commands" sectionName="Commands" redirectName="All Commands" />
+
+    <PreviewSection posts={changelogPosts} redirectHref="/changelog" sectionName="Changelog" redirectName="Full Changelog" />
   </main>
 
   <Footer />
@@ -165,6 +93,7 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
   /* ===== Hero Section ===== */
   #hero {
     @apply pt-8 pb-6;
+    margin-bottom: 1rem;
   }
   #hero h1 {
     @apply my-4 inline-block text-3xl font-bold sm:my-8 sm:text-5xl;
@@ -189,17 +118,6 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
     align-self: center;
   }
 
-  /* ===== Featured & Recent Posts Sections ===== */
-  #documentation,
-  #changelog,
-  #commands {
-    @apply pt-12 pb-6;
-  }
-  #documentation h2,
-  #changelog h2,
-  #commands h2 {
-    @apply text-2xl font-semibold tracking-wide;
-  }
   .all-posts-btn-wrapper {
     @apply my-8 text-center;
   }
@@ -288,7 +206,7 @@ const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
   }
 
   .drop-in-2 {
-  animation: drop-in 1200ms ease 500ms backwards;
+  animation: drop-in 1100ms ease 600ms backwards;
   }
 
   .drop-in-3 {
