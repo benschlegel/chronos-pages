@@ -7,6 +7,8 @@ import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
 import { astroImageTools } from "astro-imagetools";
 
+import compress from "astro-compress";
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://chronos.bschlegel.com/",
@@ -14,7 +16,8 @@ export default defineConfig({
     config: {
       applyBaseStyles: false
     }
-  }), react(), mdx(), sitemap(), astroImageTools],
+  }), react(), mdx(), sitemap(), astroImageTools, compress(),
+  ],
   markdown: {
     remarkPlugins: [remarkToc, [remarkCollapse, {
       test: "Table of contents"
