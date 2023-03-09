@@ -1,8 +1,16 @@
 ---
+import type { Attributes } from "astro-imagetools";
 import { Picture } from "astro-imagetools/components";
 const { height, width, path } = Astro.props;
 
 // TODO: add props for fetchPriority and loading=eagr
+
+export interface Props {
+  attributes?: Omit<Attributes, "container"> | undefined;
+  loading?: "eager" | "lazy" | "auto" | null | undefined;
+}
+
+const { attributes,loading } = Astro.props;
 ---
 
 <div class="custom-img-div">
@@ -13,21 +21,13 @@ const { height, width, path } = Astro.props;
   height={height}
   width={width}
   position="center"
-  class="test"
   fadeInTransition={{
     delay: "0s",
     duration: "0s",
     timingFunction: "ease-in",
   }}
-  attributes={{
-    link: {
-      fetchpriority: "high"
-    },
-    class: {
-      class: "rounded"
-    }
-  }}
-  loading="eager"
+  attributes={attributes}
+  loading={loading}
   flatten={true}
   quality={80}
   formatOptions={{
@@ -52,8 +52,5 @@ const { height, width, path } = Astro.props;
   .margin {
     margin-top: 10em!important;
     margin-bottom: 10em!important;
-  }
-  .rounded {
-    border-radius: 0.8rem!important;
   }
 </style>
