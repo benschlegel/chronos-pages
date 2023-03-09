@@ -50,7 +50,7 @@ const { sectionName, redirectHref, redirectName, posts } = Astro.props;
 <style>
 /* ===== Featured & Recent Posts Sections ===== */
 .section {
-  @apply pt-12 pb-2;
+  @apply pt-12;
 }
 .section h2 {
   @apply text-2xl font-semibold tracking-wide;
@@ -59,7 +59,7 @@ const { sectionName, redirectHref, redirectName, posts } = Astro.props;
   @apply my-2;
 }
 .all-posts-btn-wrapper {
-  @apply my-8 text-center;
+  @apply mt-6 mb-10 text-center;
 }
 
 .flex-row {
@@ -74,6 +74,12 @@ const { sectionName, redirectHref, redirectName, posts } = Astro.props;
   display: inline-block;
   position: relative;
   color: theme(textColor.skin.base);
+  margin-right: 0.35rem;
+
+}
+
+.hover-underline-animation p {
+  margin-right: 2.25rem;
 }
 
 .hover-underline-animation::after {
@@ -82,7 +88,7 @@ const { sectionName, redirectHref, redirectName, posts } = Astro.props;
   width: 100%;
   transform: scaleX(0);
   height: 2px;
-  bottom: 0;
+  top: 1.55rem;
   left: 0;
   background-color: theme(textColor.skin.accent);;
   transform-origin: bottom right;
@@ -100,7 +106,7 @@ const { sectionName, redirectHref, redirectName, posts } = Astro.props;
 }
 
 .hover-scale-svg:hover svg {
-  transform: scale(1.25) translateX(4px) translateY(0.02rem);
+  transform: scale(1.175) translateX(3px) translateY(0.02rem);
 }
 
 </style>
