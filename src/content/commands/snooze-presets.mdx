@@ -1,0 +1,43 @@
+---
+title: /snooze-presets
+description: Replaces the snooze buttons on your reminders with your own.
+order: 7
+tags: [settings, snooze]
+---
+
+import DiscordPreview from "../../components/DiscordPreview.astro";
+
+## Usage
+
+```txt
+/snooze-presets
+```
+
+Opens a form for up to three buttons. The defaults are _10 min_, _1 hour_ and _1 day_.
+
+<DiscordPreview
+  name="/snooze-presets"
+  look="text"
+  lines={[
+    "✅ Your snooze buttons: <strong>30 min</strong> · <strong>tonight</strong> · <strong>tomorrow morning</strong>",
+  ]}
+  hint="Used for new reminder messages that are only for you."
+/>
+
+## Ideas
+
+| Text               | Snoozes until                   |
+| ------------------ | ------------------------------- |
+| `30 min`           | 30 minutes from now             |
+| `2h45`             | 2 hours and 45 minutes from now |
+| `tonight`          | Today at 22:00                  |
+| `tomorrow morning` | Tomorrow at 8:00                |
+| `monday at 9am`    | The next Monday at 9:00         |
+
+All other [dates](/docs/dates-and-times/) work as well, with up to 30 characters.
+
+## Good to know
+
+- Leave all fields empty to go back to the defaults
+- _Custom..._ is always available as an additional button
+- Your buttons are only used for **your own** new messages. If several people are reminded, everyone sees the defaults

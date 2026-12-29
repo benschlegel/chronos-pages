@@ -1,0 +1,59 @@
+---
+title: /help
+description: An overview of the main features of Chronos, directly in Discord.
+order: 9
+tags: [help]
+---
+
+import DiscordPreview from "../../components/DiscordPreview.astro";
+
+## Usage
+
+```txt
+/help
+```
+
+<DiscordPreview
+  name="/help"
+  title="👋 Hi, I'm Chronos"
+  lines={["Set easy and convenient reminders using natural language."]}
+  sections={[
+    {
+      title: "⏰ Create",
+      lines: [
+        '<span class="mention">/remindme</span> – write your reminder alongside the date:',
+        "<q>water plants tomorrow at 6pm</q>",
+        "<q>standup every weekday at 9:30 until june</q>",
+        "Or right-click a message → Apps → <strong>Remind me about this</strong>, or simply write me a DM.",
+      ],
+    },
+    {
+      title: "🔔 Receive",
+      lines: [
+        "<strong>Snooze</strong> it or press <strong>✓ Done</strong>. Important? Choose <strong>Remind until done</strong> and the reminders keep coming.",
+        "In a channel, others can join with <strong>Remind me as well</strong>.",
+      ],
+    },
+    {
+      title: "📚 Manage",
+      lines: [
+        '<span class="mention">/list-reminders</span> – edit, skip, cancel, or bring back something that\'s done',
+        '<span class="mention">/show-reminder</span> – search for a single reminder',
+        '<span class="mention">/daily-summary enable</span> – what\'s coming up, every day via DM',
+      ],
+    },
+    {
+      title: "⚙️ Make it yours",
+      lines: [
+        '<span class="mention">/timezone</span> – so 9am is your 9am',
+        '<span class="mention">/snooze-presets</span> – your own snooze buttons',
+        '<span class="mention">/server-settings show</span> – for server admins',
+      ],
+    },
+  ]}
+  buttons={[{ label: "📚 All reminders" }]}
+/>
+
+Only you can see the answer. You can also send `help` as a direct message to Chronos.
+
+For everything else, there's this wiki. Start with [Using commands](/docs/using-commands/), or see [Troubleshooting](/docs/troubleshooting/) if something doesn't work.

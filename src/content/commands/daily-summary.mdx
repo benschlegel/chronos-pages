@@ -1,0 +1,55 @@
+---
+title: /daily-summary
+description: Shows upcoming reminders, right now or daily via direct message.
+order: 5
+tags: [settings]
+---
+
+import DiscordPreview from "../../components/DiscordPreview.astro";
+
+## Usage
+
+```txt
+/daily-summary show
+/daily-summary enable [time]
+/daily-summary disable
+```
+
+| Subcommand | What it does                                   |
+| ---------- | ---------------------------------------------- |
+| `show`     | Shows the summary once, only visible to you    |
+| `enable`   | Sends the summary every day via direct message |
+| `disable`  | Stops sending summary                               |
+
+<DiscordPreview
+  name="/daily-summary show"
+  look="embed"
+  title="🗞️ Your daily summary"
+  sections={[
+    {
+      title: "⏳ Next 24 hours",
+      lines: [
+        "09:30 <strong>standup</strong> · 🔁 every weekday",
+        "18:00 <strong>water plants</strong>",
+      ],
+    },
+    {
+      title: "📅 Later this week",
+      lines: ["2 January 2027 11:00 <strong>clean the kitchen</strong>"],
+    },
+  ]}
+  buttons={[{ label: "📚 All reminders" }]}
+/>
+
+## Options
+
+| Option | Required | What it does                                                       |
+| ------ | -------- | ------------------------------------------------------------------ |
+| `time` | No       | When to send the summary, e.g. `7:30` or `8am`. The default is 8am |
+
+## Good to know
+
+- The summary contains the next 24 hours and the rest of the next 7 days, with up to 10 reminders each
+- You won't get a message if nothing is planned for the next 7 days
+- To change the time, use `enable` again
+- The time is in your [timezone](/docs/commands/timezone/) and adapts if you change it

@@ -1,0 +1,53 @@
+---
+title: /show-reminder
+description: Search for a specific reminder by its text, date, or number, with options to view or edit it.
+order: 4
+tags: [reminders]
+---
+
+import DiscordPreview from "../../components/DiscordPreview.astro";
+
+## Usage
+
+```txt
+/show-reminder reminder:<search>
+```
+
+Start typing and choose one of the suggestions. Only you can see the result.
+
+<DiscordPreview
+  name="/show-reminder"
+  command="plants"
+  title="⏳ water plants"
+  lines={[
+    "📅 Tomorrow at 18:00 · in a day",
+    "📬 Via DM",
+    '👥 <span class="mention">@you</span>',
+  ]}
+  buttons={[
+    { label: "✏️ Edit" },
+    { label: "📢 Send in channel instead" },
+    { label: "🔔 Remind until done" },
+    { label: "✕ Cancel reminder", style: "danger" },
+    { label: "📚 All reminders" },
+  ]}
+/>
+
+## Options
+
+| Option     | Required | What it does                                                                                    |
+| ---------- | -------- | ----------------------------------------------------------------------------------------------- |
+| `reminder` | Yes      | Part of the text, the date or the number in [`/list-reminders`](/docs/commands/list-reminders/) |
+
+## Examples
+
+| Command                   | Result                          |
+| ------------------------- | ------------------------------- |
+| `/show-reminder plants`   | Reminders that contain "plants" |
+| `/show-reminder mar 2027` | Reminders in March 2027         |
+| `/show-reminder 1`        | The next reminder that's due    |
+
+## Good to know
+
+- If you send a text without choosing a suggestion, the first match is opened
+- Finished reminders aren't included. Find them in `/list-reminders` under _Recently done_

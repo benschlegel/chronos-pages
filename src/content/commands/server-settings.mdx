@@ -1,0 +1,51 @@
+---
+title: /server-settings
+description: For server admins to configure how reminders work in a server.
+order: 8
+tags: [settings, servers]
+---
+
+import DiscordPreview from "../../components/DiscordPreview.astro";
+
+## Usage
+
+```txt
+/server-settings show
+/server-settings channel [channel]
+/server-settings role-mentions allowed:<who> [role]
+```
+
+| Subcommand      | What it does                                                     |
+| --------------- | ---------------------------------------------------------------- |
+| `show`          | Shows the current settings                                       |
+| `channel`       | Chooses what channel reminders that are sent out in your server are sent |
+| `role-mentions` | Chooses who can mention roles in reminders                       |
+
+<DiscordPreview
+  name="/server-settings channel"
+  option="channel"
+  command="#reminders"
+  look="text"
+  title="⚙️ Server settings"
+  lines={[
+    '📢 <strong>Channel:</strong> reminders are sent in <span class="mention">#reminders</span>',
+    "🔔 <strong>Role mentions:</strong> members who are allowed to in Discord",
+  ]}
+  hint="Reminders are sent via DM, unless someone chooses to send them in the channel."
+/>
+
+## Options
+
+| Option    | Required | What it does                                                                             |
+| --------- | -------- | ---------------------------------------------------------------------------------------- |
+| `channel` | No       | A text or announcement channel. Leave it empty to send reminders where they were created |
+| `allowed` | Yes      | _Same as in Discord_ (default) or _Nobody_                                               |
+| `role`    | No       | Members with this role can always mention roles, except for `@everyone`                  |
+
+## Good to know
+
+- This command only works in servers that Chronos was added to
+- `role-mentions` always changes both options. Add the `role` again to keep it
+- The channel only affects new reminders
+
+For examples and more background, see [For server admins](/docs/server-admins/).
