@@ -1,18 +1,7 @@
-import { slugifyStr } from "./slugify";
-import type { CollectionEntry } from "astro:content";
+import type { Entry } from "./wiki";
+import { slugifyAll } from "./slugify";
 
-const getUniqueTags = (posts: CollectionEntry<"blog">[]) => {
-  let tags: string[] = [];
-  const filteredPosts = posts.filter(({ data }) => !data.draft);
-  filteredPosts.forEach(post => {
-    tags = [...tags, ...post.data.tags]
-      .map(tag => slugifyStr(tag))
-      .filter(
-        (value: string, index: number, self: string[]) =>
-          self.indexOf(value) === index
-      );
-  });
-  return tags;
-};
+const getUniqueTags = (posts: Entry[]) =>
+  [...new Set(posts.flatMap(({ data }) => slugifyAll(data.tags)))].sort();
 
 export default getUniqueTags;

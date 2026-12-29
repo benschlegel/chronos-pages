@@ -1,139 +1,76 @@
-import satori, { SatoriOptions } from "satori";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import satori from "satori";
+import sharp from "sharp";
 import { SITE } from "@config";
 
-const fetchFonts = async () => {
-  // Regular Font
-  const fontFileRegular = await fetch(
-    "https://www.1001fonts.com/download/font/ibm-plex-mono.regular.ttf"
+const FONT_FOLDER = "node_modules/@fontsource/ibm-plex-mono/files";
+const loadFont = (weight: 400 | 700) =>
+  readFile(
+    path.resolve(FONT_FOLDER, `ibm-plex-mono-latin-${weight}-normal.woff2`)
   );
-  const fontRegular: ArrayBuffer = await fontFileRegular.arrayBuffer();
 
-  // Bold Font
-  const fontFileBold = await fetch(
-    "https://www.1001fonts.com/download/font/ibm-plex-mono.bold.ttf"
-  );
-  const fontBold: ArrayBuffer = await fontFileBold.arrayBuffer();
+const [regular, bold, icon] = await Promise.all([
+  loadFont(400),
+  loadFont(700),
+  readFile("public/chronos-icon.png", "base64"),
+]);
 
-  return { fontRegular, fontBold };
-};
-
-const { fontRegular, fontBold } = await fetchFonts();
-
-const ogImage = (text: string) => {
-  return (
-    <div
-      style={{
-        background: "#fefbfb",
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
+const ogImage = (title: string, description: string) => (
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "space-between",
+      boxSizing: "border-box",
+      width: "100%",
+      height: "100%",
+      padding: "72px 80px",
+      borderBottom: "16px solid #ff6b01",
+      background: "#212737",
+      color: "#eaedf3",
+      fontFamily: "IBM Plex Mono",
+    }}
+  >
+    <div style={{ display: "flex", flexDirection: "column" }}>
+      <div style={{ fontSize: 72, fontWeight: 700, lineHeight: 1.15 }}>
+        {title}
+      </div>
       <div
         style={{
-          position: "absolute",
-          top: "-1px",
-          right: "-1px",
-          border: "4px solid #000",
-          background: "#ecebeb",
-          opacity: "0.9",
-          borderRadius: "4px",
-          display: "flex",
-          justifyContent: "center",
-          margin: "2.5rem",
-          width: "88%",
-          height: "80%",
-        }}
-      />
-
-      <div
-        style={{
-          border: "4px solid #000",
-          background: "#fefbfb",
-          borderRadius: "4px",
-          display: "flex",
-          justifyContent: "center",
-          margin: "2rem",
-          width: "88%",
-          height: "80%",
+          marginTop: 32,
+          color: "#aab2c4",
+          fontSize: 34,
+          lineHeight: 1.45,
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            margin: "20px",
-            width: "90%",
-            height: "90%",
-          }}
-        >
-          <p
-            style={{
-              fontSize: 72,
-              fontWeight: "bold",
-              maxHeight: "84%",
-              overflow: "hidden",
-            }}
-          >
-            {text}
-          </p>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              width: "100%",
-              marginBottom: "8px",
-              fontSize: 28,
-            }}
-          >
-            <span>
-              by{" "}
-              <span
-                style={{
-                  color: "transparent",
-                }}
-              >
-                "
-              </span>
-              <span style={{ overflow: "hidden", fontWeight: "bold" }}>
-                {SITE.author}
-              </span>
-            </span>
-
-            <span style={{ overflow: "hidden", fontWeight: "bold" }}>
-              {SITE.title}
-            </span>
-          </div>
-        </div>
+        {description}
       </div>
     </div>
-  );
-};
+    <div style={{ display: "flex", alignItems: "center", fontSize: 36 }}>
+      <img
+        src={`data:image/png;base64,${icon}`}
+        width={72}
+        height={72}
+        style={{ marginRight: 24 }}
+      />
+      <span style={{ color: "#ff6b01", fontWeight: 700 }}>{SITE.title}</span>
+    </div>
+  </div>
+);
 
-const options: SatoriOptions = {
-  width: 1200,
-  height: 630,
-  embedFont: true,
-  fonts: [
-    {
-      name: "IBM Plex Mono",
-      data: fontRegular,
-      weight: 400,
-      style: "normal",
-    },
-    {
-      name: "IBM Plex Mono",
-      data: fontBold,
-      weight: 600,
-      style: "normal",
-    },
-  ],
-};
-
-const generateOgImage = async (mytext = SITE.title) =>
-  await satori(ogImage(mytext), options);
-
-export default generateOgImage;
+export default async function generateOgImage(
+  title: string,
+  description: string
+) {
+  const svg = await satori(ogImage(title, description), {
+    width: 1200,
+    height: 630,
+    fonts: [
+      { name: "IBM Plex Mono", data: regular, weight: 400, style: "normal" },
+      { name: "IBM Plex Mono", data: bold, weight: 700, style: "normal" },
+    ],
+  });
+  const png = await sharp(Buffer.from(svg)).png().toBuffer();
+  return new Uint8Array(png);
+}

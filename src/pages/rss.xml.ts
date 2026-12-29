@@ -1,20 +1,18 @@
 import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
+import type { APIRoute } from "astro";
 import { SITE } from "@config";
-import slugify from "@utils/slugify";
+import { getChangelog, getHref } from "@utils/wiki";
 
-export async function get() {
-  const posts = await getCollection("blog", ({ data }) => !data.draft);
-  return rss({
-    title: SITE.title,
-    description: SITE.desc,
+export const GET: APIRoute = async () =>
+  rss({
+    title: `${SITE.title} changelog`,
+    description: `New versions of ${SITE.title}, a reminder bot for Discord.`,
     site: SITE.website,
-    stylesheet: '/rss/styles.xsl',
-    items: posts.map(({ data }) => ({
-      link: `posts/${slugify(data)}`,
-      title: data.title,
-      description: data.description,
-      pubDate: data.pubDatetime ? new Date(data.pubDatetime) : new Date(),
+    stylesheet: "/rss/styles.xsl",
+    items: (await getChangelog()).map(entry => ({
+      link: getHref(entry),
+      title: entry.data.title,
+      description: entry.data.description,
+      pubDate: entry.data.pubDatetime,
     })),
   });
-}

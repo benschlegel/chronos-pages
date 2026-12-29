@@ -1,12 +1,11 @@
-import type { CollectionEntry } from "astro:content";
+import type { Entry } from "./wiki";
 
-const getSortedPosts = (posts: CollectionEntry<"commands">[] | CollectionEntry<"docs">[] | CollectionEntry<"changelog">[]): CollectionEntry<"commands">[] | CollectionEntry<"docs">[] | CollectionEntry<"changelog">[] =>
-  posts
+/** Newest first, posts without a date are last */
+const getSortedPosts = <T extends Entry>(posts: T[]): T[] => {
+  const getTime = ({ data }: T) => data.pubDatetime?.getTime() ?? 0;
+  return posts
     .filter(({ data }) => !data.draft)
-    .sort(
-      (a, b) =>
-        Math.floor(new Date(b.data.pubDatetime).getTime() / 1000) -
-        Math.floor(new Date(a.data.pubDatetime).getTime() / 1000)
-    );
+    .sort((a, b) => getTime(b) - getTime(a));
+};
 
 export default getSortedPosts;
