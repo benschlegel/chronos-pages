@@ -10,7 +10,7 @@ import "../styles/base.css";
 import Footer from "@components/Footer.astro";
 import Header, { type activeNavType } from "@components/Header.astro";
 import LinkPreview from "@components/LinkPreview.astro";
-import { SITE } from "@config";
+import { ANALYTICS_SCRIPT, SITE } from "@config";
 
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 
@@ -90,6 +90,24 @@ const socialImageURL = new URL(ogImage, Astro.site);
 
     {googleSiteVerification && (
       <meta name="google-site-verification" content={googleSiteVerification} />
+    )}
+    {import.meta.env.PROD && (
+      <>
+        <script is:inline async src={ANALYTICS_SCRIPT} />
+        <script is:inline>
+          window.plausible =
+            window.plausible ||
+            function (...args) {
+              (plausible.q = plausible.q || []).push(args);
+            };
+          plausible.init =
+            plausible.init ||
+            function (options) {
+              plausible.o = options || {};
+            };
+          plausible.init();
+        </script>
+      </>
     )}
   </head>
   <body>

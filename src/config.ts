@@ -14,6 +14,10 @@ export const SITE = {
 export const INSTALL_URL =
   "https://discord.com/oauth2/authorize?client_id=1585814307365462048";
 
+/** Self-hosted Plausible. The script belongs to this website, its options are changed in the dashboard */
+export const ANALYTICS_SCRIPT =
+  "https://plausible.global.bschlegel.com/js/pa-89czNTbjBIpVglcJtmqGZ.js";
+
 export const SOCIALS: SocialObjects = [
   {
     name: "Github",
