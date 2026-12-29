@@ -1,18 +1,11 @@
 ---
-import { SITE } from "@config";
 import Posts from "@layouts/Posts.astro";
-import getSortedPosts from "@utils/getSortedPosts";
-import getPageNumbers from "@utils/getPageNumbers";
-
-import { getCollection } from "astro:content";
-
-const posts = await getCollection("docs");
-
-const sortedPosts = getSortedPosts(posts);
-
-const totalPages = getPageNumbers(sortedPosts.length);
-
-const paginatedPosts = sortedPosts.slice(0, SITE.postPerPage);
+import { getWikiSections } from "@utils/wiki";
 ---
 
-<Posts posts={paginatedPosts} pageNum={1} totalPages={totalPages.length} activeNav="docs" title="Docs" pageDesc="Documentation for Chronos. Includes usage, useful tips and more."/>
+<Posts
+  pageTitle="Docs"
+  pageDesc="Everything there is to know about Chronos, from your first reminder to hosting your own bot."
+  activeNav="docs"
+  groups={await getWikiSections()}
+/>

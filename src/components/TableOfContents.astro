@@ -1,0 +1,81 @@
+---
+import type { MarkdownHeading } from "astro";
+
+export interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<ul data-toc>
+  {headings.map(({ depth, slug, text }) => (
+    <li class:list={{ nested: depth > 2 }}>
+      <a href={`#${slug}`}>{text}</a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  a {
+    display: block;
+    padding-block: 0.25rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    transition: color 0.15s ease;
+  }
+  a:hover {
+    color: var(--ink);
+  }
+  a[aria-current] {
+    color: var(--accent);
+  }
+  .nested {
+    padding-left: 1rem;
+  }
+</style>
+
+<script>
+  // Highlights the section that is being read
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>("aside [data-toc] a")].map(
+      link => [decodeURIComponent(link.hash.slice(1)), link]
+    )
+  );
+  const headings = [...links.keys()]
+    .map(id => document.getElementById(id))
+    .filter(heading => heading !== null);
+
+  function update() {
+    const passed = headings.filter(
+      heading => heading.getBoundingClientRect().top < 160
+    );
+    const isAtEnd =
+      window.scrollY > 0 &&
+      window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+    const current = isAtEnd ? headings.at(-1) : passed.at(-1);
+    for (const [id, link] of links) {
+      if (id === current?.id) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  if (headings.length > 0) {
+    let isScheduled = false;
+    document.addEventListener(
+      "scroll",
+      () => {
+        if (isScheduled) return;
+        isScheduled = true;
+        requestAnimationFrame(() => {
+          isScheduled = false;
+          update();
+        });
+      },
+      { passive: true }
+    );
+    update();
+  }
+</script>

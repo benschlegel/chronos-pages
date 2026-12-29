@@ -1,18 +1,11 @@
 ---
-import { SITE } from "@config";
 import Posts from "@layouts/Posts.astro";
-import getSortedPosts from "@utils/getSortedPosts";
-import getPageNumbers from "@utils/getPageNumbers";
-
-import { getCollection } from "astro:content";
-
-const posts = await getCollection("changelog");
-
-const sortedPosts = getSortedPosts(posts);
-
-const totalPages = getPageNumbers(sortedPosts.length);
-
-const paginatedPosts = sortedPosts.slice(0, SITE.postPerPage);
+import { getChangelog } from "@utils/wiki";
 ---
 
-<Posts posts={paginatedPosts} pageNum={1} totalPages={totalPages.length} activeNav="changelog" title="Changelog" pageDesc="See what new features and changes Chronos got."/>
+<Posts
+  pageTitle="Changelog"
+  pageDesc="What's new in each version of Chronos. Also available as RSS feed."
+  activeNav="changelog"
+  groups={[{ entries: await getChangelog() }]}
+/>

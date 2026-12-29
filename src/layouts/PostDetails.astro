@@ -1,64 +1,138 @@
 ---
-import Layout from "@layouts/Layout.astro";
-import Header, { activeNavType } from "@components/Header.astro";
-import Footer from "@components/Footer.astro";
+import { render } from "astro:content";
+import Datetime from "@components/Datetime.astro";
+import type { activeNavType } from "@components/Header.astro";
 import Tag from "@components/Tag.astro";
-import Datetime from "@components/Datetime";
-import type { CollectionEntry } from "astro:content";
+import { SITE } from "@config";
+import { slugifyAll } from "@utils/slugify";
+import { getHref, type Entry } from "@utils/wiki";
+import Main from "./Main.astro";
 
 export interface Props {
-  post: CollectionEntry<"commands"> | CollectionEntry<"docs"> | CollectionEntry<"changelog">;
-  activeNav?: activeNavType;
+  post: Entry;
+  /** Neighbors in reading order */
+  siblings: Entry[];
+  parents: { name: string; href: string }[];
+  activeNav: activeNavType;
 }
 
-const { post, activeNav } = Astro.props;
+const { post, siblings, parents, activeNav } = Astro.props;
+const { title, author, description, pubDatetime, tags } = post.data;
+const { Content, headings } = await render(post);
 
-const { title, author, description, ogImage, pubDatetime, tags } = post.data;
-
-const { Content } = await post.render();
-
-const ogUrl = new URL(ogImage ? ogImage : `${title}.svg`, Astro.url.origin)
-  .href;
+const index = siblings.findIndex(
+  ({ id, collection }) => id === post.id && collection === post.collection
+);
+const isChangelog = post.collection === "changelog";
+const pagination = [
+  {
+    entry: siblings[index - 1],
+    label: isChangelog ? "Newer" : "Previous",
+    rel: "prev",
+  },
+  {
+    entry: siblings[index + 1],
+    label: isChangelog ? "Older" : "Next",
+    rel: "next",
+  },
+];
 ---
 
-<Layout title={title} author={author} description={description} ogImage={ogUrl}>
-  <Header activeNav={activeNav}/>
-  <div class="mx-auto flex w-full max-w-3xl justify-start px-2">
-    <button
-      class="focus-outline mt-8 mb-2 flex hover:opacity-75"
-      onclick="history.back()"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg"
-        ><path
-          d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z"
-        ></path>
-      </svg><span>Go back</span>
-    </button>
-  </div>
-  <main id="main-content">
-    <h1 class="post-title">{title}</h1>
-    {pubDatetime &&
-      <Datetime datetime={pubDatetime} size="lg" className="my-2" />
-    }
-    <article id="article" role="article" class="prose mx-auto mt-8 max-w-3xl">
-      <Content />
-    </article>
+<Main
+  pageTitle={title}
+  pageDesc={description}
+  author={author}
+  ogImage={`/og${getHref(post).slice(0, -1)}.png`}
+  ogType="article"
+  activeNav={activeNav}
+  parents={parents}
+  headings={headings}
+>
+  {pubDatetime && <Datetime slot="meta" datetime={pubDatetime} />}
+  <article class="prose">
+    <Content />
+  </article>
 
-    <ul class="tags-container">
-      {tags.map(tag => <Tag name={tag} />)}
+  <footer>
+    <ul class="tags" aria-label="Tags">
+      {slugifyAll(tags).map(tag => (
+        <Tag name={tag} />
+      ))}
     </ul>
-  </main>
-  <Footer />
-</Layout>
+    <a class="edit" href={`${SITE.repo}/edit/main/${post.filePath}`}>
+      Improve this page
+    </a>
+  </footer>
+  <nav aria-label="More pages">
+    {pagination.map(({ entry, label, rel }) =>
+      entry ? (
+        <a href={getHref(entry)} rel={rel} class={rel}>
+          <span>{label}</span>
+          {entry.data.title}
+        </a>
+      ) : (
+        <div />
+      )
+    )}
+  </nav>
+</Main>
 
 <style>
-  main {
-    @apply mx-auto w-full max-w-3xl px-4 pb-12;
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
   }
-  .post-title {
-    @apply text-2xl font-semibold text-skin-accent;
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
-  .tags-container {
-    @apply my-8;
+  .edit {
+    color: var(--muted);
+    font-size: 0.8125rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .edit:hover {
+    color: var(--accent);
+  }
+  nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  nav a {
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    transition: border-color 0.15s ease;
+  }
+  nav a:hover {
+    border-color: var(--accent);
+  }
+  nav .next {
+    text-align: right;
+  }
+  nav span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+  @media (max-width: 30rem) {
+    nav a {
+      padding-inline: 0.9rem;
+      font-size: 0.8125rem;
+    }
   }
 </style>

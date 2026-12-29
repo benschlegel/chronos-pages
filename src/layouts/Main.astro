@@ -1,29 +1,163 @@
 ---
+import type { MarkdownHeading } from "astro";
 import Breadcrumbs from "@components/Breadcrumbs.astro";
+import Sidebar from "@components/Sidebar.astro";
+import TableOfContents from "@components/TableOfContents.astro";
+import Layout, { type Props as LayoutProps } from "./Layout.astro";
 
-export interface Props {
+export interface Props extends Omit<LayoutProps, "title" | "description"> {
   pageTitle: string;
   pageDesc?: string;
+  parents?: { name: string; href: string }[];
+  headings?: MarkdownHeading[];
 }
 
-const { pageTitle, pageDesc } = Astro.props;
+const { pageTitle, pageDesc, parents, headings = [], ...layout } = Astro.props;
+
+const toc = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const hasToc = toc.length > 1;
 ---
 
-<Breadcrumbs />
-<main id="main-content">
-  <h1>{pageTitle}</h1>
-  <p>{pageDesc}</p>
-  <slot />
-</main>
+<Layout title={pageTitle} description={pageDesc} {...layout}>
+  <div class="shell page-width">
+    <nav class="sidebar" aria-label="Wiki">
+      <Sidebar />
+    </nav>
+    <script is:inline>
+      // Runs before the first paint, so the sidebar doesn't jump back to the top on every page
+      (() => {
+        const sidebar = document.querySelector(".sidebar");
+        try {
+          sidebar.scrollTop = sessionStorage.getItem("sidebar") || 0;
+          addEventListener("pagehide", () =>
+            sessionStorage.setItem("sidebar", sidebar.scrollTop)
+          );
+        } catch {
+          // Storage can be blocked by the browser
+        }
+      })();
+    </script>
+    <details class="mobile-menu">
+      <summary>Browse the wiki</summary>
+      <nav aria-label="Wiki">
+        <Sidebar />
+      </nav>
+    </details>
+
+    <main id="main-content">
+      <Breadcrumbs parents={parents} current={pageTitle} />
+      <h1>{pageTitle}</h1>
+      {pageDesc && <p class="description">{pageDesc}</p>}
+      <slot name="meta" />
+      {hasToc && (
+        <details class="mobile-toc">
+          <summary>On this page</summary>
+          <TableOfContents headings={toc} />
+        </details>
+      )}
+      <div class="body">
+        <slot />
+      </div>
+    </main>
+
+    {hasToc && (
+      <aside aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <TableOfContents headings={toc} />
+      </aside>
+    )}
+  </div>
+</Layout>
 
 <style>
-  #main-content {
-    @apply mx-auto w-full max-w-3xl px-4 pb-12;
+  .shell {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 46rem) minmax(0, 12rem);
+    gap: 0 2.5rem;
+    padding-bottom: 4rem;
   }
-  #main-content h1 {
-    @apply text-2xl font-semibold sm:text-3xl;
+  .sidebar,
+  aside {
+    position: sticky;
+    top: var(--header-height);
+    align-self: start;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block: 2rem;
+    scrollbar-width: thin;
   }
-  #main-content p {
-    @apply mt-2 mb-6 italic;
+  main {
+    min-width: 0;
+    padding-top: 2rem;
+  }
+  aside h2 {
+    margin-bottom: 0.35rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  h1 {
+    font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+  .description {
+    margin-top: 0.6rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .body {
+    margin-top: 2rem;
+  }
+  details {
+    display: none;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+  }
+  summary {
+    padding: 0.7rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  details[open] > summary {
+    border-bottom: 1px solid var(--line);
+  }
+  details > :global(:not(summary)) {
+    padding: 0.85rem 1rem;
+  }
+  .mobile-menu {
+    margin-top: 1rem;
+  }
+  .mobile-toc {
+    margin-top: 1.25rem;
+  }
+
+  @media (max-width: 78rem) {
+    .shell {
+      grid-template-columns: 14rem minmax(0, 46rem);
+    }
+    aside {
+      display: none;
+    }
+    .mobile-toc {
+      display: block;
+    }
+  }
+  @media (max-width: 64rem) {
+    .shell {
+      grid-template-columns: minmax(0, 46rem);
+      justify-content: center;
+    }
+    .sidebar {
+      display: none;
+    }
+    .mobile-menu {
+      display: block;
+    }
+    main {
+      padding-top: 1.5rem;
+    }
   }
 </style>
