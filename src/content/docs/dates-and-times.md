@@ -26,8 +26,8 @@ Write the date like you'd say it out loud, in plain English. It works the same i
 | `book flights at 5pm`                 | Today at 17:00, or tomorrow if it's already later |
 | `book flights tomorrow at 9am`        | Tomorrow at 9:00                                  |
 | `book flights friday at 18:00`        | On the next Friday at 18:00                       |
-| `book flights next monday at 9am`     | On Monday of the next week at 9:00                    |
-| `book flights on 24 march at 10:00`   | On next March 24th at 10:00                   |
+| `book flights next monday at 9am`     | On Monday of the next week at 9:00                |
+| `book flights on 24 march at 10:00`   | On the next March 24th at 10:00                   |
 | `book flights on 24.3.2027 at 10:00`  | On March 24th, 2027 at 10:00                      |
 | `book flights on 2027-03-24 at 10:00` | On March 24th, 2027 at 10:00                      |
 

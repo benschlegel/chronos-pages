@@ -1,6 +1,6 @@
 ---
 title: Version 1.0
-description: Where it all started, with natural language reminders and "Remind me as well".
+description: First release, natural language reminders and "Remind me as well".
 author: Ben Schlegel
 tags: [release]
 ---

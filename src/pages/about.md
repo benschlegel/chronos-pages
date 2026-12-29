@@ -3,9 +3,9 @@ layout: ../layouts/AboutLayout.astro
 title: About
 ---
 
-Chronos is a Discord bot for reminders. It was born from the need of an easy way to set reminders, which shouldn't require date pickers, forms or special syntax that slows you down and distract from your reminder.
+Chronos is a Discord bot for reminders. It was born from the need for an easy way to set reminders, which shouldn't require date pickers, forms or special syntax that slow you down and distract from your reminder.
 
-It's made by me, [Ben Schlegel](https:/bschlegel.com) and I started working on it in February 2023.
+It's made by me, [Ben Schlegel](https://bschlegel.com), and I started working on it in February 2023.
 
 ## Open source
 

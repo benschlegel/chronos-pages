@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Solutions for common problems, limits and what happens with your data.
+description: Solutions for common problems, error messages and limits.
 section: Help
 order: 1
 tags: [help, permissions]
@@ -24,18 +24,18 @@ If you don't share a server, [add Chronos to your account](/docs/getting-started
 
 ## What the error messages mean
 
-| Message                                               | What to do                                                                                                                     |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| _I couldn't find out when to remind you_              | Add a date, e.g. `in 2 hours`. Make sure your reminder is in English and follows the [Dates and times](/docs/dates-and-times/) format                                                                         |
-| _That's in the past_                                  | Choose a later date, or add the year                                                                                           |
-| _I don't understand how often to repeat this_         | See [what isn't supported](/docs/repeating-reminders/#what-isnt-supported)                                                     |
-| _That's a bit too often_                              | Reminders can repeat every 15 minutes at most                                                                                  |
-| _I don't understand when this should end_             | Use a date like `until 5 june`. `until 5pm` only works for hourly reminders                                                    |
-| _That would end before it repeats even once_          | Choose a later end, or leave it out                                                                                            |
-| _I'm not allowed to send messages in this channel_    | Ask an admin to check the [permissions](/docs/server-admins/#permissions), or use a direct message                             |
-| _You're not allowed to send messages in this channel_ | Reminders can't be used to write where you can't. Use a direct message                                                         |
-| _I'm not a member of this server or chat_             | Only direct messages work here. [Add Chronos to the server](/docs/getting-started/#1-add-chronos) to use channels and mentions |
-| _This reminder isn't active anymore_                  | It was already sent or canceled. Look for it in _Recently done_                                                                |
+| Message                                               | What to do                                                                                                                            |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| _I couldn't find out when to remind you_              | Add a date, e.g. `in 2 hours`. Make sure your reminder is in English and follows the [Dates and times](/docs/dates-and-times/) format |
+| _That's in the past_                                  | Choose a later date, or add the year                                                                                                  |
+| _I don't understand how often to repeat this_         | See [what isn't supported](/docs/repeating-reminders/#what-isnt-supported)                                                            |
+| _That's a bit too often_                              | Reminders can repeat every 15 minutes at most                                                                                         |
+| _I don't understand when this should end_             | Use a date like `until 5 june`. `until 5pm` only works for hourly reminders                                                           |
+| _That would end before it repeats even once_          | Choose a later end, or leave it out                                                                                                   |
+| _I'm not allowed to send messages in this channel_    | Ask an admin to check the [permissions](/docs/server-admins/#permissions), or use a direct message                                    |
+| _You're not allowed to send messages in this channel_ | Reminders can't be used to write where you can't. Use a direct message                                                                |
+| _I'm not a member of this server or chat_             | Only direct messages work here. [Add Chronos to the server](/docs/getting-started/#1-add-chronos) to use channels and mentions        |
+| _This reminder isn't active anymore_                  | It was already sent or canceled. Look for it in _Recently done_                                                                       |
 
 ## The commands don't show up
 
@@ -56,11 +56,11 @@ If you don't share a server, [add Chronos to your account](/docs/getting-started
 
 ## What Chronos stores
 
-- **Your reminders:** text, date, where they're sent and who takes part. They're deleted 7 days after they're done or canceled
-- **Your settings:** timezone, snooze buttons, daily summary, and whether you can receive direct messages
-- **Settings of your server:** the reminder channel and who can mention roles
+Your reminders, your settings and a few IDs from Discord. Reminders are deleted 7 days after they're done or canceled.
 
 Chronos can't read the messages in your server. It only sees what you send to it, and messages you use _Remind me about this_ on. The [source code](https://github.com/benschlegel/Chronos) is public if you want to check.
+
+[Privacy](/docs/privacy/) has more details.
 
 ## Still stuck?
 

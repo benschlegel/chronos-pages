@@ -1,28 +1,28 @@
 ---
 title: Version 2.1
-description: End dates, skipping, undo, reminders that repeat until they're done, and your own snooze buttons.
+description: End dates, skipping reminders, undo, reminders that repeat until completed and customizable snooze buttons.
 author: Ben Schlegel
 pubDatetime: 2026-12-26
 tags: [release]
 ---
 
-Version 2.1 is about what happens after a reminder was created: repeating reminders can end or skip a date, important ones keep asking until they're done, and finished ones can be brought back.
+Version 2.1 adds further improvements to the experience post reminder creation: repeating reminders can end or skip a date, important ones keep asking until they're completed and finished ones can be brought back.
 
 ## New features
 
 - End dates for repeating reminders, e.g. `standup every weekday at 9:30 until june` or `take antibiotics every day for 2 weeks`
-- _Skip next_ for repeating reminders, without canceling the rest
+- _Skip next_ for repeating reminders without canceling the rest
 - _Remind until done_: sends a reminder again every 10 minutes until _Done_ is pressed, for up to two hours. Available as button or via the `until-done` option of `/remindme`
 - Undo for _Done_
 - _Recently done_ in `/list-reminders`, to snooze or restore reminders of the last 7 days
 - `/snooze-presets` for personal snooze buttons, e.g. `tomorrow morning`
 - `/help` with an overview of the main features, also by sending `help` as a direct message
-- Welcome message after the first reminder, to choose a timezone
+- Welcome message after the first reminder, which also prompts for a timezone
 
 ## Improvements
 
-- Much faster suggestions while typing, dates are calculated in well under a millisecond
-- Fewer database queries: reminders and settings are kept in memory for a short time, so typing and browsing lists rarely need the database
+- Much faster suggestions while typing, dates are calculated in under a millisecond
+- Fewer database queries; reminders and settings are kept in memory for a short time, so typing and browsing lists rarely need the database
 - New layout for reminders and lists, with a button next to each reminder instead of a menu
 - Readable icons on the _Done_ and _Cancel_ buttons
 - `tomorrow morning` now means 8am instead of 6am, the same as `every morning`

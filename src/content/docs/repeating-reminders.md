@@ -24,7 +24,7 @@ Add _every_ to your reminder, and it repeats:
 | Every other week        | `report every other friday at 4pm`, `report every 2 weeks on friday at 4pm`   |
 | Monthly                 | `pay rent on the 1st of every month`, `pay rent monthly on the 5th`           |
 | Every few months        | `check smoke detector every 3 months at 10am`                                 |
-| Yearly                  | `birthday of bob every year on march 24th`                                     |
+| Yearly                  | `birthday of bob every year on march 24th`                                    |
 | Within a day            | `drink water every 2 hours`, `stretch every 90 minutes`                       |
 
 Reminders can repeat every 15 minutes at most. In shorter months, a reminder on the 31st is sent on the last day.

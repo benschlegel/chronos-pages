@@ -6,8 +6,13 @@ import Socials from "./Socials.astro";
 <footer>
   <div class="page-width">
     <p>
-      A project by <a href={SITE.authorPage}>bschlegel.com</a> · Not affiliated
-      with Discord
+      A project by <a href={SITE.authorPage}>bschlegel.com</a>
+    </p>
+    <p class="legal">
+      Not affiliated with Discord ·{" "}
+      <span>
+        <a href="/docs/privacy/">Privacy</a> · <a href="/docs/terms/">Terms</a>
+      </span>
     </p>
     <Socials />
   </div>
@@ -31,10 +36,31 @@ import Socials from "./Socials.astro";
   }
   div {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: 0.5rem 2rem;
     padding-block: 1.25rem;
+  }
+  .legal {
+    margin-right: auto;
+  }
+  span {
+    white-space: nowrap;
+  }
+
+  /* Phones: icons next to the first line instead of below everything */
+  @media (max-width: 48rem) {
+    footer {
+      font-size: 0.75rem;
+    }
+    div {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0;
+      padding-block: 0.5rem 1rem;
+    }
+    .legal {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
   }
 </style>
