@@ -1,31 +1,21 @@
-import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
-import react from "@astrojs/react";
-import remarkToc from "remark-toc";
-import remarkCollapse from "remark-collapse";
-import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
-import { astroImageTools } from "astro-imagetools";
-
-import compress from "astro-compress";
+import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://chronos.bschlegel.com/",
-  integrations: [tailwind({
-    config: {
-      applyBaseStyles: false
-    }
-  }), react(), mdx(), sitemap(), astroImageTools, compress(),
-  ],
+  integrations: [react(), mdx(), sitemap()],
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+  vite: { plugins: [tailwindcss()] },
   markdown: {
-    remarkPlugins: [remarkToc, [remarkCollapse, {
-      test: "Table of contents"
-    }]],
     shikiConfig: {
-      theme: "one-dark-pro",
-      wrap: true
+      themes: { light: "github-light", dark: "one-dark-pro" },
+      // Colors are picked in base.css, depending on the selected theme
+      defaultColor: false,
+      wrap: true,
     },
-    extendDefaultPlugins: true
-  }
+  },
 });
