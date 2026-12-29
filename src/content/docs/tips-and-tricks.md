@@ -1,12 +1,43 @@
 ---
-author: Ben Schlegel
-title: 'Tips and tricks'
-postSlug: tips-and-tricks
-featured: true
-ogImage: ""
-tags:
-  - release
-description: Advanced bot usage and things that will make your life easier.
+title: Tips and tricks
+description: Small things that make your life easier.
+section: Guides
+order: 5
+tags: [basics]
 ---
 
-## WIP
+## Answer that message later
+
+You read a message on the go and can't answer right now? Right-click it (or press and hold), choose _Apps → Remind me about this_ and write `tonight`. The reminder links back to the original message and nobody else can see it.
+
+## Skip the command
+
+Pin the chat with Chronos and use it like a notepad. `buy milk in 2 hours` is all it takes.
+
+## Snooze like you think
+
+The default buttons are 10 minutes, 1 hour and 1 day. With [`/snooze-presets`](/docs/commands/snooze-presets/) they can be anything, for example:
+
+- `tonight`
+- `tomorrow morning`
+- `monday at 9am`
+
+## Start the day with an overview
+
+`/daily-summary enable time:7:30` sends you everything that's planned for the day and the week. There's no message if there's nothing planned.
+
+## Plan something together
+
+Create a reminder in a channel, e.g. `/remindme board games friday at 8pm`. Everyone who's interested presses _Remind me as well_, and all of you are mentioned once it starts.
+
+## Never forget a birthday
+
+`/remindme birthday of bob every year on march 24th` and you're set forever.
+
+## Find it by date
+
+[`/show-reminder`](/docs/commands/show-reminder/) doesn't only search the text. Type `mar 2027` to see what's planned for that month.
+
+## Remind yourself about nothing in particular
+
+`/remindme in 10 minutes` works without any text.

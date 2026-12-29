@@ -1,0 +1,107 @@
+---
+/** Shows a short overview when pointing at a link to another page of the wiki */
+---
+
+<div id="link-preview" popover="manual" aria-hidden="true">
+  <p class="title"></p>
+  <p class="text"></p>
+</div>
+
+<style>
+  #link-preview {
+    position: fixed;
+    inset: auto;
+    width: min(22rem, 100vw - 2rem);
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background-color: var(--card);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.18);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    pointer-events: none;
+  }
+  .title {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .text {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 0.25rem;
+    color: var(--muted);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #link-preview:popover-open {
+      animation: appear 0.14s ease-out;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+</style>
+
+<script>
+  import type { SearchItem } from "../pages/search.json";
+
+  const LINKS = '.prose a[href^="/"], a[data-preview]';
+  const DELAY = 250;
+  const GAP = 8;
+
+  const card = document.querySelector<HTMLElement>("#link-preview")!;
+  const [title, text] = card.querySelectorAll("p");
+  let items: Promise<SearchItem[]> | undefined;
+  let current: HTMLAnchorElement | null = null;
+  let timer = 0;
+
+  function hide() {
+    clearTimeout(timer);
+    current = null;
+    if (card.matches(":popover-open")) card.hidePopover();
+  }
+
+  async function show(link: HTMLAnchorElement) {
+    // The search uses the same file. Only loaded once somebody points at a link
+    items ??= fetch("/search.json").then(response => response.json());
+    const list = await items.catch(() => (items = undefined));
+    const href = link.pathname + link.hash;
+    const item = list?.find(item => item.href === href);
+    if (!item || link !== current) return;
+
+    title.textContent = [item.title, item.heading].filter(Boolean).join(" › ");
+    text.textContent = item.text;
+    card.showPopover();
+
+    // Links can span two lines
+    const target = link.getClientRects()[0];
+    const { offsetWidth, offsetHeight } = card;
+    const maxLeft = document.documentElement.clientWidth - offsetWidth - 16;
+    const fitsAbove = target.top - offsetHeight - GAP > 80;
+    card.style.left = `${Math.max(16, Math.min(target.left, maxLeft))}px`;
+    card.style.top = `${fitsAbove ? target.top - offsetHeight - GAP : target.bottom + GAP}px`;
+  }
+
+  if ("popover" in HTMLElement.prototype) {
+    document.addEventListener("pointerover", event => {
+      if (event.pointerType !== "mouse") return;
+      const link = (event.target as Element).closest<HTMLAnchorElement>(LINKS);
+      if (link === current) return;
+      hide();
+      if (!link) return;
+      current = link;
+      timer = window.setTimeout(() => show(link), DELAY);
+    });
+    document.documentElement.addEventListener("pointerleave", hide);
+    document.addEventListener("pointerdown", hide);
+    document.addEventListener("scroll", hide, { passive: true });
+    document.addEventListener("keydown", hide);
+  }
+</script>

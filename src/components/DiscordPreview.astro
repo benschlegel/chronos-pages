@@ -1,0 +1,315 @@
+---
+/**
+ * Imitates how the bot looks in Discord, using the colors of its light or dark theme.
+ * Texts can contain HTML, e.g. `<strong>` or `<span class="mention">`.
+ */
+interface Button {
+  label: string;
+  style?: "primary" | "danger" | "success";
+}
+
+export interface Props {
+  /** What the user typed, without the option for commands that don't have one */
+  command?: string;
+  name?: string;
+  option?: string;
+  title?: string;
+  lines?: string[];
+  /** Entries with a button next to them */
+  items?: { lines: string[]; button: string }[];
+  /** Separated by lines */
+  sections?: { title: string; lines: string[] }[];
+  /** Small text at the end */
+  hint?: string;
+  buttons?: Button[];
+  /** Most answers are a card, embeds don't have the orange line and some are only text */
+  look?: "card" | "embed" | "text";
+}
+
+const {
+  command,
+  name = "/remindme",
+  option = "reminder",
+  title,
+  lines = [],
+  items = [],
+  sections = [],
+  hint,
+  buttons = [],
+  look = "card",
+} = Astro.props;
+---
+
+<figure class="not-prose">
+  <div class="discord">
+    <p class="input">
+      <span class="name">{name}</span>
+      {command && (
+        <span class="option">
+          <span>{option}</span>
+          <span>{command}</span>
+        </span>
+      )}
+    </p>
+    <div class="message">
+      <img src="/chronos-avatar.png" alt="" width="40" height="40" />
+      <p class="author">
+        Chronos <span>APP</span>
+      </p>
+      <div class="answer">
+        <div class={look}>
+          {title && <p class="title">{title}</p>}
+          {lines.map(line => (
+            <p set:html={line} />
+          ))}
+          {items.map(({ lines, button }) => (
+            <div class="item">
+              <div>
+                {lines.map(line => (
+                  <p set:html={line} />
+                ))}
+              </div>
+              <span class="discord-button">{button}</span>
+            </div>
+          ))}
+          {sections.map(({ title, lines }) => (
+            <div class="section">
+              <p class="title">{title}</p>
+              {lines.map(line => (
+                <p set:html={line} />
+              ))}
+            </div>
+          ))}
+          {hint && <p class="hint" set:html={hint} />}
+          {buttons.length > 0 && (
+            <ul>
+              {buttons.map(({ label, style }) => (
+                <li class:list={["discord-button", style]}>{label}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .discord {
+    --chat: rgb(255 255 255);
+    --surface: rgb(247 247 248);
+    --border: rgb(224 224 229);
+    --chip: rgb(232 232 236);
+    --text: rgb(50 51 57);
+    --strong: rgb(20 20 24);
+    --subtle: rgb(98 100 110);
+    --mention: rgb(65 76 200);
+    --mention-bg: rgb(88 101 242 / 0.14);
+
+    container-type: inline-size;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    background-color: var(--chat);
+    box-shadow: 0 0.75rem 2rem -1rem rgb(0 0 0 / 0.25);
+    color: var(--text);
+    font-family:
+      "gg sans", "Noto Sans", system-ui, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  :global(html[data-theme="dark"]) .discord {
+    --chat: rgb(20 21 26);
+    --surface: rgb(33 34 41);
+    --border: rgb(50 52 62);
+    --chip: rgb(52 54 64);
+    --text: rgb(219 220 226);
+    --strong: rgb(251 251 254);
+    --subtle: rgb(154 156 168);
+    --mention: rgb(181 190 255);
+    --mention-bg: rgb(88 101 242 / 0.28);
+  }
+
+  /* The text field with the command */
+  .input {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    padding: 0.75rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--surface);
+  }
+  .name {
+    color: var(--mention);
+    font-weight: 600;
+  }
+  .option {
+    display: flex;
+    min-width: 0;
+    border-radius: 0.35rem;
+    background-color: var(--chip);
+    font-size: 0.875rem;
+  }
+  .option span {
+    padding: 0.15rem 0.5rem;
+  }
+  .option span + span {
+    border-left: 1px solid var(--border);
+    color: var(--strong);
+  }
+
+  .message {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    column-gap: 0.9rem;
+    padding: 1.1rem;
+  }
+  img {
+    grid-row: span 2;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+  }
+  .author {
+    color: var(--strong);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .author span {
+    margin-left: 0.25rem;
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.25rem;
+    background-color: rgb(88 101 242);
+    color: white;
+    font-size: 0.625rem;
+    vertical-align: 0.15em;
+  }
+  .answer {
+    min-width: 0;
+    margin-top: 0.4rem;
+    overflow-wrap: anywhere;
+  }
+  .card,
+  .embed {
+    position: relative;
+    overflow: hidden;
+    padding: 0.9rem 1rem 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background-color: var(--surface);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background-color: rgb(255 107 1);
+  }
+  .title {
+    margin-bottom: 0.4rem;
+    color: var(--strong);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .answer :global(.mention) {
+    padding: 0 0.2rem;
+    border-radius: 0.2rem;
+    background-color: var(--mention-bg);
+    color: var(--mention);
+    font-weight: 500;
+  }
+  .answer :global(.link) {
+    color: var(--mention);
+  }
+  .answer :global(strong) {
+    color: var(--strong);
+    font-weight: 600;
+  }
+  .answer :global(code) {
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.25rem;
+    background-color: var(--chip);
+    font-size: 0.875em;
+  }
+  .answer :global(q) {
+    display: block;
+    padding-left: 0.75rem;
+    border-left: 4px solid var(--border);
+    quotes: none;
+  }
+  .item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+  .section {
+    margin-top: 0.85rem;
+  }
+  .card .section {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+  .hint {
+    margin-top: 0.6rem;
+    color: var(--subtle);
+    font-size: 0.8125rem;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+  .discord-button {
+    flex: none;
+    padding: 0.35rem 0.8rem;
+    border-radius: 0.5rem;
+    background-color: var(--chip);
+    color: var(--strong);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+  }
+  .primary {
+    background-color: rgb(88 101 242);
+    color: white;
+  }
+  .danger {
+    background-color: rgb(208 42 54);
+    color: white;
+  }
+  .success {
+    background-color: rgb(0 128 69);
+    color: white;
+  }
+
+  /* Phones: the card uses the full width */
+  @container (max-width: 27rem) {
+    .input {
+      padding-inline: 0.9rem;
+    }
+    .message {
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      align-items: center;
+      column-gap: 0.6rem;
+      padding: 0.9rem;
+    }
+    img {
+      grid-row: auto;
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+    .answer {
+      grid-column: 1 / -1;
+      margin-top: 0.6rem;
+    }
+    .card,
+    .embed {
+      padding-right: 0.85rem;
+      padding-left: 1.05rem;
+    }
+  }
+</style>

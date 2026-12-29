@@ -1,0 +1,42 @@
+---
+title: Remind me about this
+description: Get private reminders for any message with a link back to it.
+order: 2
+tags: [reminders]
+---
+
+import DiscordPreview from "../../components/DiscordPreview.astro";
+
+This isn't a slash command, but part of the menu of every message.
+
+## Usage
+
+1. Right-click a message, or press and hold it on your phone
+2. Choose _Apps → Remind me about this_
+3. Enter when you want to be reminded, e.g. `tomorrow at 9am`
+4. Optionally, change the text. It's prefilled with the message
+
+<DiscordPreview
+  name="Apps → Remind me about this"
+  title="⏳ Movie night is moved to Saturday, bring snacks!"
+  lines={[
+    "📅 Tomorrow at 09:00 · in 21 hours",
+    "📬 Via DM",
+    '👥 <span class="mention">@you</span>',
+    '🔗 <span class="link">Jump to message</span>',
+  ]}
+  buttons={[
+    { label: "✏️ Edit" },
+    { label: "📢 Send in channel instead" },
+    { label: "🔔 Remind until done" },
+    { label: "✕ Cancel reminder", style: "danger" },
+    { label: "📚 All reminders" },
+  ]}
+/>
+
+## Good to know
+
+- Nobody else can see the reminder, not even the author of the message
+- The reminder is sent via direct message and contains a link to the original message
+- [Repeating](/docs/repeating-reminders/) works as well, e.g. `every monday at 9am`
+- If Chronos is added to your account, this also works in servers and group chats without the bot

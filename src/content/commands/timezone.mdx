@@ -1,0 +1,47 @@
+---
+title: /timezone
+description: Shows or changes your timezone.
+order: 6
+tags: [settings, dates]
+---
+
+import DiscordPreview from "../../components/DiscordPreview.astro";
+
+## Usage
+
+```txt
+/timezone [timezone]
+```
+
+Without the option, it shows your current timezone.
+
+<DiscordPreview
+  name="/timezone"
+  option="timezone"
+  command="Europe/Vienna"
+  look="text"
+  lines={[
+    "✅ Your timezone is now <strong>Europe/Vienna</strong>, where it's 18:24. Existing reminders stay as they are.",
+  ]}
+/>
+
+## Options
+
+| Option     | Required | What it does                                                                              |
+| ---------- | -------- | ----------------------------------------------------------------------------------------- |
+| `timezone` | No       | A city close to you. Choose one of the suggestions, which also show the current time there |
+
+## Examples
+
+| Command              | Result                         |
+| -------------------- | ------------------------------ |
+| `/timezone`          | Shows your timezone            |
+| `/timezone vienna`   | Changes it to Europe/Vienna    |
+| `/timezone new york` | Changes it to America/New_York |
+
+## Good to know
+
+- Only larger cities are included. If you can't find yours, use another one in the same timezone
+- Daylight saving time is handled for you. A reminder at 9am stays at 9am
+- **Existing reminders stay as they are.** Use _Edit_ to change their time
+- Everyone sees dates in Discord in their own local time, no matter who created the reminder

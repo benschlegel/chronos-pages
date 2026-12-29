@@ -1,0 +1,23 @@
+---
+export interface Props {
+  datetime: Date;
+}
+
+const { datetime } = Astro.props;
+---
+
+<time datetime={datetime.toISOString()}>
+  {datetime.toLocaleDateString("en-GB", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  })}
+</time>
+
+<style>
+  time {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+title: /list-reminders
+description: Shows you all of your upcoming reminders, with options to edit, skip or cancel them. Only visible to you.
+order: 3
+tags: [reminders]
+---
+
+import DiscordPreview from "../../components/DiscordPreview.astro";
+
+## Usage
+
+```txt
+/list-reminders
+```
+
+There are 5 reminders on each page, sorted by the next ones that are due. The list contains reminders from all servers, including the ones you joined.
+
+<DiscordPreview
+  name="/list-reminders"
+  title="📚 Your reminders"
+  items={[
+    {
+      lines: [
+        "1️⃣ <strong>water plants</strong>",
+        "30 December 2026 18:00 · in a day",
+      ],
+      button: "Open",
+    },
+    {
+      lines: [
+        "2️⃣ <strong>standup</strong>",
+        "31 December 2026 09:30 · in 2 days",
+        "🔁 every weekday",
+      ],
+      button: "Open",
+    },
+    {
+      lines: [
+        "3️⃣ <strong>renew passport</strong>",
+        "24 March 2027 10:00 · in 3 months",
+      ],
+      button: "Open",
+    },
+  ]}
+  hint="Page 1/1 · 3 reminders"
+  buttons={[
+    { label: "⬅️" },
+    { label: "➡️" },
+    { label: "🔄" },
+    { label: "🕘 Recently done" },
+  ]}
+/>
+
+## Buttons
+
+| Button               | What it does                                                                                    |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| **Open**             | Shows a reminder with all options: _Edit_, _Remind until done_, _Skip next_, _Cancel reminder_, etc |
+| ⬅️ ➡️                | Switches between pages                                                                          |
+| 🔄                   | Refreshes the list                                                                              |
+| 🕘 **Recently done** | Shows reminders that were sent or canceled                                                      |
+
+## Recently done
+
+Contains the 8 most recent reminders of the last 7 days. Open one to be reminded again using the snooze buttons. If you canceled a reminder that isn't due yet, _Undo_ restores it.
+
+## Good to know
+
+- Only the creator can edit a reminder. For reminders you joined, there's _Leave reminder_ instead
+- Looking for something specific? [`/show-reminder`](/docs/commands/show-reminder/) is faster

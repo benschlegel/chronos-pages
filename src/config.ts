@@ -1,27 +1,24 @@
 import type { SocialObjects } from "./types";
 
 export const SITE = {
-  website: "https://astro-paper.pages.dev/",
+  website: "https://chronos.bschlegel.com/",
   author: "Ben Schlegel",
-  desc: "A user friendly discord bot that let's you set reminders via natural language parsing.",
+  desc: "A user-friendly Discord bot that lets you set reminders using natural language.",
   title: "Chronos",
-  ogImage: "chronos_logo_min.png",
-  lightAndDarkMode: true,
-  postPerPage: 4,
+  authorPage: "https://bschlegel.com",
+  repo: "https://github.com/benschlegel/chronos-pages",
+  botRepo: "https://github.com/benschlegel/Chronos",
 };
 
-export const LOGO_IMAGE = {
-  enable: false,
-  svg: true,
-  width: 216,
-  height: 46,
-};
+/** Opens Discord, where people can choose between a server and their own account */
+export const INSTALL_URL =
+  "https://discord.com/oauth2/authorize?client_id=1585814307365462048";
 
 export const SOCIALS: SocialObjects = [
   {
     name: "Github",
-    href: "https://github.com/benschlegel/chronos",
-    linkTitle: ` ${SITE.title} on Github`,
+    href: "https://github.com/benschlegel/Chronos",
+    linkTitle: `${SITE.title} on Github`,
     active: true,
   },
   {
@@ -44,7 +41,7 @@ export const SOCIALS: SocialObjects = [
   },
   {
     name: "Mail",
-    href: "mailto:contact@bschlegel.com",
+    href: "mailto:me@bschlegel.dev",
     linkTitle: `Send an email to me`,
     active: true,
   },
@@ -100,7 +97,8 @@ export const SOCIALS: SocialObjects = [
     name: "Discord",
     href: "https://discord.gg/UrR82XDA",
     linkTitle: `Check out the community server`,
-    active: true,
+    // The invite expired. Replace the link with one that never expires, then turn this on again
+    active: false,
   },
   {
     name: "GitLab",

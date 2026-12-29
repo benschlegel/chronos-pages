@@ -1,18 +1,16 @@
 ---
-import { SITE } from "@config";
 import Posts from "@layouts/Posts.astro";
-import getSortedPosts from "@utils/getSortedPosts";
-import getPageNumbers from "@utils/getPageNumbers";
+import { getWikiSections } from "@utils/wiki";
 
-import { getCollection } from "astro:content";
-
-const posts = await getCollection("commands");
-
-const sortedPosts = getSortedPosts(posts);
-
-const totalPages = getPageNumbers(sortedPosts.length);
-
-const paginatedPosts = sortedPosts.slice(0, SITE.postPerPage);
+const entries = (await getWikiSections())
+  .flatMap(section => section.entries)
+  .filter(({ collection }) => collection === "commands");
 ---
 
-<Posts posts={paginatedPosts} pageNum={1} totalPages={totalPages.length} activeNav="docs" title="Commands" href="docs/commands"/>
+<Posts
+  pageTitle="Commands"
+  pageDesc="All commands Chronos can use. They work in servers, group chats and direct messages with the bot."
+  activeNav="commands"
+  parents={[{ name: "Docs", href: "/docs/" }]}
+  groups={[{ entries }]}
+/>

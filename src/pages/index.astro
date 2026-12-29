@@ -1,227 +1,205 @@
 ---
-import { getCollection } from "astro:content";
-import Layout from "@layouts/Layout.astro";
-import Header from "@components/Header.astro";
-import Footer from "@components/Footer.astro";
+import Card from "@components/Card.astro";
+import DiscordPreview from "@components/DiscordPreview.astro";
 import LinkButton from "@components/LinkButton.astro";
-import Hr from "@components/Hr.astro";
-import Socials from "@components/Socials.astro";
 import PreviewSection from "@components/PreviewSection.astro";
+import { INSTALL_URL, SITE } from "@config";
+import Layout from "@layouts/Layout.astro";
+import { getChangelog, getHref, getWikiEntries } from "@utils/wiki";
 
-const commandPosts = await getCollection("commands");
-const docsPosts = await getCollection("docs");
-const changelogPosts = await getCollection("changelog");
+const entries = await getWikiEntries();
+const docs = entries.filter(({ data }) => data.featured);
+const commands = entries.filter(({ collection }) => collection === "commands");
+const [latest] = await getChangelog();
 
-// const sortedPosts = getSortedPosts(commandPosts);
-const featuredCommandPosts = commandPosts.filter(({ data }) => data.featured);
-const featuredDocsPosts = docsPosts.filter(({ data }) => data.featured);
+const features = [
+  {
+    title: "Write it like you'd say it",
+    text: "“tomorrow at 6pm” or “in 2 hours” works.",
+  },
+  {
+    title: "Set reoccuring reminders",
+    text: "“Every other Friday“, or “daily until June“.",
+  },
+  {
+    title: "Hard to miss",
+    text: "Snooze it, or be reminded again until it's done.",
+  },
+  {
+    title: "For you and for everybody",
+    text: "Via direct message, or in a channel with friends.",
+  },
+];
 ---
 
 <Layout>
-  <Header />
-  <main id="main-content">
+  <main id="main-content" class="page-width">
     <section id="hero">
-      <div class="overflow-hidden">
-        <div class="drop-in">
-          <h1>Easy reminders</h1>
-          <a
-            target="_blank"
-            href="/rss.xml"
-            class="rss-link"
-            aria-label="rss feed"
-            title="RSS Feed"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="rss-icon"
-              ><path
-                d="M19 20.001C19 11.729 12.271 5 4 5v2c7.168 0 13 5.832 13 13.001h2z"
-              ></path><path
-                d="M12 20.001h2C14 14.486 9.514 10 4 10v2c4.411 0 8 3.589 8 8.001z"
-              ></path><circle cx="6" cy="18" r="2"></circle>
-            </svg>
-          </a>
+      <div>
+        <h1>Easy reminders</h1>
+        <p>{SITE.desc}</p>
+        <div class="buttons">
+          <LinkButton href={INSTALL_URL} primary>
+            Add to Discord
+          </LinkButton>
+          <LinkButton href="/docs/getting-started/">Get started</LinkButton>
         </div>
       </div>
-      <div class="overflow-hidden">
-        <div class="drop-in-2">
-          <p>
-            A user friendly discord bot that let's you set reminders via natural language parsing.
-          </p>
-          <p>
-            Read the docs or check
-            <LinkButton
-              className="hover:text-skin-accent underline underline-offset-4 decoration-dashed"
-              href="/docs/getting-started"
-            >
-              getting-started
-            </LinkButton> for more info.
-          </p>
-        {
-          // only display if at least one social link is enabled
-          (
-            <div class="flex-row mt-8">
-              <div class="social-wrapper">
-                <div class="social-links">Links:</div>
-                <Socials />
-              </div>
-
-              <div class="flex-row gap">
-                <a class="accent button" href="/docs/features">See features</a>
-                <a class="primary button" target="_blank" href="https://discord.com/api/oauth2/authorize?client_id=1073523890439073852&permissions=2147494976&scope=bot%20applications.commands">Add to Discord</a>
-              </div>
-
-            </div>
-          )
-        }
-        </div>
+      <div>
+        <DiscordPreview
+          command="water plants tomorrow at 6pm"
+          title="⏳ water plants"
+          lines={[
+            "📅 Tomorrow at 18:00 · in a day",
+            "📬 Via DM",
+            '👥 <span class="mention">@you</span>',
+          ]}
+          buttons={[
+            { label: "📅 Remind me as well", style: "primary" },
+            { label: "✏️ Edit" },
+            { label: "✕ Cancel / leave", style: "danger" },
+          ]}
+        />
       </div>
     </section>
 
-    <Hr/>
+    <section aria-label="Features">
+      <ul class="features">
+        {features.map(({ title, text }) => (
+          <li>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-
-    <PreviewSection posts={featuredDocsPosts} redirectHref="/docs" sectionName="Docs" redirectName="Documentation" />
-
-    <PreviewSection posts={featuredCommandPosts} redirectHref="/docs/commands" sectionName="Commands" redirectName="All Commands" />
-
-    <PreviewSection posts={changelogPosts} redirectHref="/changelog" sectionName="Changelog" redirectName="Full Changelog" />
+    <PreviewSection
+      redirectHref="/docs/"
+      sectionName="Docs"
+      redirectName="All docs"
+    >
+      <ul class="docs">
+        {docs.map(entry => (
+          <Card entry={entry} />
+        ))}
+      </ul>
+    </PreviewSection>
+    <PreviewSection
+      redirectHref="/docs/commands/"
+      sectionName="Commands"
+      redirectName="All commands"
+    >
+      <ul class="commands">
+        {commands.map(entry => (
+          <li>
+            <a href={getHref(entry)} data-preview>
+              {entry.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </PreviewSection>
+    <PreviewSection
+      redirectHref="/changelog/"
+      sectionName="What's new"
+      redirectName="Full changelog"
+    >
+      <p class="news">
+        <a href={getHref(latest)}>{latest.data.title}</a>
+        {latest.data.description}
+      </p>
+    </PreviewSection>
   </main>
-
-  <Footer />
 </Layout>
 
 <style>
-  /* ===== Hero Section ===== */
+  main {
+    padding-bottom: 5rem;
+  }
   #hero {
-    @apply pt-8 pb-6;
-    margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    align-items: center;
+    gap: 2.5rem 4rem;
+    padding-block: clamp(2.5rem, 8vw, 5.5rem) clamp(2.5rem, 6vw, 4rem);
   }
-  #hero h1 {
-    @apply my-4 inline-block text-3xl font-bold sm:my-8 sm:text-5xl;
-  }
-  #hero .rss-link {
-    @apply mb-6;
-  }
-  #hero .rss-icon {
-    @apply mb-2 h-6 w-6 scale-110 fill-skin-accent sm:mb-3 sm:scale-125;
+  h1 {
+    font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
   }
   #hero p {
-    @apply my-2;
+    max-width: 34rem;
+    margin-top: 1.25rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
   }
-  .social-wrapper {
-    @apply flex w-full flex-row items-center sm:w-auto sm:flex-row sm:items-center;
-  }
-  .social-links {
-    @apply mr-2 mb-1 whitespace-nowrap sm:mb-0;
+  .buttons {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    align-self: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
   }
-
-  .all-posts-btn-wrapper {
-    @apply my-8 text-center;
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 2rem;
+    padding-block: 2.5rem;
+    border-block: 1px solid var(--line);
   }
-
-  .primary {
-    transition-property: background-color, color;
-    transition-duration: 0.3s;
-    transition-timing-function: ease;
-    color: theme(textColor.skin.accent);
-    border-color: theme(textColor.skin.accent);
-    background-color: inherit;
-  }
-
-  .primary:hover {
-    transition-property: background-color, color;
-    transition-duration: 0.3s;
-    transition-timing-function: ease;
-    background-color: theme(textColor.skin.accent);
-    color: theme(textColor.skin.inverted);
-  }
-
-  .accent {
-    transition-property: background-color, color;
-    transition-duration: 0.3s;
-    transition-timing-function: ease;
-    color: theme(textColor.skin.base);
-    border-color: theme(textColor.skin.base);
-    background-color: inherit;
-  }
-
-  .accent:hover {
-    transition-property: background-color, color;
-    transition-duration: 0.3s;
-    transition-timing-function: ease;
-    background-color: theme(textColor.skin.base);
-    color: theme(textColor.skin.inverted);
-  }
-
-  .button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-width: 2px;
-    border-radius: 0.6rem;
-    font-size: 1rem;
-    padding: 0.6rem 1rem;
+  .features h2 {
     font-weight: 600;
-    overflow: hidden;
-    -webkit-tap-highlight-color: transparent;
+  }
+  .features p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.65;
   }
 
-  .gap {
+  .docs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
     gap: 1rem;
   }
-
-  .flex-row {
+  .commands {
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .commands a {
+    display: block;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    font-size: 0.9375rem;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .commands a:hover {
+    border-color: var(--accent);
+    background-color: var(--card);
+  }
+  .news {
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .news a {
+    margin-right: 1ch;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .news a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
 
-  @media(max-width: 675px) {
-    .flex-row {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .social-wrapper {
-      flex-direction: row;
-      margin-bottom: 1rem;
-    }
-  }
-
-  .flex-row-5 {
-    @apply flex-row sm:flex-col
-  }
-
-  /* animation class and keyframes */
-  .overflow-hidden {
-    overflow: hidden;
-  }
-
-  .drop-in {
-  animation: drop-in 1s ease 200ms backwards;
-  }
-
-  .drop-in-2 {
-  animation: drop-in 1100ms ease 600ms backwards;
-  }
-
-  .drop-in-3 {
-  animation: drop-in 1200ms ease 750ms backwards;
-  }
-
-  @keyframes drop-in {
-    from {
-      opacity: 0;
-      transform: translateY(-100px);
-    }
-    to {
-      opacity: 1;
-      transform: translate(0px);
+  @media (max-width: 30rem) {
+    .buttons {
+      display: grid;
     }
   }
-
 </style>

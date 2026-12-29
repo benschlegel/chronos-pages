@@ -1,81 +1,41 @@
 ---
-import { SITE } from "@config";
-import Layout from "@layouts/Layout.astro";
-import Main from "@layouts/Main.astro";
-import Header, { activeNavType } from "@components/Header.astro";
-import Footer from "@components/Footer.astro";
-import Card from "@components/Card";
-import LinkButton from "@components/LinkButton.astro";
-import slugify from "@utils/slugify";
-import type { CollectionEntry } from "astro:content";
+import Card from "@components/Card.astro";
+import type { Entry } from "@utils/wiki";
+import Main, { type Props as MainProps } from "./Main.astro";
 
-export interface Props {
-  pageNum: number;
-  totalPages: number;
-  posts: CollectionEntry<"commands">[] | CollectionEntry<"docs">[] | CollectionEntry<"changelog">[];
-  title: string;
-  activeNav?: activeNavType;
-  href?: string;
-  pageDesc?: string;
+export interface Props extends MainProps {
+  groups: { title?: string; entries: Entry[] }[];
 }
 
-const { pageNum, totalPages, posts, activeNav, title, pageDesc, href } = Astro.props;
-
-const prev = pageNum > 1 ? "" : "disabled";
-const next = pageNum < totalPages ? "" : "disabled";
+const { groups, ...main } = Astro.props;
 ---
 
-<Layout title={`${title} | ${SITE.title}`}>
-  <Header activeNav={activeNav} />
-  <Main pageTitle={title} pageDesc={pageDesc}>
-    <ul>
-      {
-        posts.map(({ data }) => (
-          <Card href={`/${href ? href : activeNav}/${slugify(data)}`} frontmatter={data} />
-        ))
-      }
-    </ul>
-  </Main>
-
-  {
-    totalPages > 1 && (
-      <nav class="pagination-wrapper" aria-label="Pagination">
-        <LinkButton
-          disabled={prev === "disabled"}
-          href={`/posts${pageNum - 1 !== 1 ? "/" + (pageNum - 1) : ""}`}
-          className={`mr-4 select-none ${prev}`}
-          ariaLabel="Previous"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class={`${prev}-svg`}>
-            <path d="M12.707 17.293 8.414 13H18v-2H8.414l4.293-4.293-1.414-1.414L4.586 12l6.707 6.707z" />
-          </svg>
-          Prev
-        </LinkButton>
-        <LinkButton
-          disabled={next === "disabled"}
-          href={`/posts/${pageNum + 1}`}
-          className={`ml-4 select-none ${next}`}
-          ariaLabel="Next"
-        >
-          Next
-          <svg xmlns="http://www.w3.org/2000/svg" class={`${next}-svg`}>
-            <path d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z" />
-          </svg>
-        </LinkButton>
-      </nav>
-    )
-  }
-  <Footer noMarginTop={totalPages > 1} />
-</Layout>
+<Main {...main}>
+  <slot />
+  {groups.map(({ title, entries }) => (
+    <section>
+      {title && <h2>{title}</h2>}
+      <ul>
+        {entries.map(entry => (
+          <Card entry={entry} headingLevel={title ? "h3" : "h2"} />
+        ))}
+      </ul>
+    </section>
+  ))}
+</Main>
 
 <style>
-  .pagination-wrapper {
-    @apply mt-auto mb-8 flex justify-center;
+  section + section {
+    margin-top: 2.5rem;
   }
-  .disabled {
-    @apply pointer-events-none select-none opacity-50 hover:text-skin-base group-hover:fill-skin-base;
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
   }
-  .disabled-svg {
-    @apply group-hover:!fill-skin-base;
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
   }
 </style>

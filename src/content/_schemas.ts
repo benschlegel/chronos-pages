@@ -1,17 +1,23 @@
-import { z } from "astro:content";
+import { z } from "astro/zod";
 
-export const blogSchema = z
+/** Groups of the sidebar, in the order they are displayed */
+export const SECTIONS = ["Start here", "Guides", "Commands", "Help"] as const;
+
+export const postSchema = z
   .object({
-    author: z.string().optional(),
-    pubDatetime: z.date().optional(),
     title: z.string(),
-    postSlug: z.string().optional(),
-    featured: z.boolean().optional(),
-    draft: z.boolean().optional(),
-    tags: z.array(z.string()).default(["other"]),
-    ogImage: z.string().optional(),
     description: z.string(),
+    /** Position within its section */
+    order: z.number().default(99),
+    section: z.enum(SECTIONS).optional(),
+    /** Displayed on the landing page */
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(false),
+    tags: z.array(z.string()).default([]),
+    author: z.string().optional(),
+    /** Only used by the changelog */
+    pubDatetime: z.date().optional(),
   })
   .strict();
 
-export type BlogFrontmatter = z.infer<typeof blogSchema>;
+export type PostFrontmatter = z.infer<typeof postSchema>;

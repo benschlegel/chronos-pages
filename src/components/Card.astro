@@ -1,0 +1,66 @@
+---
+import { getHref, type Entry } from "@utils/wiki";
+import Datetime from "./Datetime.astro";
+
+export interface Props {
+  entry: Entry;
+  headingLevel?: "h2" | "h3";
+}
+
+const { entry, headingLevel: Heading = "h3" } = Astro.props;
+const { title, description, pubDatetime } = entry.data;
+---
+
+<li>
+  <Heading>
+    <a href={getHref(entry)}>{title}</a>
+  </Heading>
+  {pubDatetime && <Datetime datetime={pubDatetime} />}
+  <p>{description}</p>
+</li>
+
+<style>
+  li {
+    position: relative;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+  a {
+    font-weight: 600;
+    transition: color 0.15s ease;
+    overflow-wrap: anywhere;
+  }
+  /* Makes the whole card clickable */
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  a:focus-visible {
+    outline: none;
+  }
+  li:has(a:focus-visible) {
+    outline: 2px dashed var(--accent);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) {
+    li:hover {
+      border-color: var(--accent);
+      background-color: var(--card);
+    }
+    li:hover a {
+      color: var(--accent);
+    }
+  }
+  p {
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+</style>

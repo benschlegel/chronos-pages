@@ -1,36 +1,25 @@
 ---
 layout: ../layouts/AboutLayout.astro
-title: "About"
+title: About
 ---
 
-AstroPaper is a minimal, responsive and SEO-friendly Astro blog theme. I designed and crafted this based on [my personal blog](https://satnaing.dev/blog).
+Chronos is a Discord bot for reminders. It was born from the need of an easy way to set reminders, which shouldn't require date pickers, forms or special syntax that slows you down and distract from your reminder.
 
-This theme is aimed to be accessible out of the box. Light and dark mode are supported by
-default and additional color schemes can also be configured.
+It's made by me, [Ben Schlegel](https:/bschlegel.com) and I started working on it in February 2023.
 
-This theme is self-documented \_ which means articles/posts in this theme can also be considered as documentations. So, see the documentation for more info.
+## Open source
 
-<div>
-  <img src="/assets/dev.svg" class="sm:w-1/2 mx-auto" alt="coding dev illustration">
-</div>
+The [bot](https://github.com/benschlegel/Chronos) and [this website](https://github.com/benschlegel/chronos-pages) are both on GitHub. Chronos is licensed under AGPL-3.0, so you're free to look into it, change it or [host it yourself](/docs/self-hosting/).
 
-## Tech Stack
+## Get in touch
 
-This theme is written in vanilla JavaScript (+ TypeScript for type checking) and a little bit of ReactJS for some interactions. TailwindCSS is used for styling; and Markdown is used for blog contents.
+- **Found a bug or have an idea?** Open an [issue](https://github.com/benschlegel/Chronos/issues)
+- **Found a mistake in the wiki?** There's a link to _Improve this page_ at the end of every page
+- **Anything else?** Send an email to [me@bschlegel.dev](mailto:me@bschlegel.dev)
 
-## Features
+## Credits
 
-Here are certain features of this site.
+- [chrono](https://github.com/wanasit/chrono) helps to understand dates
+- This website is built with [Astro](https://astro.build) and originally based on [AstroPaper](https://github.com/satnaing/astro-paper) by Sat Naing
 
-- fully responsive and accessible
-- SEO-friendly
-- light & dark mode
-- fuzzy search
-- super fast performance
-- draft posts
-- pagination
-- sitemap & rss feed
-- highly customizable
-
-If you like this theme, you can star/contribute to the [repo](https://github.com/satnaing/astro-paper).  
-Or you can even give any feedback via my [email](mailto:contact@satnaing.dev).
+Chronos isn't affiliated with Discord.
