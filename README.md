@@ -1,63 +1,79 @@
-# Chronos website
+<h3 align="center">
+  <img src="public/chronos-icon.png" width="120" alt="Logo"/><br/>
+  <br/>
+  Website and wiki for <a href="https://github.com/benschlegel/Chronos">Chronos</a>, a Discord bot that lets you set reminders using natural language.
+</h3>
 
-Website and wiki of [Chronos](https://github.com/benschlegel/Chronos), a Discord bot for reminders. Available at [chronos.bschlegel.com](https://chronos.bschlegel.com).
+<h6 align="center">
+  <a href="#showcase">Showcase</a>
+  ·
+  <a href="#features">Features</a>
+  ·
+  <a href="#getting-started">Getting Started</a>
+  ·
+  <a href="#adding-content">Adding content</a>
+</h6>
 
-Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
+<p align="center">
+  <a href="https://github.com/benschlegel/chronos-pages/stargazers">
+    <img alt="Stargazers" src="https://img.shields.io/github/stars/benschlegel/chronos-pages?style=for-the-badge&logo=starship&color=C9CBFF&logoColor=D9E0EE&labelColor=302D41"/></a>
+  <a href="https://github.com/benschlegel/chronos-pages/issues">
+    <img alt="Issues" src="https://img.shields.io/github/issues/benschlegel/chronos-pages?style=for-the-badge&logo=gitbook&color=B5E8E0&logoColor=D9E0EE&labelColor=302D41"/></a>
+  <a href="https://github.com/benschlegel/chronos-pages/graphs/contributors">
+    <img alt="Contributors" src="https://img.shields.io/github/contributors/benschlegel/chronos-pages?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEOUUwRUUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS11c2VyIj48cGF0aCBkPSJNMTkgMjF2LTJhNCA0IDAgMCAwLTQtNEg5YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg==&logoColor=fff&style=for-the-badge&labelColor=302D41&color=7dc4e4"/></a>
+  <a href="https://chronos.bschlegel.com">
+    <img alt="Link to website" src="https://img.shields.io/badge/View%20Website-000?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEOUUwRUUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1nbG9iZSI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz48cGF0aCBkPSJNMTIgMmExNC41IDE0LjUgMCAwIDAgMCAyMCAxNC41IDE0LjUgMCAwIDAgMC0yMCIvPjxwYXRoIGQ9Ik0yIDEyaDIwIi8+PC9zdmc+&logoColor=fff&style=for-the-badge&labelColor=302D41&color=eed49f"/></a>
+  <a href="https://discord.com/oauth2/authorize?client_id=1585814307365462048">
+    <img alt="Add to Discord" src="https://img.shields.io/badge/Add%20to%20Discord-000?logo=discord&logoColor=D9E0EE&style=for-the-badge&labelColor=302D41&color=5865F2"/></a>
+</p>
 
-## Development
+## Showcase
 
-You need [Node.js](https://nodejs.org) (see `.nvmrc`) and [pnpm](https://pnpm.io) 10, e.g. by running `corepack enable`.
+![Showcase (creating a reminder in Discord and receiving it)](images/demo.gif)
+
+## Features
+
+This project was built using [`Astro`](https://astro.build/) and [`tailwindcss`](https://tailwindcss.com/).
+
+- 🎨 Light + dark mode (with clock view transition animation for theme switch)
+- 🔎 Full-text search (with keyboard navigation) + previews when hovering links
+- 📱 Fully responsive
+- 📖 Wiki and guides for everything the bot can do
+- 📗 Engaging landing page
+- 🌟 Clean and inviting design
+- 🕵 Anonymous analytics (using [`Plausible`](https://plausible.io/))
+
+## Getting Started
+
+First, clone the project locally and install dependencies (you need [`pnpm`](https://pnpm.io/) and the node version in `.nvmrc`).
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-| Command        | What it does                                       |
-| :------------- | :------------------------------------------------- |
-| `pnpm dev`     | Starts a local server at `localhost:4321`          |
-| `pnpm build`   | Builds the website to `dist/`                      |
-| `pnpm preview` | Shows the result of the last build                 |
-| `pnpm check`   | Checks types                                       |
-| `pnpm lint`    | Lints the code                                     |
-| `pnpm format`  | Formats the code                                   |
-| `pnpm cz`      | Commits changes using conventional commit messages |
+You should now be able to see the website running on `localhost:4321`.
 
-## Writing content
+To build the project, you can run
 
-All content is in `src/content`, the name of a file is also its url:
-
-| Folder      | Url                |
-| :---------- | :----------------- |
-| `docs`      | `/docs/…`          |
-| `commands`  | `/docs/commands/…` |
-| `changelog` | `/changelog/…`     |
-
-Pages show up in the sidebar, the search, the sitemap and in link previews automatically. They start with a few properties, which are defined in `src/content/_schemas.ts`:
-
-```yaml
----
-title: Dates and times
-description: Displayed below the title and in link previews.
-section: Guides # Group in the sidebar, not needed for commands and the changelog
-order: 1 # Position within its group
-featured: true # Optional, also shows the page on the landing page
-tags: [dates]
----
+```bash
+pnpm build
+pnpm preview
 ```
 
-Versions in the changelog need a `pubDatetime`, e.g. `2026-12-26`.
+## Adding content
 
-### After a new version of the bot
+All pages are markdown files under `src/content` (`docs`, `commands` and `changelog`). New files automatically show up in the sidebar and search, all available properties can be found in `src/content/_schemas.ts`.
 
-1. Add the version to `src/content/changelog`
-2. Update the affected pages in `src/content/commands` and `src/content/docs`
-3. If the bot requires different permissions, update `PERMISSIONS` in `src/config.ts` and the links in `getting-started.md` and `server-admins.md`
+If you want to host this yourself, make sure to change the values in `src/config.ts`.
 
-## Deployment
+## About
 
-The website is hosted on Cloudflare Pages, using `pnpm build` and the folder `dist`. It needs the Node.js version in `.nvmrc`.
+Originally based on [AstroPaper](https://github.com/satnaing/astro-paper). Not affiliated with Discord.
 
-## License
+## Sponsor
 
-Originally based on [AstroPaper](https://github.com/satnaing/astro-paper) by Sat Naing, licensed under the MIT License.
+If you like this project, you can support me here
+
+<a href="https://ko-fi.com/bschlegel">
+  <img alt="Link to Ko-fi" src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-000?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEOUUwRUUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1jb2ZmZWUiPjxwYXRoIGQ9Ik0xMCAydjIiLz48cGF0aCBkPSJNMTQgMnYyIi8+PHBhdGggZD0iTTE2IDhhMSAxIDAgMCAxIDEgMXY4YTQgNCAwIDAgMS00IDRIN2E0IDQgMCAwIDEtNC00VjlhMSAxIDAgMCAxIDEtMWgxNGE0IDQgMCAxIDEgMCA4aC0xIi8+PHBhdGggZD0iTTYgMnYyIi8+PC9zdmc+&logoColor=D9E0EE&style=for-the-badge&labelColor=302D41&color=f5a97f"/></a>
