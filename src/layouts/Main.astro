@@ -35,6 +35,13 @@ const hasToc = toc.length > 1;
         } catch {
           // Storage can be blocked by the browser
         }
+        // Shows the current page, e.g. after opening it from the footer
+        const link = sidebar.querySelector("[aria-current]");
+        if (!link) return;
+        const area = sidebar.getBoundingClientRect();
+        const { top, bottom } = link.getBoundingClientRect();
+        if (top < area.top || bottom > area.bottom)
+          sidebar.scrollTop += (top + bottom - area.top - area.bottom) / 2;
       })();
     </script>
     <details class="mobile-menu">

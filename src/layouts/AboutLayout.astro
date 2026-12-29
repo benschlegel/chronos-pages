@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from "astro";
+import Prose from "@components/Prose.astro";
 import Main from "./Main.astro";
 
 export interface Props {
@@ -16,7 +17,7 @@ const { frontmatter, headings } = Astro.props;
   activeNav="about"
   headings={headings}
 >
-  <article class="prose">
+  <Prose>
     <slot />
-  </article>
+  </Prose>
 </Main>

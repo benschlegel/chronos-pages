@@ -1,0 +1,9 @@
+---
+/** Content written in markdown. Turns its headings into links to themselves, "#" is added in base.css */
+const html = (await Astro.slots.render("default")).replace(
+  /<h([2-4]) id="([^"]+)">(.*?)<\/h\1>/gs,
+  '<h$1 id="$2"><a class="heading-link" href="#$2">$3</a></h$1>'
+);
+---
+
+<article class="prose" set:html={html} />

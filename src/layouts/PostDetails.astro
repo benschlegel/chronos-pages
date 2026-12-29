@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import Datetime from "@components/Datetime.astro";
 import type { activeNavType } from "@components/Header.astro";
+import Prose from "@components/Prose.astro";
 import Tag from "@components/Tag.astro";
 import { SITE } from "@config";
 import { slugifyAll } from "@utils/slugify";
@@ -49,9 +50,9 @@ const pagination = [
   headings={headings}
 >
   {pubDatetime && <Datetime slot="meta" datetime={pubDatetime} />}
-  <article class="prose">
+  <Prose>
     <Content />
-  </article>
+  </Prose>
 
   <footer>
     <ul class="tags" aria-label="Tags">

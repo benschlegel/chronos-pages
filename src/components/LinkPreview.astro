@@ -76,7 +76,7 @@
     const item = list?.find(item => item.href === href);
     if (!item || link !== current) return;
 
-    title.textContent = [item.title, item.heading].filter(Boolean).join(" › ");
+    title.textContent = item.title;
     text.textContent = item.text;
     card.showPopover();
 

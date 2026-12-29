@@ -1,5 +1,11 @@
 import Fuse from "fuse.js";
-import { useEffect, useMemo, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
 import type { SearchItem } from "../pages/search.json";
 
 const MIN_LENGTH = 2;
@@ -39,6 +45,10 @@ export default function Search() {
   const [query, setQuery] = useState("");
   const [items, setItems] = useState<SearchItem[]>();
   const [hasFailed, setHasFailed] = useState(false);
+  /** Result that is opened with enter */
+  const [selected, setSelected] = useState(0);
+  const input = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     setQuery(new URLSearchParams(window.location.search).get("q") ?? "");
@@ -68,6 +78,7 @@ export default function Search() {
 
   function handleChange(value: string) {
     setQuery(value);
+    setSelected(0);
     // Can be shared, but doesn't add every letter to the browser history
     const url = new URL(window.location.href);
     if (value) url.searchParams.set("q", value);
@@ -86,6 +97,31 @@ export default function Search() {
     [fuse, search, isSearching]
   );
 
+  /** The focus stays in the text field, so it's possible to keep typing */
+  function handleKeyDown(event: KeyboardEvent) {
+    // Enter and arrows are also used to pick characters, e.g. in Japanese
+    if (event.nativeEvent.isComposing) return;
+    // Phones: the search key only closes the keyboard, so the results can be read
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    if (event.key === "Enter" && isTouch && selected === 0) {
+      input.current?.blur();
+      return;
+    }
+    if (results.length === 0) return;
+    const links = list.current?.querySelectorAll("a");
+    if (event.key === "Enter") {
+      event.preventDefault();
+      links?.[selected]?.click();
+      return;
+    }
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const next = (selected + step + results.length) % results.length;
+    setSelected(next);
+    links?.[next]?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }
+
   let status = "";
   if (hasFailed)
     status = "The search couldn't be loaded. Try to reload the page.";
@@ -101,8 +137,17 @@ export default function Search() {
         Search the wiki
       </label>
       <input
+        ref={input}
         id="search-input"
         type="search"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded={results.length > 0}
+        aria-controls="search-results"
+        aria-activedescendant={
+          results.length > 0 ? `search-result-${selected}` : undefined
+        }
+        onKeyDown={handleKeyDown}
         className="block w-full rounded-lg border border-line bg-card px-4 py-3 text-base outline-none placeholder:text-muted focus:border-accent"
         placeholder="e.g. repeat every weekday"
         value={query}
@@ -119,23 +164,45 @@ export default function Search() {
               key={example}
               type="button"
               className="rounded-lg border border-line px-3 py-1.5 text-ink hover:border-accent"
-              onClick={() => handleChange(example)}
+              onClick={() => {
+                handleChange(example);
+                input.current?.focus();
+              }}
             >
               {example}
             </button>
           ))}
         </p>
       )}
-      <p className="mt-4 text-sm text-muted empty:hidden" role="status">
-        {status}
-      </p>
+      <div className="mt-4 flex justify-between gap-4 text-sm text-muted">
+        <p role="status">{status}</p>
+        {results.length > 0 && (
+          <p className="hidden pointer-fine:block" aria-hidden="true">
+            ↑ ↓ to select, Enter to open
+          </p>
+        )}
+      </div>
 
-      <ul className="mt-4 space-y-3">
-        {results.map(({ item }) => (
-          <li key={item.href}>
+      <ul
+        ref={list}
+        id="search-results"
+        role="listbox"
+        aria-label="Results"
+        className="mt-4 space-y-3"
+      >
+        {results.map(({ item }, i) => (
+          <li key={item.href} role="presentation">
             <a
+              id={`search-result-${i}`}
+              role="option"
+              aria-selected={i === selected}
               href={item.href}
-              className="block rounded-xl border border-line px-5 py-4 transition-colors hover:border-accent hover:bg-card"
+              onPointerMove={event => {
+                // Scrolling with a finger doesn't select anything
+                if (event.pointerType !== "touch") setSelected(i);
+              }}
+              onFocus={() => setSelected(i)}
+              className="block scroll-mb-4 rounded-xl border border-line px-5 py-4 aria-selected:border-accent aria-selected:bg-card"
             >
               <span className="font-semibold">
                 {item.title}

@@ -273,6 +273,21 @@ html:not([data-theme-switch]) {
   margin-top: 2.5em;
   font-size: 1.4em;
 }
+.prose .heading-link {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+.prose .heading-link::after {
+  content: "#" / "";
+  margin-left: 0.5ch;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.prose .heading-link:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
 .prose :where(a) {
   text-decoration-color: var(--accent);
   text-underline-offset: 0.3em;
@@ -324,6 +339,12 @@ html:not([data-theme-switch]) {
 .prose :where(th, td) {
   min-width: 9rem;
   vertical-align: top;
+}
+/* Phones: three columns fit without scrolling */
+@media (max-width: 30rem) {
+  .prose :where(table:has(th:nth-child(3))) :where(th, td) {
+    min-width: 5.5rem;
+  }
 }
 
 .astro-code,

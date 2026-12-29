@@ -11,6 +11,8 @@ interface Button {
 export interface Props {
   /** What the user typed, without the option for commands that don't have one */
   command?: string;
+  /** Part of the command that contains the date. Makes the text field stand out, use `<mark>` for the date in the answer */
+  highlight?: string;
   name?: string;
   option?: string;
   title?: string;
@@ -24,10 +26,13 @@ export interface Props {
   buttons?: Button[];
   /** Most answers are a card, embeds don't have the orange line and some are only text */
   look?: "card" | "embed" | "text";
+  /** Types the command and shows the answer afterwards. Only plays once, then it looks like every other preview */
+  animated?: boolean;
 }
 
 const {
   command,
+  highlight,
   name = "/remindme",
   option = "reminder",
   title,
@@ -37,17 +42,27 @@ const {
   hint,
   buttons = [],
   look = "card",
+  animated,
 } = Astro.props;
+
+const [before, after] = highlight
+  ? (command ?? "").split(highlight)
+  : [command];
 ---
 
 <figure class="not-prose">
-  <div class="discord">
-    <p class="input">
+  <div class="discord" data-animation={animated && "waiting"}>
+    {highlight && <p class="label">You write</p>}
+    <p class:list={["input", { highlighted: highlight }]}>
       <span class="name">{name}</span>
       {command && (
         <span class="option">
           <span>{option}</span>
-          <span>{command}</span>
+          <span class="typed">
+            {before}
+            {highlight && <mark>{highlight}</mark>}
+            {after}
+          </span>
         </span>
       )}
     </p>
@@ -92,6 +107,68 @@ const {
       </div>
     </div>
   </div>
+  {
+    /* Not bundled, so it already runs before the preview is displayed */
+    animated && <script is:inline>
+      (() => {
+        const START = 700;
+        const LETTER = 50;
+        const SEND = 500;
+        const preview = document.currentScript.previousElementSibling;
+        const typed = preview.querySelector(".typed");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          delete preview.dataset.animation;
+          return;
+        }
+
+        function play() {
+          // Letters that weren't typed yet are transparent, so nothing moves while typing
+          const original = [...typed.childNodes].map(n => n.cloneNode(true));
+          const letters = [];
+          const walker = document.createTreeWalker(typed, 4);
+          const texts = [];
+          while (walker.nextNode()) texts.push(walker.currentNode);
+          for (const text of texts) {
+            const parts = [...text.data.replace(/\s+/g, " ")].map(letter => {
+              const span = document.createElement("span");
+              span.className = "letter";
+              span.textContent = letter;
+              return span;
+            });
+            text.replaceWith(...parts);
+            letters.push(...parts);
+          }
+          preview.dataset.animation = "typing";
+
+          let count = 0;
+          function type() {
+            letters[count - 1]?.classList.remove("last");
+            if (count === letters.length) {
+              typed.replaceChildren(...original);
+              preview.dataset.animation = "answered";
+              return;
+            }
+            const letter = letters[count++];
+            letter.classList.add("shown", "last");
+            const isLast = count === letters.length;
+            const isSpace = !letter.textContent.trim();
+            setTimeout(type, isLast ? SEND : LETTER * (isSpace ? 1.7 : 1));
+          }
+          setTimeout(type, START);
+        }
+
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+            play();
+          },
+          { threshold: 0.35 }
+        );
+        observer.observe(preview);
+      })();
+    </script>
+  }
 </figure>
 
 <style>
@@ -157,6 +234,30 @@ const {
   .option span + span {
     border-left: 1px solid var(--border);
     color: var(--strong);
+  }
+
+  /* On the landing page: shows at first glance what to write, and what the bot makes of it */
+  .label {
+    padding: 0.9rem 1.1rem 0;
+    color: var(--subtle);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .input.highlighted {
+    margin: 0.4rem 1.1rem 0;
+    padding: 0.8rem 0.9rem;
+    border: 2px solid var(--accent);
+    border-radius: 0.6rem;
+    font-size: 1.0625rem;
+  }
+  .highlighted .option {
+    font-size: inherit;
+  }
+  mark,
+  .answer :global(mark) {
+    background-color: transparent;
+    color: var(--accent);
+    font-weight: 600;
   }
 
   .message {
@@ -286,10 +387,56 @@ const {
     color: white;
   }
 
+  /* Without scripts or with reduced motion, everything is visible from the start */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-animation="waiting"] .typed > :global(*),
+    [data-animation="waiting"] .message,
+    [data-animation="typing"] .message {
+      opacity: 0;
+    }
+    [data-animation="waiting"] .option .typed,
+    .typed :global(.letter:not(.shown)) {
+      color: transparent;
+    }
+    .typed :global(.letter) {
+      padding: 0;
+      border: 0;
+    }
+    /* Doesn't use any space, so the text stays where it is */
+    .typed :global(.last) {
+      box-shadow: 2px 0 0 var(--strong);
+    }
+    [data-animation="answered"] .message {
+      animation: arrive 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
+    [data-animation="answered"] .answer :global(mark) {
+      border-radius: 0.15rem;
+      animation: glow 0.9s 0.45s ease-in-out;
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes glow {
+    50% {
+      background-color: rgb(255 138 56 / 0.28);
+      box-shadow: 0 0 0 0.2rem rgb(255 138 56 / 0.28);
+    }
+  }
+
   /* Phones: the card uses the full width */
   @container (max-width: 27rem) {
-    .input {
+    .input,
+    .label {
       padding-inline: 0.9rem;
+    }
+    .input.highlighted {
+      margin-inline: 0.9rem;
+      padding: 0.7rem 0.75rem;
+      font-size: 1rem;
     }
     .message {
       grid-template-columns: 1.75rem minmax(0, 1fr);

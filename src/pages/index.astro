@@ -18,8 +18,8 @@ const features = [
     text: "“tomorrow at 6pm” or “in 2 hours” works.",
   },
   {
-    title: "Set reoccuring reminders",
-    text: "“Every other Friday“, or “daily until June“.",
+    title: "Set recurring reminders",
+    text: "“Every other Friday”, or “daily until June”.",
   },
   {
     title: "Hard to miss",
@@ -47,10 +47,12 @@ const features = [
       </div>
       <div>
         <DiscordPreview
+          animated
           command="water plants tomorrow at 6pm"
+          highlight="tomorrow at 6pm"
           title="⏳ water plants"
           lines={[
-            "📅 Tomorrow at 18:00 · in a day",
+            "📅 <mark>Tomorrow at 18:00</mark> · in a day",
             "📬 Via DM",
             '👥 <span class="mention">@you</span>',
           ]}

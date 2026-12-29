@@ -1,6 +1,9 @@
 // Loaded in <head> and blocking on purpose, so the page never flashes in the wrong theme
 (() => {
-  const defaultTheme = "dark"; // "light" | "dark"
+  // Same as the device, until somebody uses the button
+  const defaultTheme = matchMedia("(prefers-color-scheme: light)").matches
+    ? "light"
+    : "dark";
   const colors = { light: "#f6eee1", dark: "#1b202e" };
   const root = document.documentElement;
 
