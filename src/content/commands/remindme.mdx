@@ -16,16 +16,15 @@ import DiscordPreview from "../../components/DiscordPreview.astro";
 <DiscordPreview
   command="standup every weekday at 9:30 until june"
   title="⏳ standup"
+  heading={1}
   lines={[
     "📅 Tomorrow at 09:30 · in 21 hours",
     "📬 Via DM",
     "🔁 Repeats every weekday until 31 May 2027",
-    '👥 <span class="mention">@you</span>',
   ]}
   buttons={[
-    { label: "📅 Remind me as well", style: "primary" },
     { label: "✏️ Edit" },
-    { label: "✕ Cancel / leave", style: "danger" },
+    { label: "✕ Cancel reminder", style: "danger" },
     { label: "⚙️ More" },
   ]}
 />

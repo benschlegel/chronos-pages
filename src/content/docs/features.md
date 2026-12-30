@@ -8,7 +8,7 @@ tags: [basics]
 
 ## Creating reminders
 
-- **Natural language:** write `dentist on 24 march at 10:00` instead of filling out forms. See [Dates and times](/docs/dates-and-times/)
+- **Natural language:** write `dentist on 24 march at 10:00` instead of filling out forms, [no AI involved](/docs/privacy/#no-ai). See [Dates and times](/docs/dates-and-times/)
 - **Preview while typing:** you see the date before you send the command
 - **Repeating reminders:** several times per day, on certain weekdays, every other week, on the first monday of the month, yearly, with or without an end. See [Repeating reminders](/docs/repeating-reminders/)
 - **Remind me about this:** turns any message into a reminder that links back to it

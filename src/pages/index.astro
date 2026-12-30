@@ -51,15 +51,14 @@ const features = [
           command="water plants tomorrow at 6pm"
           highlight="tomorrow at 6pm"
           title="⏳ water plants"
+          heading={1}
           lines={[
-            "📅 <mark>Tomorrow at 18:00</mark> · in a day",
+            "📅 <mark>Tomorrow at 18:00</mark> · in 1 day 3 hours",
             "📬 Via DM",
-            '👥 <span class="mention">@you</span>',
           ]}
           buttons={[
-            { label: "📅 Remind me as well", style: "primary" },
             { label: "✏️ Edit" },
-            { label: "✕ Cancel / leave", style: "danger" },
+            { label: "✕ Cancel reminder", style: "danger" },
             { label: "⚙️ More" },
           ]}
         />

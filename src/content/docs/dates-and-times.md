@@ -9,6 +9,8 @@ tags: [dates, reference]
 
 Write the date like you'd say it out loud, in plain English. It works the same in [`/remindme`](/docs/commands/remindme/), in direct messages and when you edit or snooze a reminder.
 
+Parsing works [without AI](/docs/privacy/#no-ai). Chronos follows fixed rules, so you don't need to be worried about your reminders being sent anywhere else to be understood correctly.
+
 ## In a while
 
 | You write                           | You're reminded                  |

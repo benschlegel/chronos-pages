@@ -36,7 +36,11 @@ There are 5 reminders on each page, sorted by due date. Only you can see the lis
     },
   ]}
   hint="Page 1/1 · 2 reminders in channels you moderate"
-  buttons={[{ label: "⬅️" }, { label: "➡️" }, { label: "🔄" }]}
+  buttons={[
+    { label: "⬅️", disabled: true },
+    { label: "➡️", disabled: true },
+    { label: "🔄" },
+  ]}
 />
 
 Press _Cancel…_ and confirm it to cancel a reminder for everyone. The creator gets a short message and can't restore it.

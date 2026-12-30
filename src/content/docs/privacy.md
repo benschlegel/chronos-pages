@@ -34,6 +34,12 @@ Chronos can't read the messages in your server. It only sees:
 
 Reminders in a channel can be seen by everyone in that channel. If you use `/remindme` in a server with Chronos, others can also see the confirmation with the text of your reminder, even if the reminder itself is sent via direct message. To avoid that, set `private` to _True_, send Chronos a direct message or use [Remind me about this](/docs/commands/remind-me-about-this/).
 
+## No AI
+
+Chronos doesn't use AI to parse reminders. Your text is being understood by fixed rules, using the open source library [chrono](https://github.com/wanasit/chrono) to find dates, with some further custom additions to support more dates and phrases. This happens in the bot itself, so your reminders are never sent to an AI service or used to train one.
+
+Don't want to take my word for it? The [code is on GitHub](https://github.com/benschlegel/Chronos).
+
 ## This website
 
 Visits are counted using [Plausible](https://plausible.io/data-policy), which runs on my own server. It doesn't use cookies and only shows totals, like the number of visits per page, the country, the type of device and which links were visited.
