@@ -20,6 +20,13 @@ export const ANALYTICS_SCRIPT =
 
 export const SOCIALS: SocialObjects = [
   {
+    name: "Discord",
+    // Redirects to the invite, see public/_redirects
+    href: "/discord",
+    linkTitle: "Join the support server",
+    active: true,
+  },
+  {
     name: "Github",
     href: "https://github.com/benschlegel/Chronos",
     linkTitle: `${SITE.title} on Github`,
@@ -47,6 +54,12 @@ export const SOCIALS: SocialObjects = [
     name: "Mail",
     href: "mailto:me@bschlegel.dev",
     linkTitle: `Send an email to me`,
+    active: true,
+  },
+  {
+    name: "Kofi",
+    href: "https://ko-fi.com/bschlegel",
+    linkTitle: `Support ${SITE.title} on Ko-fi`,
     active: true,
   },
   {
@@ -95,13 +108,6 @@ export const SOCIALS: SocialObjects = [
     name: "CodePen",
     href: "https://github.com/satnaing/astro-paper",
     linkTitle: `${SITE.title} on CodePen`,
-    active: false,
-  },
-  {
-    name: "Discord",
-    href: "https://discord.gg/UrR82XDA",
-    linkTitle: `Check out the community server`,
-    // The invite expired. Replace the link with one that never expires, then turn this on again
     active: false,
   },
   {

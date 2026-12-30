@@ -34,6 +34,20 @@ There are three ways, all of which understand the same [dates and times](/docs/d
 
 The order doesn't matter: `tomorrow at 5pm book flights` and `tomorrow book flights at 5pm` are the same. You can also start with "remind me to", Chronos removes it for you.
 
+## Shortcuts in direct messages
+
+Commands can be tedious to type on a phone. In direct messages to Chronos, some shorthands can be used:
+
+| Send       | To see                                                                           |
+| ---------- | -------------------------------------------------------------------------------- |
+| `list`     | all of your reminders, like [`/list-reminders`](/docs/commands/list-reminders/)  |
+| `upcoming` | what's planned this week, like [`/daily-summary`](/docs/commands/daily-summary/) |
+| `recent`   | what was [done or canceled](#bring-a-reminder-back) in the last 7 days           |
+| `settings` | [all of your settings](/docs/commands/settings/), including your timezone        |
+| `help`     | a [quick overview](/docs/commands/help/)                                         |
+
+`privacy` and `feedback` work too, and so do variations like `show my reminders` or `what's coming up?`. As soon as there's more than just the shortcut phrases on their own, like `list groceries tomorrow`, it will turn into a reminder.
+
 ## Change a reminder
 
 After creating a reminder, you'll see a card with all details. To get back to it later, use `/list-reminders` and press _Open_.

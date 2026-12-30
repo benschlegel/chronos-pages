@@ -24,6 +24,7 @@ export type SocialMedia =
   | "TikTok"
   | "CodePen"
   | "Discord"
+  | "Kofi"
   | "GitLab"
   | "Reddit"
   | "Skype"

@@ -1,0 +1,4 @@
+# Invite to the support server, only has to be changed here (and in the bot: src/utils/constants.ts).
+# 302 instead of 301, otherwise browsers keep using an old invite
+/discord https://discord.gg/K5dzpmQeYC 302
+/discord/ https://discord.gg/K5dzpmQeYC 302

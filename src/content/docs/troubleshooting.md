@@ -73,4 +73,6 @@ Use [`/privacy`](/docs/commands/privacy/) to see what's stored about you, or rea
 
 ## Still stuck?
 
-Use [`/feedback`](/docs/commands/feedback/) to report a problem. If you need an answer, open an [issue on GitHub](https://github.com/benschlegel/Chronos/issues) or send an email to [me@bschlegel.dev](mailto:me@bschlegel.dev).
+Join the <a href="/discord" data-astro-prefetch="false">support server</a> and ask your question there.
+
+You can also report a problem using [`/feedback`](/docs/commands/feedback/), but you won't get an answer to it. If you'd rather not join a server, open an [issue on GitHub](https://github.com/benschlegel/Chronos/issues) or send an email to [me@bschlegel.dev](mailto:me@bschlegel.dev).

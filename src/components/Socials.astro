@@ -10,6 +10,7 @@ import { SOCIALS } from "@config";
         href={social.href}
         aria-label={social.linkTitle}
         title={social.linkTitle}
+        data-astro-prefetch={social.href.startsWith("/") ? "false" : undefined}
       >
         <Fragment set:html={socialIcons[social.name]} />
       </a>
@@ -41,5 +42,12 @@ import { SOCIALS } from "@config";
   }
   a:hover {
     color: var(--accent);
+  }
+
+  /* Very small phones: keeps all icons in one line */
+  @media (max-width: 22rem) {
+    a {
+      width: 2.25rem;
+    }
   }
 </style>

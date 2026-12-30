@@ -22,7 +22,11 @@ Discord identifies users, servers, channels and messages by a number (ID). Chron
 
 Attachments are never stored. If you use _Remind me about this_ on a message that only has a file, its name is used as the text. While you're typing a long reminder, the text is kept in memory for the preview, but not saved in the database.
 
-Chronos also keeps logs to find problems and errors. They can contain your user ID and which commands you used, but not the text of your reminders or account information.
+## Logs and statistics
+
+Chronos keeps logs to find problems and errors. They contain which commands were used, but not by whom: your user ID, the text of your reminders and your account information are left out. If a reminder can't be sent, the ID of that reminder is logged to find out why.
+
+To see which features are useful, Chronos counts how often each command is used and how many people use it per day. These are only totals. To not count anyone twice, user IDs are kept in memory until the end of the day, but who was active isn't saved.
 
 ## What the bot can see
 
@@ -50,7 +54,7 @@ The website is hosted by [Cloudflare](https://www.cloudflare.com/privacypolicy/)
 
 ## Delete your data
 
-Use [`/privacy`](/docs/commands/privacy/) to see what's stored about you. _Delete my data_ removes everything in the list above immediately. Reminders you share are handed over to the next person who joined. This doesn't include the settings of servers, reminders of others that mention you, and logs, which can still contain your user ID.
+Use [`/privacy`](/docs/commands/privacy/) to see what's stored about you. _Delete my data_ removes everything in the list above immediately. Reminders you share are handed over to the next person who joined. This doesn't include the settings of servers, or what others wrote about you in their own reminders.
 
 If you only want to get rid of single reminders, cancel them using [`/list-reminders`](/docs/commands/list-reminders/) and they're deleted 7 days later.
 

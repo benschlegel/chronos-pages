@@ -14,6 +14,7 @@ The [bot](https://github.com/benschlegel/Chronos) and [this website](https://git
 
 ## Get in touch
 
+- **Need help or want to chat?** Join the <a href="/discord" data-astro-prefetch="false">support server</a> on Discord
 - **Found a bug or have an idea?** Open an [issue](https://github.com/benschlegel/Chronos/issues)
 - **Found a mistake in the wiki?** There's a link to _Improve this page_ at the end of every page
 - **Anything else?** Send an email to [me@bschlegel.dev](mailto:me@bschlegel.dev)

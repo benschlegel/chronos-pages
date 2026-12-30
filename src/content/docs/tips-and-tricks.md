@@ -12,7 +12,7 @@ You read a message on the go and can't answer right now? Right-click it (or pres
 
 ## Skip the command
 
-Pin the chat with Chronos and use it like a notepad. `buy milk in 2 hours` is all it takes.
+Pin the chat with Chronos and use it like a notepad. `buy milk in 2 hours` is all it takes. Send `list` or `upcoming` to see what's planned, there are [more shortcuts](/docs/using-commands/#shortcuts-in-direct-messages).
 
 ## Snooze like you think
 

@@ -45,6 +45,7 @@ import DiscordPreview from "../../components/DiscordPreview.astro";
         "Press <strong>More</strong> on a reminder to also be reminded earlier, e.g. 1 hour before.",
         '<span class="mention">/show-reminder</span> – search for a single reminder',
         '<span class="mention">/daily-summary enable</span> – what\'s coming up, every day via DM',
+        "On your phone? Send me <code>list</code>, <code>upcoming</code> or <code>settings</code> as a DM, no command needed.",
       ],
     },
     {
@@ -58,6 +59,7 @@ import DiscordPreview from "../../components/DiscordPreview.astro";
       ],
     },
   ]}
+  hint='Need help? Join the <span class="link">support server</span> · Enjoying Chronos? Support it on <span class="link">Ko-fi</span>'
   buttons={[
     { label: "📖 Open the wiki" },
     { label: "📚 All reminders" },
@@ -65,6 +67,6 @@ import DiscordPreview from "../../components/DiscordPreview.astro";
   ]}
 />
 
-Only you can see the answer. You can also send `help` as a direct message to Chronos.
+Only you can see the answer. You can also send `help` as a direct message to Chronos, along with a few [other shortcuts](/docs/using-commands/#shortcuts-in-direct-messages).
 
 For everything else, there's this wiki. Start with [Using commands](/docs/using-commands/), or see [Troubleshooting](/docs/troubleshooting/) if something doesn't work.
