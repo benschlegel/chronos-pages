@@ -6,6 +6,7 @@
 interface Button {
   label: string;
   style?: "primary" | "danger" | "success";
+  disabled?: boolean;
 }
 
 export interface Props {
@@ -16,6 +17,8 @@ export interface Props {
   name?: string;
   option?: string;
   title?: string;
+  /** How large the title is. Same as in markdown, reminders use 1 */
+  heading?: 1 | 2 | 3;
   lines?: string[];
   /** Entries with a button next to them */
   items?: { lines: string[]; button: string }[];
@@ -26,7 +29,7 @@ export interface Props {
   buttons?: Button[];
   /** Most answers are a card, embeds don't have the orange line and some are only text */
   look?: "card" | "embed" | "text";
-  /** Types the command and shows the answer afterwards. Only plays once, then it looks like every other preview */
+  /** Types the command, then the date moves from there to the answer. Only plays once, then it looks like every other preview */
   animated?: boolean;
 }
 
@@ -36,6 +39,7 @@ const {
   name = "/remindme",
   option = "reminder",
   title,
+  heading = 3,
   lines = [],
   items = [],
   sections = [],
@@ -73,33 +77,37 @@ const [before, after] = highlight
       </p>
       <div class="answer">
         <div class={look}>
-          {title && <p class="title">{title}</p>}
-          {lines.map(line => (
-            <p set:html={line} />
-          ))}
-          {items.map(({ lines, button }) => (
-            <div class="item">
-              <div>
+          <div class="content">
+            {title && <p class={`title h${heading}`}>{title}</p>}
+            {lines.map(line => (
+              <p set:html={line} />
+            ))}
+            {items.map(({ lines, button }) => (
+              <div class="item">
+                <div>
+                  {lines.map(line => (
+                    <p set:html={line} />
+                  ))}
+                </div>
+                <span class="discord-button">{button}</span>
+              </div>
+            ))}
+            {sections.map(({ title, lines }) => (
+              <div class="section">
+                <p class="title">{title}</p>
                 {lines.map(line => (
                   <p set:html={line} />
                 ))}
               </div>
-              <span class="discord-button">{button}</span>
-            </div>
-          ))}
-          {sections.map(({ title, lines }) => (
-            <div class="section">
-              <p class="title">{title}</p>
-              {lines.map(line => (
-                <p set:html={line} />
-              ))}
-            </div>
-          ))}
-          {hint && <p class="hint" set:html={hint} />}
+            ))}
+            {hint && <p class="hint" set:html={hint} />}
+          </div>
           {buttons.length > 0 && (
             <ul>
-              {buttons.map(({ label, style }) => (
-                <li class:list={["discord-button", style]}>{label}</li>
+              {buttons.map(({ label, style, disabled }) => (
+                <li class:list={["discord-button", style, { disabled }]}>
+                  {label}
+                </li>
               ))}
             </ul>
           )}
@@ -111,9 +119,12 @@ const [before, after] = highlight
     /* Not bundled, so it already runs before the preview is displayed */
     animated && <script is:inline>
       (() => {
-        const START = 700;
-        const LETTER = 50;
-        const SEND = 500;
+        const START = 350;
+        const LETTER = 32;
+        const SEND = 220;
+        const FLIGHT = 520;
+        // Nobody types at a constant speed
+        const RHYTHM = [1.1, 0.8, 0.95, 0.75, 1.05, 0.85];
         const preview = document.currentScript.previousElementSibling;
         const typed = preview.querySelector(".typed");
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -124,7 +135,7 @@ const [before, after] = highlight
         function play() {
           // Letters that weren't typed yet are transparent, so nothing moves while typing
           const original = [...typed.childNodes].map(n => n.cloneNode(true));
-          const letters = [];
+          const spans = [];
           const walker = document.createTreeWalker(typed, 4);
           const texts = [];
           while (walker.nextNode()) texts.push(walker.currentNode);
@@ -136,25 +147,95 @@ const [before, after] = highlight
               return span;
             });
             text.replaceWith(...parts);
-            letters.push(...parts);
+            spans.push(...parts);
           }
+          // Spaces at the start and end of the html aren't displayed
+          const letters = spans.filter(span => span.offsetWidth > 0);
+          letters[0].classList.add("first");
           preview.dataset.animation = "typing";
 
           let count = 0;
           function type() {
-            letters[count - 1]?.classList.remove("last");
+            letters[count - 1]?.classList.remove("first", "last");
             if (count === letters.length) {
               typed.replaceChildren(...original);
-              preview.dataset.animation = "answered";
+              answer();
               return;
             }
             const letter = letters[count++];
+            letter.classList.remove("first");
             letter.classList.add("shown", "last");
             const isLast = count === letters.length;
             const isSpace = !letter.textContent.trim();
-            setTimeout(type, isLast ? SEND : LETTER * (isSpace ? 1.7 : 1));
+            const speed = isSpace ? 1.7 : RHYTHM[count % RHYTHM.length];
+            setTimeout(type, isLast ? SEND : LETTER * speed);
           }
           setTimeout(type, START);
+        }
+
+        async function answer() {
+          // Has to be measured before the answer starts to move
+          const flight = createFlight();
+          if (flight) {
+            preview.dataset.animation = "answered";
+            await flight.finished;
+            flight.remove();
+          }
+          preview.dataset.animation = "landed";
+        }
+
+        /** Moves a copy of the date from the text field to the answer, and turns one into the other */
+        function createFlight() {
+          const marks = [
+            typed.querySelector("mark"),
+            preview.querySelector(".answer mark"),
+          ];
+          if (marks[1]?.getClientRects().length !== 1) return;
+
+          const box = preview.getBoundingClientRect();
+          const [from, to] = marks.map(mark => {
+            // Phones: the date can have a line break in the text field
+            const { left, top, height } = [...mark.getClientRects()].at(-1);
+            return {
+              x: left - box.left - preview.clientLeft,
+              y: top + height / 2 - box.top - preview.clientTop,
+              size: parseFloat(getComputedStyle(mark).fontSize),
+            };
+          });
+          const copy = document.createElement("div");
+          copy.className = "flight";
+          copy.ariaHidden = "true";
+          copy.style.fontSize = `${to.size}px`;
+          const [written, understood] = marks.map(({ textContent }) => {
+            const span = document.createElement("span");
+            span.textContent = textContent;
+            copy.append(span);
+            return span;
+          });
+          preview.append(copy);
+
+          const { finished } = copy.animate(
+            {
+              transform: [
+                `translate(${from.x}px, ${from.y}px) scale(${from.size / to.size})`,
+                `translate(${to.x}px, ${to.y}px) scale(1)`,
+              ],
+            },
+            {
+              duration: FLIGHT,
+              easing: "cubic-bezier(0.77, 0, 0.175, 1)",
+              fill: "both",
+            }
+          );
+          // Covers the written date first, so nothing shines through in between
+          const fade = { duration: 140, fill: "both" };
+          const middle = FLIGHT * 0.36;
+          understood.animate({ opacity: [0, 1] }, { ...fade, delay: middle });
+          written.animate(
+            { opacity: [1, 0] },
+            { ...fade, delay: middle + fade.duration }
+          );
+          return { finished, remove: () => copy.remove() };
         }
 
         const observer = new IntersectionObserver(
@@ -183,6 +264,7 @@ const [before, after] = highlight
     --mention: rgb(65 76 200);
     --mention-bg: rgb(88 101 242 / 0.14);
 
+    position: relative;
     container-type: inline-size;
     overflow: hidden;
     border: 1px solid var(--line);
@@ -254,7 +336,8 @@ const [before, after] = highlight
     font-size: inherit;
   }
   mark,
-  .answer :global(mark) {
+  .answer :global(mark),
+  .discord :global(.flight) {
     background-color: transparent;
     color: var(--accent);
     font-weight: 600;
@@ -292,7 +375,7 @@ const [before, after] = highlight
     overflow-wrap: anywhere;
   }
   .card,
-  .embed {
+  .embed .content {
     position: relative;
     overflow: hidden;
     padding: 0.9rem 1rem 1rem 1.25rem;
@@ -312,6 +395,16 @@ const [before, after] = highlight
     color: var(--strong);
     font-size: 1.0625rem;
     font-weight: 600;
+  }
+  .title.h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .title.h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
   }
   .answer :global(.mention) {
     padding: 0 0.2rem;
@@ -364,6 +457,10 @@ const [before, after] = highlight
     gap: 0.5rem;
     margin-top: 0.9rem;
   }
+  /* Embeds can't contain buttons, they're below */
+  .embed ul {
+    margin-top: 0.5rem;
+  }
   .discord-button {
     flex: none;
     padding: 0.35rem 0.8rem;
@@ -386,12 +483,16 @@ const [before, after] = highlight
     background-color: rgb(0 128 69);
     color: white;
   }
+  .disabled {
+    opacity: 0.5;
+  }
 
   /* Without scripts or with reduced motion, everything is visible from the start */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     [data-animation="waiting"] .typed > :global(*),
     [data-animation="waiting"] .message,
-    [data-animation="typing"] .message {
+    [data-animation="typing"] .message,
+    [data-animation="answered"] .answer :global(mark) {
       opacity: 0;
     }
     [data-animation="waiting"] .option .typed,
@@ -402,28 +503,75 @@ const [before, after] = highlight
       padding: 0;
       border: 0;
     }
-    /* Doesn't use any space, so the text stays where it is */
+    /* The caret. Doesn't use any space, so the text stays where it is */
+    .typed :global(.first) {
+      box-shadow: -2px 0 0 var(--strong);
+    }
     .typed :global(.last) {
       box-shadow: 2px 0 0 var(--strong);
     }
-    [data-animation="answered"] .message {
-      animation: arrive 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+
+    /* Everything starts when the command is sent. The date is the only thing that travels far, see createFlight() */
+    [data-animation]:is(
+      [data-animation="answered"],
+      [data-animation="landed"]
+    ) {
+      .input {
+        animation: press 0.2s ease-out;
+      }
+      img,
+      .author {
+        animation: fade 0.25s ease-out both;
+      }
+      .answer {
+        animation: arrive 0.42s 0.04s cubic-bezier(0.23, 1, 0.32, 1) both;
+      }
     }
-    [data-animation="answered"] .answer :global(mark) {
+    .discord :global(.flight) {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    /* Looks like the highlight it turns into, and covers the texts on its way */
+    .discord :global(.flight span) {
+      --highlight: color-mix(in srgb, rgb(255 138 56) 35%, var(--surface));
+      position: absolute;
       border-radius: 0.15rem;
-      animation: glow 0.9s 0.45s ease-in-out;
+      background-color: var(--highlight);
+      box-shadow: 0 0 0 0.2rem var(--highlight);
+      line-height: normal;
+      transform: translateY(-50%);
+    }
+    [data-animation="landed"] .answer :global(mark) {
+      border-radius: 0.15rem;
+      animation: glow 0.6s ease-out;
+    }
+  }
+  @keyframes press {
+    40% {
+      transform: scale(0.985);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
     }
   }
   @keyframes arrive {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(16px) scale(0.98);
     }
   }
+  /* Starts at its brightest, exactly when the date lands */
   @keyframes glow {
-    50% {
-      background-color: rgb(255 138 56 / 0.28);
-      box-shadow: 0 0 0 0.2rem rgb(255 138 56 / 0.28);
+    from {
+      background-color: rgb(255 138 56 / 0.35);
+      box-shadow: 0 0 0 0.2rem rgb(255 138 56 / 0.35);
     }
   }
 
@@ -454,9 +602,12 @@ const [before, after] = highlight
       margin-top: 0.6rem;
     }
     .card,
-    .embed {
+    .embed .content {
       padding-right: 0.85rem;
       padding-left: 1.05rem;
+    }
+    .title.h1 {
+      font-size: 1.375rem;
     }
   }
 </style>

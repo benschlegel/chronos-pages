@@ -43,10 +43,12 @@ const links = [
     </nav>
     <div class="actions">
       <a
+        id="search-link"
         href="/search/"
         class="icon-button"
         aria-label="Search"
-        title="Search (press /)"
+        title="Search (Ctrl K or /)"
+        aria-keyshortcuts="Control+K Meta+K /"
         aria-current={activeNav === "search" ? "true" : undefined}
       >
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -58,6 +60,7 @@ const links = [
         type="button"
         class="icon-button"
         aria-label="Switch theme"
+        aria-keyshortcuts="D"
       >
         <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20.742 13.045a8.088 8.088 0 0 1-2.077.271c-2.135 0-4.14-.83-5.646-2.336a8.025 8.025 0 0 1-2.064-7.723A1 1 0 0 0 9.73 2.034a10.014 10.014 0 0 0-4.489 2.582c-3.898 3.898-3.898 10.243 0 14.143a9.937 9.937 0 0 0 7.072 2.93 9.93 9.93 0 0 0 7.07-2.929 10.007 10.007 0 0 0 2.583-4.491 1.001 1.001 0 0 0-1.224-1.224zm-2.772 4.301a7.947 7.947 0 0 1-5.656 2.343 7.953 7.953 0 0 1-5.658-2.344c-3.118-3.119-3.118-8.195 0-11.314a7.923 7.923 0 0 1 2.06-1.483 10.027 10.027 0 0 0 2.89 7.848 9.972 9.972 0 0 0 7.848 2.891 8.036 8.036 0 0 1-1.484 2.059z"></path>
@@ -227,26 +230,53 @@ const links = [
   document.addEventListener("click", ({ target }) => {
     if (isOpen() && !(target as Element).closest("header")) toggle(false);
   });
+
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+  const searchLink = document.querySelector<HTMLElement>("#search-link");
+  if (isMac && searchLink)
+    searchLink.title = searchLink.title.replace("Ctrl ", "⌘");
+
+  function openSearch() {
+    const input = document.querySelector<HTMLInputElement>("#search-input");
+    if (!input) {
+      location.href = "/search/";
+      return;
+    }
+    input.focus();
+    input.select();
+  }
+
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && isOpen()) {
       toggle(false);
       (button as HTMLElement).focus();
     }
+    const { ctrlKey, metaKey, altKey, shiftKey } = event;
+    const key = event.key.toLowerCase();
+
+    // Ctrl + K, or command + K on a Mac. Also works while typing
+    const isCommand = isMac ? metaKey && !ctrlKey : ctrlKey && !metaKey;
+    if (key === "k" && isCommand && !altKey && !shiftKey) {
+      event.preventDefault();
+      openSearch();
+      return;
+    }
+    if (ctrlKey || metaKey || altKey) return;
+
     // Like in most docs, "/" opens the search
     const isTyping = (event.target as Element).closest?.(
       "input, textarea, select, [contenteditable]"
     );
-    if (
-      event.key === "/" &&
-      !isTyping &&
-      !event.ctrlKey &&
-      !event.metaKey &&
-      !event.altKey
-    ) {
+    if (key === "/" && !isTyping) {
       event.preventDefault();
-      const input = document.querySelector<HTMLInputElement>("#search-input");
-      if (input) input.focus();
-      else location.href = "/search/";
+      openSearch();
     }
+
+    // Only if nothing has the focus. The button itself keeps it after a click, so that's fine
+    const themeButton = document.querySelector<HTMLElement>("#theme-btn");
+    const focused = document.activeElement;
+    const hasFocus =
+      focused && focused !== document.body && focused !== themeButton;
+    if (key === "d" && !hasFocus && !event.repeat) themeButton?.click();
   });
 </script>

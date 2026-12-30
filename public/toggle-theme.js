@@ -22,7 +22,7 @@
     const label = `Switch to ${theme === "dark" ? "light" : "dark"} theme`;
     const button = document.querySelector("#theme-btn");
     button?.setAttribute("aria-label", label);
-    button?.setAttribute("title", label);
+    button?.setAttribute("title", `${label} (D)`);
   }
 
   function toggle() {
