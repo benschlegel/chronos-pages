@@ -1,0 +1,51 @@
+---
+title: /server-reminders
+description: For moderators to see and cancel reminders in the channels they moderate.
+order: 10
+tags: [reminders, servers]
+---
+
+import DiscordPreview from "../../components/DiscordPreview.astro";
+
+## Usage
+
+```txt
+/server-reminders
+```
+
+There are 5 reminders on each page, sorted by due date. Only you can see the list.
+
+<DiscordPreview
+  name="/server-reminders"
+  title="🛡️ Reminders in this server"
+  items={[
+    {
+      lines: [
+        "<strong>standup</strong>",
+        '31 December 2026 09:30 · <span class="mention">#team</span> · <span class="mention">@joe</span>',
+        "🔁 every weekday",
+      ],
+      button: "Cancel…",
+    },
+    {
+      lines: [
+        "<strong>game night</strong>",
+        '1 January 2027 20:00 · <span class="mention">#games</span> · <span class="mention">@bob</span>',
+      ],
+      button: "Cancel…",
+    },
+  ]}
+  hint="Page 1/1 · 2 reminders in channels you moderate"
+  buttons={[{ label: "⬅️" }, { label: "➡️" }, { label: "🔄" }]}
+/>
+
+Press _Cancel…_ and confirm it to cancel a reminder for everyone. The creator gets a short message and can't restore it.
+
+## Good to know
+
+- You need the permission _Manage Messages_. You will only see reminders for channels where you have that permission
+- Reminders in private threads are only included if you have the permission _Manage Threads_, or use the command inside of the thread
+- Reminders that are sent via direct message aren't included
+- This command only works in servers that Chronos was added to
+
+There are other ways to cancel a reminder, see [For server admins](/docs/server-admins/#cancel-reminders-of-others).

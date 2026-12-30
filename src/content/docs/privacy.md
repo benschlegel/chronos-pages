@@ -12,14 +12,17 @@ Chronos only stores what it needs to remind you and a few numbers that are used 
 
 Discord identifies users, servers, channels and messages by a number (ID). Chronos saves these IDs, not your name or email address.
 
-| What                 | Contains                                                                                                                                                      | Kept until                            |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| Your reminders       | Text, date, the server and channel, who takes part or is mentioned (IDs, not names/account info) and a link to the message if you used _Remind me about this_ | 7 days after they're done or canceled |
-| Your settings        | Timezone, snooze buttons, daily summary, whether you can receive direct messages and whether you were already asked for your timezone                         | You ask for them to be deleted        |
-| Settings of a server | The reminder channel and who can mention roles                                                                                                                | An admin asks for them to be deleted  |
-| List of users        | Your user ID, to count how many people use Chronos                                                                                                            | You ask for it to be deleted          |
+| What                 | Contains                                                                                                                                                                                                   | Kept until                                |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Your reminders       | Text, date and its timezone, when to remind you earlier, the server and channel, who takes part or is mentioned (IDs, not names/account info) and a link to the message if you used _Remind me about this_ | 7 days after they're done or canceled     |
+| Your settings        | Timezone, snooze buttons, daily summary, what you chose in [`/settings`](/docs/commands/settings/), whether you can receive direct messages and whether you were already asked for your timezone           | You [delete your data](#delete-your-data) |
+| Settings of a server | The reminder channel and who can mention roles                                                                                                                                                             | An admin asks for them to be deleted      |
+| Your feedback        | Text, date and your user ID, if you used [`/feedback`](/docs/commands/feedback/)                                                                                                                           | You [delete your data](#delete-your-data) |
+| List of users        | Your user ID, to count how many people use Chronos                                                                                                                                                         | You [delete your data](#delete-your-data) |
 
-Chronos also keeps logs to find problems and errors. They can contain your user ID and which commands you used, but not the text of your reminders.
+Attachments are never stored. If you use _Remind me about this_ on a message that only has a file, its name is used as the text. While you're typing a long reminder, the text is kept in memory for the preview, but not saved in the database.
+
+Chronos also keeps logs to find problems and errors. They can contain your user ID and which commands you used, but not the text of your reminders or account information.
 
 ## What the bot can see
 
@@ -29,7 +32,7 @@ Chronos can't read the messages in your server. It only sees:
 - Direct messages you send to it
 - Messages you use _Remind me about this_ on
 
-Reminders in a channel can be seen by everyone in that channel. If you use `/remindme` in a server with Chronos, others can also see the confirmation with the text of your reminder, even if the reminder itself is sent via direct message. For something private, send Chronos a direct message or use [Remind me about this](/docs/commands/remind-me-about-this/).
+Reminders in a channel can be seen by everyone in that channel. If you use `/remindme` in a server with Chronos, others can also see the confirmation with the text of your reminder, even if the reminder itself is sent via direct message. To avoid that, set `private` to _True_, send Chronos a direct message or use [Remind me about this](/docs/commands/remind-me-about-this/).
 
 ## This website
 
@@ -41,6 +44,10 @@ The website is hosted by [Cloudflare](https://www.cloudflare.com/privacypolicy/)
 
 ## Delete your data
 
-Cancel your reminders using [`/list-reminders`](/docs/commands/list-reminders/) and they're deleted 7 days later. For everything else, or if you'd like to know what's stored about you, send an email to [me@bschlegel.dev](mailto:me@bschlegel.dev) with your [Discord user ID](https://support.discord.com/hc/en-us/articles/206346498).
+Use [`/privacy`](/docs/commands/privacy/) to see what's stored about you. _Delete my data_ removes everything in the list above immediately. Reminders you share are handed over to the next person who joined. This doesn't include the settings of servers, reminders of others that mention you, and logs, which can still contain your user ID.
+
+If you only want to get rid of single reminders, cancel them using [`/list-reminders`](/docs/commands/list-reminders/) and they're deleted 7 days later.
+
+Do you have a question, or can't you use Discord anymore? Send an email to [me@bschlegel.dev](mailto:me@bschlegel.dev).
 
 If you [host Chronos yourself](/docs/self-hosting/), your data is only stored in your own database.

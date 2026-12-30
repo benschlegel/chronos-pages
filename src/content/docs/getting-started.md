@@ -23,7 +23,7 @@ Discord asks you where to add it. You can add it to a server or your account, on
 
 - Only you can use it, but everywhere, even in servers and group chats without the bot
 - Reminders are always sent via direct message
-- **Direct messages** to the bot allow you to **set reminders without using the `/remindme` command**
+- **Direct messages** to the bot allow you to **set reminders without using the [`/remindme`](/docs/commands/remindme/) command**
 
 ## 2. Create a reminder
 
@@ -39,7 +39,7 @@ You can also skip the command and send the text to Chronos as a direct message.
 
 ## 3. Set your timezone
 
-Chronos can't see where you live, so "9am" might not be _your_ 9am yet. Search for a city close to you:
+Chronos can't see where you live, so "9am" might not be _your_ 9am yet. Search for a city close to you or your country:
 
 ```txt
 /timezone vienna
@@ -47,7 +47,7 @@ Chronos can't see where you live, so "9am" might not be _your_ 9am yet. Search f
 
 You only have to do this once. If you don't, Chronos asks you after your first reminder.
 
-> **Already created a reminder?** Existing reminders stay as they are if you change your timezone. Use the _Edit_ button to correct the time.
+> **Already created a reminder?** Press _Move reminders_ after changing your timezone, so 9am becomes your 9am. More on that in [`/timezone`](/docs/commands/timezone/#existing-reminders).
 
 ## 4. Get reminded
 
@@ -58,4 +58,5 @@ Once the reminder is due, you get a direct message with a few buttons. _Snooze_ 
 - [Using commands](/docs/using-commands/) explains the basics in a few minutes
 - [Dates and times](/docs/dates-and-times/) lists everything you can write
 - [Repeating reminders](/docs/repeating-reminders/) are great for chores and meetings
+- [`/settings`](/docs/commands/settings/) shows everything you can customize
 - [For server admins](/docs/server-admins/) covers permissions and settings

@@ -31,7 +31,9 @@ Write the date like you'd say it out loud, in plain English. It works the same i
 | `book flights on 24.3.2027 at 10:00`  | On March 24th, 2027 at 10:00                      |
 | `book flights on 2027-03-24 at 10:00` | On March 24th, 2027 at 10:00                      |
 
-Both `6pm` and `18:00` work.
+Both `6pm` and `18:00` work. The day and the time don't have to be next to each other: `friday book flights at 6pm` is the same as `book flights friday at 6pm`.
+
+Timestamps in the Discord format work as well, e.g. `game night <t:1798800000:F>`.
 
 ## Without a time
 
@@ -51,13 +53,16 @@ If you only write a day, Chronos has to pick a time. Add one if it has to be spe
 
 ## Common pitfalls
 
-- **`3/4` is March 4th.** The month comes first if you use slashes. Write `4 march` or `4.3.2027` to be safe
+- **`3/4` depends on your timezone.** It's April 3rd almost everywhere, but March 4th if your [timezone](/docs/commands/timezone/) is in the US or the Philippines, where the month comes first. Write `3 april` or `3.4.2027` to be safe. Dates separated by dots always start with the day
 - **Dates with dots need a year.** `24.3.2027` works, `24.3.` doesn't
 - **English only.** `morgen um 9` isn't understood
-- **Not in the past.** `yesterday at 9am` is rejected
+- **One exact time.** `between 9am and 5pm` and `tomorrow at 9am and 9pm` are rejected. Only [repeating reminders](/docs/repeating-reminders/#several-times-per-day) can have several times
+- **Reminder in the past.** `yesterday at 9am` is rejected
+- **A time of day needs a bit more.** `game night friday at 8pm` is a reminder for "game night", so `evening` on its own belongs to the text as well. Write `this evening`, `in the evening` or `friday evening`
+- **Some times are part of the text.** `friday book a table for 8pm` reminds you on Friday to book a table for 8pm. If you want to be reminded at that time, use `at 8pm`
 
 > **Not sure?** Have a look at the preview above the text field while you're typing `/remindme`. It shows the exact date and what's left of your text.
 
 ## Other timezones
 
-Times are always in [your timezone](/docs/commands/timezone/). To use a different one just once, add it to the time: `call with the team at 9am EST tomorrow`.
+Times are always in [your timezone](/docs/commands/timezone/). To use a different one only once, you can add it to the time: `call with the team at 9am EST tomorrow`.

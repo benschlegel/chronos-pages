@@ -10,10 +10,10 @@ import DiscordPreview from "../../components/DiscordPreview.astro";
 ## Usage
 
 ```txt
-/list-reminders
+/list-reminders [show]
 ```
 
-There are 5 reminders on each page, sorted by the next ones that are due. The list contains reminders from all servers, including the ones you joined.
+There are 5 reminders on each page, sorted by the next ones that are due. By default, the list contains reminders from all servers, including the ones you joined.
 
 <DiscordPreview
   name="/list-reminders"
@@ -51,14 +51,21 @@ There are 5 reminders on each page, sorted by the next ones that are due. The li
   ]}
 />
 
+## Options
+
+| Option | Required | What it does                                                                                                   |
+| ------ | -------- | -------------------------------------------------------------------------------------------------------------- |
+| `show` | No       | _Only direct messages_ leaves out reminders in servers, _Only reminders in server channels_ shows nothing else |
+
 ## Buttons
 
-| Button               | What it does                                                                                        |
-| -------------------- | --------------------------------------------------------------------------------------------------- |
-| **Open**             | Shows a reminder with all options: _Edit_, _Remind until done_, _Skip next_, _Cancel reminder_, etc |
-| ⬅️ ➡️                | Switches between pages                                                                              |
-| 🔄                   | Refreshes the list                                                                                  |
-| 🕘 **Recently done** | Shows reminders that were sent or canceled                                                          |
+| Button               | What it does                                                                                                             |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Open**             | Shows a reminder, so you can edit or cancel it. _Remind until done_, earlier reminders, _Skip next_ and the rest are under _More_ |
+| ⬅️ ➡️                | Switches between pages                                                                                                   |
+| 🔄                   | Refreshes the list                                                                                                       |
+| 🕘 **Recently done** | Shows reminders that were sent or canceled                                                                               |
+| 📚 **Show all**      | Only if you used `show` and it left something out                                                                        |
 
 ## Recently done
 
@@ -66,5 +73,7 @@ Contains the 8 most recent reminders of the last 7 days. Open one to be reminded
 
 ## Good to know
 
+- `show` depends on where a reminder is sent. One that you created in a server, but get via direct message, counts as direct message
+- Numbers stay the same if you use `show`, so they still work in `/show-reminder`
 - Only the creator can edit a reminder. For reminders you joined, there's _Leave reminder_ instead
 - Looking for something specific? [`/show-reminder`](/docs/commands/show-reminder/) is faster

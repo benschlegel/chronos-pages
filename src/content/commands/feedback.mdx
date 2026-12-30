@@ -1,0 +1,36 @@
+---
+title: /feedback
+description: Share an idea or report a problem without leaving Discord.
+order: 12
+tags: [help]
+---
+
+import DiscordPreview from "../../components/DiscordPreview.astro";
+
+## Usage
+
+```txt
+/feedback message:<your feedback>
+```
+
+Share your feedback right after the command, with up to 1000 characters. If you need multiple lines, use the _Send feedback_ button in [`/help`](/docs/commands/help/) instead.
+
+<DiscordPreview
+  name="/feedback"
+  option="message"
+  command="understand 'the day after christmas' as date"
+  look="text"
+  lines={["💌 Thank you, your feedback was sent!"]}
+/>
+
+## Good to know
+
+- Only the person who runs the bot can read it. Your [user ID](/docs/privacy/#what-the-bot-stores) is saved with it, but not your name
+- You can send feedback 3 times a day. If it fails, the message you shared will be displayed again, so nothing is list
+- There's no answer in Discord. If you need one, see [Still stuck?](/docs/troubleshooting/#still-stuck)
+
+## What helps the most
+
+- **A date wasn't understood:** the exact text you wrote and what you expected
+- **Something doesn't work:** what you did right before, along with the error message if there was one
+- **An idea:** what you'd like to use it for

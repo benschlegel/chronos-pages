@@ -23,7 +23,7 @@ Chronos is open source (AGPL-3.0), so you can run your own copy of it.
 4. On the page _Bot_, press _Reset Token_ and copy the token
 5. Open the install link to add the bot to your server or account
 
-Privileged intents aren't required.
+Privileged intents aren't required. The description on the page _General Information_ is also the bio of your bot.
 
 ## Run it with Docker
 
@@ -67,7 +67,7 @@ For development, copy the file to `.env.development` and use `bun start` instead
 | ------------------ | ---------------------------------------------------------------------------------------------------------------- |
 | `TOKEN`            | Token of your bot                                                                                                |
 | `MONGO_URI`        | Address of the database, e.g. `mongodb://localhost:27017`                                                        |
-| `DEFAULT_TIMEZONE` | _Optional._ For everyone who hasn't used `/timezone`, e.g. `Europe/Vienna`. Defaults to the timezone of the host |
+| `DEFAULT_TIMEZONE` | _Optional._ For everyone who hasn't used `/timezone`, e.g. `Europe/Vienna`. Defaults to the timezone of the host    |
 | `DEV`              | _Optional._ `true` uses a separate database. Never set this in production                                        |
 
 ## Update
@@ -80,6 +80,22 @@ docker compose up -d --build
 Without Docker, run `bun install` and restart the bot. Have a look at the [changelog](/changelog/) before updating to a new major version.
 
 > **One bot per database.** Don't change the database manually while the bot is running. It keeps data in memory, so changes can take up to 10 minutes to be noticed.
+
+## Scalability
+
+A small server should be enough, even for a few hundred users:
+
+- **No open ports.** The bot connects to Discord by itself, so you don't need port forwarding, and people who use it can't see your IP address. Don't open the port of the database either
+- **Short outages are fine.** Without internet or power, nothing is sent. Once it's back, overdue reminders are sent with a note that they're late. Only if the bot keeps running without internet for more than 24 hours, it gives up on the reminders it couldn't send
+- **Back up the database.** It contains every reminder, so a broken disk would lose all of them
+
+## Read feedback
+
+Everything sent using [`/feedback`](/docs/commands/feedback/) is saved in your database:
+
+```bash
+docker exec chronos-mongo mongosh Chronos --quiet --eval "db.feedback.find().sort({ createdAt: -1 })"
+```
 
 ## Common problems
 

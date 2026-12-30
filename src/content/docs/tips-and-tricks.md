@@ -30,9 +30,21 @@ The default buttons are 10 minutes, 1 hour and 1 day. With [`/snooze-presets`](/
 
 Create a reminder in a channel, e.g. `/remindme board games friday at 8pm`. Everyone who's interested presses _Remind me as well_, and all of you are mentioned once it starts.
 
+## Keep a surprise
+
+`/remindme buy a gift for bob friday at 5pm private:True` works in any channel, even if Bob is reading along.
+
+## Time to prepare
+
+`/remindme dentist monday at 3pm remind-early:1 hour before` reminds you twice, so you're not late.
+
 ## Never forget a birthday
 
 `/remindme birthday of bob every year on march 24th` and you're set forever.
+
+## Only what's yours
+
+`/list-reminders show:Only direct messages` leaves out everything that's sent in servers.
 
 ## Find it by date
 

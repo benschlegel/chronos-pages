@@ -1,0 +1,44 @@
+---
+title: /privacy
+description: See what Chronos stores about you, with the option to delete.
+order: 13
+tags: [settings, help]
+---
+
+import DiscordPreview from "../../components/DiscordPreview.astro";
+
+## Usage
+
+```txt
+/privacy
+```
+
+<DiscordPreview
+  name="/privacy"
+  title="🔒 What is known about you"
+  lines={[
+    "⏰ 4 reminders, including those that were done in the last 7 days",
+    "👥 1 reminder of others that you take part in",
+    "🌍 Your timezone, Europe/Vienna",
+    "👤 Your user ID, but not your name or email address",
+  ]}
+  hint="Only used to send reminders to you and estimate user count. I can't read the messages in your servers."
+  buttons={[{ label: "📖 Read more" }, { label: "🗑️ Delete my data" }]}
+/>
+
+Only you can see the answer. [Privacy](/docs/privacy/) explains everything in detail.
+
+## Delete my data
+
+You're asked to confirm it first, as this can't be undone. Afterwards:
+
+- Your reminders are gone, you won't be reminded of anything anymore. The ones you share with others are handed over to the next person who joined
+- You're removed from the reminders of others
+- Your settings and feedback are deleted
+
+You can start over at any time, there's nothing further required to do so.
+
+## Good to know
+
+- If you only want to stop a few reminders, use [`/list-reminders`](/docs/commands/list-reminders/) instead
+- To get rid of Chronos completely, also remove it from your account: _User Settings → Authorized Apps_

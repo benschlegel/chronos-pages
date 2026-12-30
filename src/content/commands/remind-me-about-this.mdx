@@ -7,29 +7,27 @@ tags: [reminders]
 
 import DiscordPreview from "../../components/DiscordPreview.astro";
 
-This isn't a slash command, but part of the menu of every message.
+This isn't a dedicated command, but part of the menu for every message.
 
 ## Usage
 
 1. Right-click a message, or press and hold it on your phone
 2. Choose _Apps → Remind me about this_
 3. Enter when you want to be reminded, e.g. `tomorrow at 9am`
-4. Optionally, change the text. It's prefilled with the message
+4. Optionally, change the text. It's prefilled with the message, or the name of the file if no text is available
 
 <DiscordPreview
   name="Apps → Remind me about this"
   title="⏳ Movie night is moved to Saturday, bring snacks!"
   lines={[
-    "📅 Tomorrow at 09:00 · in 21 hours",
+    "📅 Tomorrow at 09:00 · in 20 hours 45 minutes",
     "📬 Via DM",
-    '👥 <span class="mention">@you</span>',
     '🔗 <span class="link">Jump to message</span>',
   ]}
   buttons={[
     { label: "✏️ Edit" },
-    { label: "📢 Send in channel instead" },
-    { label: "🔔 Remind until done" },
     { label: "✕ Cancel reminder", style: "danger" },
+    { label: "⚙️ More" },
     { label: "📚 All reminders" },
   ]}
 />

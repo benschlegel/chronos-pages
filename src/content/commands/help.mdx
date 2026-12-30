@@ -1,7 +1,7 @@
 ---
 title: /help
 description: An overview of the main features of Chronos, directly in Discord.
-order: 9
+order: 11
 tags: [help]
 ---
 
@@ -16,7 +16,9 @@ import DiscordPreview from "../../components/DiscordPreview.astro";
 <DiscordPreview
   name="/help"
   title="👋 Hi, I'm Chronos"
-  lines={["Set easy and convenient reminders using natural language."]}
+  lines={[
+    'Set easy and convenient reminders using natural language. All dates, commands and tips are available in the <span class="link">wiki</span>.',
+  ]}
   sections={[
     {
       title: "⏰ Create",
@@ -25,6 +27,7 @@ import DiscordPreview from "../../components/DiscordPreview.astro";
         "<q>water plants tomorrow at 6pm</q>",
         "<q>standup every weekday at 9:30 until june</q>",
         "Or right-click a message → Apps → <strong>Remind me about this</strong>, or simply write me a DM.",
+        "In a server, use the <code>private</code> option to hide it from others.",
       ],
     },
     {
@@ -38,20 +41,27 @@ import DiscordPreview from "../../components/DiscordPreview.astro";
       title: "📚 Manage",
       lines: [
         '<span class="mention">/list-reminders</span> – edit, skip, cancel, or bring back something that\'s done',
+        "Press <strong>More</strong> on a reminder to also be reminded earlier, e.g. 1 hour before.",
         '<span class="mention">/show-reminder</span> – search for a single reminder',
         '<span class="mention">/daily-summary enable</span> – what\'s coming up, every day via DM',
       ],
     },
     {
-      title: "⚙️ Make it yours",
+      title: "⚙️ Customize",
       lines: [
+        '<span class="mention">/settings</span> – everything in one place',
         '<span class="mention">/timezone</span> – so 9am is your 9am',
         '<span class="mention">/snooze-presets</span> – your own snooze buttons',
         '<span class="mention">/server-settings show</span> – for server admins',
+        '<span class="mention">/server-reminders</span> – for moderators',
       ],
     },
   ]}
-  buttons={[{ label: "📚 All reminders" }]}
+  buttons={[
+    { label: "📖 Open the wiki" },
+    { label: "📚 All reminders" },
+    { label: "💌 Send feedback" },
+  ]}
 />
 
 Only you can see the answer. You can also send `help` as a direct message to Chronos.

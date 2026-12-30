@@ -1,0 +1,77 @@
+---
+title: /settings
+description: Manage all your defaults and settings in one place.
+order: 6
+tags: [settings]
+---
+
+import DiscordPreview from "../../components/DiscordPreview.astro";
+
+## Usage
+
+```txt
+/settings
+```
+
+<DiscordPreview
+  name="/settings"
+  title="⚙️ Your settings"
+  items={[
+    {
+      lines: [
+        "<strong>🌍 Timezone</strong>",
+        "Europe/Vienna, where it's 18:24",
+      ],
+      button: "Change",
+    },
+    {
+      lines: ["<strong>💤 Snooze buttons</strong>", "10 min · 1 hour · 1 day"],
+      button: "Change",
+    },
+    {
+      lines: ["<strong>🗞️ Daily summary</strong>", "Every day at 08:00"],
+      button: "Change",
+    },
+    {
+      lines: [
+        "<strong>🕐 12-hour clock</strong>",
+        "Used for suggestions and when editing, e.g. 6:00 pm",
+      ],
+      button: "Off",
+    },
+    {
+      lines: [
+        "<strong>🔒 Private by default</strong>",
+        "Hides new reminders from others, unless they are sent in a channel",
+      ],
+      button: "Off",
+    },
+    {
+      lines: [
+        "<strong>🔔 Remind until done by default</strong>",
+        'Reminds you every 10 minutes until you press "Done"',
+      ],
+      button: "Off",
+    },
+  ]}
+/>
+
+Only you can see the answer. Press a button to change a setting.
+
+## What you can change
+
+| Setting                             | What it does                                                                                                    |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 🌍 **Timezone**                     | The same as [`/timezone`](/docs/commands/timezone/)                                                             |
+| 💤 **Snooze buttons**               | The same as [`/snooze-presets`](/docs/commands/snooze-presets/)                                                 |
+| 🗞️ **Daily summary**                | When to send the [summary](/docs/commands/daily-summary/). Leave it empty to turn it off                        |
+| 🕐 **12-hour clock**                | Shows `6:00 pm` instead of `18:00` in suggestions and when editing                                              |
+| 🔒 **Private by default**           | Hides new reminders from everyone else, unless you send them in a channel                                       |
+| 🔔 **Remind until done by default** | [Reminds you again](/docs/receiving-reminders/#remind-until-done) until you press _Done_. Affects all new reminders |
+
+## Good to know
+
+- The defaults only affect new reminders. Use `private` or `until-done` in [`/remindme`](/docs/commands/remindme/) to make an exception
+- The 12-hour clock is on by default if your timezone is in the US or the Philippines. The language you use in Discord doesn't matter
+- How often a reminder repeats is always shown with 24 hours, e.g. _every day at 09:00 and 21:00_
+- You can write both `6pm` and `18:00`, no matter what you choose here

@@ -1,6 +1,6 @@
 ---
 title: /remindme
-description: Creates a reminder. Tell Chronos what you want to be reminded of and when, all in one go.
+description: Creates a reminder. Tell Chronos what you want to be reminded of and when.
 order: 1
 tags: [reminders]
 ---
@@ -10,7 +10,7 @@ import DiscordPreview from "../../components/DiscordPreview.astro";
 ## Usage
 
 ```txt
-/remindme reminder:<what and when> [mention] [deliver-in-dm] [until-done]
+/remindme reminder:<what and when> [mention] [send-to] [channel] [remind-early] [private] [until-done]
 ```
 
 <DiscordPreview
@@ -25,39 +25,47 @@ import DiscordPreview from "../../components/DiscordPreview.astro";
   buttons={[
     { label: "📅 Remind me as well", style: "primary" },
     { label: "✏️ Edit" },
-    { label: "📢 Send in channel instead" },
-    { label: "🔔 Remind until done" },
-    { label: "⏭️ Skip next" },
     { label: "✕ Cancel / leave", style: "danger" },
+    { label: "⚙️ More" },
   ]}
 />
 
 ## Options
 
-| Option          | Required | What it does                                                                                                     |
-| --------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
-| `reminder`      | Yes      | The text and the date, up to 1000 characters. Shows a preview of the date while typing                           |
-| `mention`       | No       | Also mentions a user or a role. The reminder is sent in the channel                                              |
-| `deliver-in-dm` | No       | _True_ sends a direct message (default), _False_ sends it in the channel                                         |
-| `until-done`    | No       | _True_ [reminds you again](/docs/receiving-reminders/#remind-until-done) every 10 minutes until you press _Done_ |
+| Option         | Required | What it does                                                                                                         |
+| -------------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
+| `reminder`     | Yes      | The text and the date, up to 1000 characters. Shows a preview of the date while typing                               |
+| `mention`      | No       | Also mentions a user or a role. The reminder is sent in the channel                                                  |
+| `send-to`      | No       | _Direct message_ (default) or _This channel_                                                                         |
+| `channel`      | No       | Sends the reminder in a different text or announcement channel                                                       |
+| `remind-early` | No       | Sends an [additional reminder](/docs/receiving-reminders/#remind-earlier) before it's due, from 10 minutes to 1 week |
+| `private`      | No       | _True_ hides the reminder from everyone else. It's always sent via direct message                                    |
+| `until-done`   | No       | _True_ [reminds you again](/docs/receiving-reminders/#remind-until-done) every 10 minutes until you press _Done_     |
 
 ## Examples
 
-| Command                                                | Result                             |
-| ------------------------------------------------------ | ---------------------------------- |
-| `/remindme water plants tomorrow at 6pm`               | A direct message tomorrow at 18:00 |
-| `/remindme stretch every 90 minutes`                   | Repeats until you cancel it        |
-| `/remindme take out the trash at 7pm until-done:True`  | Reminds you until it's done        |
-| `/remindme raid starts friday at 8pm mention:@Raiders` | Mentions the role in this channel  |
-| `/remindme in 10 minutes`                              | Works without a text as well       |
+| Command                                                      | Result                             |
+| ------------------------------------------------------------ | ---------------------------------- |
+| `/remindme water plants tomorrow at 6pm`                     | A direct message tomorrow at 18:00 |
+| `/remindme stretch every 90 minutes`                         | Repeats until you cancel it        |
+| `/remindme take out the trash at 7pm until-done:True`        | Reminds you until it's done        |
+| `/remindme buy a gift for bob friday private:True`           | Nobody else in the channel sees it |
+| `/remindme standup at 9:30 send-to:This channel`             | Sent in the channel                |
+| `/remindme game night friday at 8pm channel:#games`          | Sent in another channel            |
+| `/remindme dentist monday at 3pm remind-early:1 hour before` | Reminds you at 14:00 and 15:00     |
+| `/remindme raid starts friday at 8pm mention:@Raiders`       | Mentions the role in this channel  |
+| `/remindme in 10 minutes`                                    | Works without a text as well       |
 
 See [Dates and times](/docs/dates-and-times/) and [Repeating reminders](/docs/repeating-reminders/) for every way you can set reminders.
 
 ## Good to know
 
-- **In a server, others can see the confirmation** and join using _Remind me as well_. For something private, send Chronos a direct message or use [Remind me about this](/docs/commands/remind-me-about-this/).
+- **In a server, others can see the confirmation** and join using _Remind me as well_. Set `private` to _True_ if they shouldn't, or send Chronos a direct message
 - If you added Chronos to your account and use `/remindme` in a server that does not have Chronos added, only you will be able to see the reminder there.
 - As soon as somebody joins, the reminder is sent in the channel, if you're allowed to write there. The creator can switch back to direct messages
-- `mention` can't be combined with direct messages
+- _⚙️ More_ contains the options you don't need as often, see [Change a reminder](/docs/using-commands/#change-a-reminder)
+- `mention` and `channel` can't be combined with direct messages or `private`
+- You need the permission to write in the `channel` you choose. It's used even if the server has a [channel for reminders](/docs/server-admins/#send-all-reminders-to-one-channel)
+- To always use `private` or `until-done`, change the defaults in [`/settings`](/docs/commands/settings/)
 - You can only mention roles that you're able to mention yourself, unless an admin [changed that](/docs/server-admins/#who-can-mention-roles)
 - If Chronos is only added to your account, reminders are always private and sent via direct message

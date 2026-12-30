@@ -1,7 +1,7 @@
 ---
 title: /timezone
 description: Shows or changes your timezone.
-order: 6
+order: 7
 tags: [settings, dates]
 ---
 
@@ -19,17 +19,22 @@ Without the option, it shows your current timezone.
   name="/timezone"
   option="timezone"
   command="Europe/Vienna"
-  look="text"
   lines={[
-    "✅ Your timezone is now <strong>Europe/Vienna</strong>, where it's 18:24. Existing reminders stay as they are.",
+    "✅ Your timezone is now <strong>Europe/Vienna</strong>, where it's 18:24.",
+    "Existing reminders stay as they are, unless you move them to the same clock time in your new timezone.",
+  ]}
+  hint="<strong>dentist</strong> would change from 4 January 2027 15:00 to 4 January 2027 09:00, and 1 more"
+  buttons={[
+    { label: "🌍 Move 2 reminders", style: "primary" },
+    { label: "⚙️ All settings" },
   ]}
 />
 
 ## Options
 
-| Option     | Required | What it does                                                                               |
-| ---------- | -------- | ------------------------------------------------------------------------------------------ |
-| `timezone` | No       | A city close to you. Choose one of the suggestions, which also show the current time there |
+| Option     | Required | What it does                                                                                           |
+| ---------- | -------- | ------------------------------------------------------------------------------------------------------ |
+| `timezone` | No       | A city, country or abbreviation. Choose one of the suggestions, which also show the current time there |
 
 ## Examples
 
@@ -38,10 +43,25 @@ Without the option, it shows your current timezone.
 | `/timezone`          | Shows your timezone            |
 | `/timezone vienna`   | Changes it to Europe/Vienna    |
 | `/timezone new york` | Changes it to America/New_York |
+| `/timezone germany`  | Changes it to Europe/Berlin    |
+| `/timezone EST`      | Changes it to America/New_York |
+
+## Existing reminders
+
+Old reminders won't be moved by default, because Chronos can't know what you need. If you're traveling, a call at 5pm at home is still at the same moment. If your timezone was wrong before, 9am should become _your_ 9am.
+
+Press _Move reminders_ for the latter. Everything that depends on a clock time moves to the same time in your new timezone, and you'll see the new dates. These always stay the same:
+
+- Durations like `in 2 hours`, and reminders that repeat every few minutes or hours
+- Snoozed reminders
+- Reminders with other people or a mention, because they rely on the date as well
+- Reminders that would be in the past
+
+Use _Edit_ to change them one by one.
 
 ## Good to know
 
-- Only larger cities are included. If you can't find yours, use another one in the same timezone
+- Not every city is included. If you can't find yours, use a larger one close to you or use your country
+- Countries with several timezones show all of them, choose one of the suggestions
 - Daylight saving time is handled for you. A reminder at 9am stays at 9am
-- **Existing reminders stay as they are.** Use _Edit_ to change their time
 - Everyone sees dates in Discord in their own local time, no matter who created the reminder
