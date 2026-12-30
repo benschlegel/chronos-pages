@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import GithubSlugger from "github-slugger";
 import { getAllEntries, getHref } from "@utils/wiki";
+import * as about from "./about.md";
 
 export type SearchItem = {
   title: string;
@@ -27,14 +28,39 @@ function toPlainText(markdown: string) {
     .trim();
 }
 
+/** Pages that aren't part of a collection */
+const OTHER_PAGES = [
+  {
+    title: about.frontmatter.title,
+    description: about.frontmatter.description,
+    href: "/about/",
+    body: about.rawContent(),
+  },
+  {
+    title: "Commands",
+    description: "A list of all commands Chronos can use.",
+    href: "/docs/commands/",
+  },
+  {
+    title: "Changelog",
+    description: "Changes and news for each version of Chronos.",
+    href: "/changelog/",
+  },
+];
+
 /** Every section is a separate result, so readers end up exactly where they want to be */
 export const GET: APIRoute = async () => {
-  const items = (await getAllEntries()).flatMap((entry): SearchItem[] => {
-    const { title, description } = entry.data;
-    const href = getHref(entry);
+  const entries = (await getAllEntries()).map(entry => ({
+    title: entry.data.title,
+    description: entry.data.description,
+    href: getHref(entry),
+    body: entry.body,
+  }));
+  const items = [...entries, ...OTHER_PAGES].flatMap((page): SearchItem[] => {
+    const { title, description, href } = page;
     const slugger = new GithubSlugger();
     // Lines starting with # are comments within code blocks
-    const body = `\n${entry.body ?? ""}`.replace(/^```[\s\S]*?^```$/gm, code =>
+    const body = `\n${page.body ?? ""}`.replace(/^```[\s\S]*?^```$/gm, code =>
       code.replace(/^#/gm, " #")
     );
     const [intro, ...sections] = body.split(/^(?=#{2,4} )/m);

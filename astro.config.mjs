@@ -7,7 +7,13 @@ import { defineConfig } from "astro/config";
 // https://astro.build/config
 export default defineConfig({
   site: "https://chronos.bschlegel.com/",
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [
+    react(),
+    mdx(),
+    sitemap({
+      filter: page => !/^\/(search|tags)\//.test(new URL(page).pathname),
+    }),
+  ],
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   vite: { plugins: [tailwindcss()] },
   markdown: {

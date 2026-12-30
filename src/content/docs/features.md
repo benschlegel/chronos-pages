@@ -1,6 +1,6 @@
 ---
 title: Features
-description: Everything Chronos can do.
+description: Everything Chronos can do, from repeating reminders and snoozing to reminders for a whole channel.
 section: Start here
 order: 3
 tags: [basics]

@@ -6,6 +6,8 @@ export const SECTIONS = ["Start here", "Guides", "Commands", "Help"] as const;
 export const postSchema = z
   .object({
     title: z.string(),
+    /** Replaces the title in search engines and tabs, for pages whose title only makes sense within the wiki */
+    metaTitle: z.string().optional(),
     description: z.string(),
     /** Position within its section */
     order: z.number().default(99),

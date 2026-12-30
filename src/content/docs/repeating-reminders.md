@@ -1,6 +1,7 @@
 ---
 title: Repeating reminders
-description: Daily, on specific days, every other week or once a year. Can be used with an end date.
+metaTitle: Repeating and recurring reminders on Discord
+description: How to set recurring reminders. Daily, on specific days, every other week or once a year, with or without an end date.
 section: Guides
 order: 3
 featured: true

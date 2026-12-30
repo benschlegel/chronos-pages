@@ -1,0 +1,102 @@
+---
+title: How to set reminders on Discord
+description: Set a reminder for yourself, a message or a whole channel. Step by step, on your computer or phone.
+section: Guides
+order: 6
+featured: true
+tags: [basics, setup]
+---
+
+import DiscordPreview from "../../components/DiscordPreview.astro";
+
+This guide covers how to use Chronos, to easily set reminders, like `/remindme water plants tomorrow at 6pm`. It requires no unnecessary date inputs and allows you to set reminders in plain English.
+
+## What do you need?
+
+| I want to…                           | Use                                                          |
+| ------------------------------------ | ------------------------------------------------------------ |
+| be reminded of anything              | [`/remindme`](#set-a-reminder-with-your-own-text)            |
+| get back to a message later          | [Remind me about this](#remind-yourself-of-a-message)        |
+| be reminded every day, week or month | [A recurring reminder](#set-a-recurring-reminder)            |
+| remind friends, a role or a channel  | [A reminder in a channel](#remind-a-channel-or-other-people) |
+| send a message at a later time       | Discord's scheduled messages, behind the plus button         |
+
+## Set your own reminders
+
+### 1. Add Chronos
+
+[Add Chronos to Discord](https://discord.com/oauth2/authorize?client_id=1585814307365462048), either to a server or to your own account. By adding it to your account, it works in every chat and you don't need to be an admin anywhere. [Getting started](/docs/getting-started/) explains the difference.
+
+### 2. Write your reminder
+
+Type [`/remindme`](/docs/commands/remindme/) in any chat, followed by what you want to be reminded of and when:
+
+<DiscordPreview
+  command="water plants tomorrow at 6pm"
+  title="⏳ water plants"
+  heading={1}
+  lines={["📅 Tomorrow at 18:00 · in 1 day 3 hours", "📬 Via DM"]}
+  buttons={[
+    { label: "✏️ Edit" },
+    { label: "✕ Cancel reminder", style: "danger" },
+    { label: "⚙️ More" },
+  ]}
+/>
+
+You see the date before you send it. `in 45 minutes`, `friday at 18:00` or `on march 25th at 10:00` work as well, see [Dates and times](/docs/dates-and-times/).
+
+### 3. Set your timezone
+
+Use [`/timezone`](/docs/commands/timezone/) with a city close to you, e.g. `/timezone vienna`. You only have to do this once, all new reminders will be set with your timezone.
+
+Once the reminder is due, you get a direct message. From there, you can [snooze it](/docs/receiving-reminders/#snooze) or press _✓ Done_.
+
+## Remind yourself of a message
+
+1. Right-click the message, or press and hold it on your phone
+2. Choose _Apps → Remind me about this_
+3. Write when you want to be reminded, e.g. `tomorrow at 9am`
+
+The reminder links back to the message, and only you can see it. You can also change the text or let it repeat, see [Remind me about this](/docs/commands/remind-me-about-this/).
+
+Discord has a simple reminder for messages in the same menu as well. With Chronos, they're in one list with all of your other reminders.
+
+## Set a recurring reminder
+
+Add _every_ to your reminder, and it repeats:
+
+- `/remindme vitamins every day at 8am`
+- `/remindme standup every weekday at 9:30 until june`
+- `/remindme pay rent on the 1st of every month`
+
+[Repeating reminders](/docs/repeating-reminders/) lists every way you can use it, how to skip a date or stop.
+
+## Remind a channel or other people
+
+Chronos has to be added to the server for this.
+
+- **In the current channel:** `/remindme standup at 9:30 send-to:This channel`
+- **In a different channel:** `/remindme game night friday at 8pm channel:#games`
+- **Mention a person or role:** `/remindme raid starts friday at 8pm mention:@Raiders`
+
+Others can press _Remind me as well_ below your reminder to join it. Admins can choose [a channel for all reminders](/docs/server-admins/#send-all-reminders-to-one-channel) and [who can mention roles](/docs/server-admins/#who-can-mention-roles).
+
+## Set a reminder on your phone
+
+It works the same in the Discord app: type `/remindme` in the text field and choose the command from the list. For a message, press and hold it instead of right-clicking.
+
+The fastest way is to send Chronos a direct message like `buy milk in 2 hours`. No command needed.
+
+## Common questions
+
+### Why doesn't `/remindme` show up?
+
+It's part of Chronos, not of Discord. Add the bot first, then restart Discord if the command is still missing. [Troubleshooting](/docs/troubleshooting/#the-commands-dont-show-up) has more solutions.
+
+### Can others see my reminder?
+
+In a server with Chronos, others can see the confirmation. Set `private` to _True_ to hide it, or send Chronos a direct message.
+
+### How do I see or cancel my reminders?
+
+[`/list-reminders`](/docs/commands/list-reminders/) shows all of them, with buttons to edit, skip or cancel each one.

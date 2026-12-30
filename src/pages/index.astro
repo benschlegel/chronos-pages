@@ -30,13 +30,27 @@ const features = [
     text: "Via direct message, or in a channel with friends.",
   },
 ];
+
+/** Tells search engines the name of the website, instead of only the domain */
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE.title,
+  alternateName: [`${SITE.title} for Discord`, `${SITE.title} reminder bot`],
+  url: SITE.website,
+};
 ---
 
-<Layout>
+<Layout description="Free reminder bot for Discord that understands plain English. Write “water plants tomorrow at 6pm” to set one-time or repeating reminders in any server or DM.">
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData)}
+  />
   <main id="main-content" class="page-width">
     <section id="hero">
       <div>
-        <h1>Easy reminders</h1>
+        <h1>Easy reminders for Discord</h1>
         <p>{SITE.desc}</p>
         <div class="buttons">
           <LinkButton href={INSTALL_URL} primary>
@@ -163,7 +177,7 @@ const features = [
 
   .docs {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     gap: 1rem;
   }
   .commands {

@@ -1,5 +1,6 @@
 ---
 title: For server admins
+metaTitle: Set up reminders in your Discord server
 description: Permissions, a channel for reminders, who can mention roles and how to cancel reminders of others.
 section: Guides
 order: 4

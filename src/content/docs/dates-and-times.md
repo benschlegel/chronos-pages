@@ -1,5 +1,6 @@
 ---
 title: Dates and times
+metaTitle: Dates and times for Discord reminders
 description: Every way you can tell Chronos when to remind you and how it's understood.
 section: Guides
 order: 1

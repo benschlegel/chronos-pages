@@ -24,4 +24,5 @@ const entries = getPostsByTag(await getAllEntries(), tag);
   pageDesc={`All pages about "${tag}".`}
   parents={[{ name: "Tags", href: "/tags/" }]}
   groups={[{ entries }]}
+  noIndex
 />

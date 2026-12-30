@@ -18,7 +18,7 @@ export interface Props {
 }
 
 const { post, siblings, parents, activeNav } = Astro.props;
-const { title, author, description, pubDatetime, tags } = post.data;
+const { title, metaTitle, author, description, pubDatetime, tags } = post.data;
 const { Content, headings } = await render(post);
 
 const index = siblings.findIndex(
@@ -41,6 +41,7 @@ const pagination = [
 
 <Main
   pageTitle={title}
+  metaTitle={metaTitle ?? (title.startsWith("/") ? `${title} command` : title)}
   pageDesc={description}
   author={author}
   ogImage={`/og${getHref(post).slice(0, -1)}.png`}

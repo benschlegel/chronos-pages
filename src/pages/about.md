@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/AboutLayout.astro
 title: About
+description: Who makes Chronos, the open source reminder bot for Discord, and how to get in touch.
 ---
 
 Chronos is a Discord bot for reminders. It was born from the need for an easy way to set reminders, which shouldn't require date pickers, forms or special syntax that slow you down and distract from your reminder.

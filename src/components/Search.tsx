@@ -13,6 +13,10 @@ const MAX_RESULTS = 12;
 const SNIPPET_LENGTH = 160;
 const EXAMPLES = ["timezone", "every weekday", "snooze", "permissions"];
 
+/** Only for the page itself, not its sections. Commands are also found without the slash */
+const getPageTitles = ({ title, heading }: SearchItem) =>
+  heading ? [] : [title, title.replace(/^\//, "")];
+
 /** Part of the text around the first word that was searched for */
 function getSnippet(text: string, words: string[]) {
   const lower = text.toLowerCase();
@@ -65,8 +69,14 @@ export default function Search() {
     () =>
       new Fuse(items ?? [], {
         keys: [
-          { name: "title", weight: 3 },
+          { name: "title", weight: 3, getFn: getPageTitles },
           { name: "heading", weight: 3 },
+          // Sections still match the title of their page, but are listed below it
+          {
+            name: "page",
+            weight: 0.5,
+            getFn: ({ title, heading }) => (heading ? title : ""),
+          },
           { name: "text", weight: 1 },
         ],
         ignoreLocation: true,

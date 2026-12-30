@@ -7,7 +7,7 @@ import { getAllEntries } from "@utils/wiki";
 const tags = getUniqueTags(await getAllEntries());
 ---
 
-<Main pageTitle="Tags" pageDesc="Find pages by topic.">
+<Main pageTitle="Tags" pageDesc="Find pages by topic." noIndex>
   <ul class="flex flex-wrap gap-3">
     {tags.map(tag => (
       <Tag name={tag} />

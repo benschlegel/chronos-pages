@@ -1,5 +1,6 @@
 ---
 title: Self-hosting
+metaTitle: Self-host a Discord reminder bot
 description: Run your own Chronos bot using Docker or Bun.
 section: Help
 order: 2

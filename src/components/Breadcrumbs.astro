@@ -6,11 +6,26 @@ export interface Props {
 }
 
 const { parents = [], current } = Astro.props;
+const links = [{ name: "Home", href: "/" }, ...parents];
+
+/** Search engines display the breadcrumbs instead of the url */
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [...links, { name: current, href: Astro.url.pathname }].map(
+    ({ name, href }, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: new URL(href, Astro.site),
+    })
+  ),
+};
 ---
 
 <nav aria-label="Breadcrumb">
   <ol>
-    {[{ name: "Home", href: "/" }, ...parents].map(({ name, href }) => (
+    {links.map(({ name, href }) => (
       <li>
         <a href={href}>{name}</a>
       </li>
@@ -18,7 +33,11 @@ const { parents = [], current } = Astro.props;
     <li aria-current="page">{current}</li>
   </ol>
 </nav>
-
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(structuredData)}
+/>
 <style>
   nav {
     margin-bottom: 0.75rem;
