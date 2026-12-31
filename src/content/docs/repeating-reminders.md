@@ -76,6 +76,7 @@ You're on vacation next week? Open the reminder using [`/list-reminders`](/docs/
 - Press _🔁 Edit or stop repeating_ below any repeating reminder you receive, or open it in [`/list-reminders`](/docs/commands/list-reminders/)
 - **To change it**, press _Edit_. An empty _Repeat?_ field turns it into a one-time reminder
 - **To stop it**, press _Cancel reminder_
+- **Mentioned by somebody else?** Press _🔕 Stop mentioning me_ below the reminder. Reminders continue for everyone else
 
 Snoozing only affects the current reminder. The next one is sent at its usual time.
 
