@@ -35,17 +35,14 @@
     reflect();
   }
 
-  /** Keyframes of a circle sector that opens clockwise, starting at the top.
-   * Positions are relative to the given part of the transition */
-  function getSweep(part) {
+  /** Keyframes of a circle sector that opens clockwise, starting at the top */
+  function getSweep() {
     // Scrollbars and the address bar on phones are part of the animated area, but not of the page.
     // So the center is taken from where the browser has put the hand.
     const hand = getComputedStyle(root, "::view-transition-group(theme-hand)");
-    const group = getComputedStyle(root, `::view-transition-group(${part})`);
     const { e, f } = new DOMMatrix(hand.transform);
-    const offset = new DOMMatrix(group.transform);
-    const x = e - offset.e + parseFloat(hand.width) / 2;
-    const y = f - offset.f + parseFloat(hand.height) / 2;
+    const x = e + parseFloat(hand.width) / 2;
+    const y = f + parseFloat(hand.height) / 2;
     const radius = Math.hypot(innerWidth, innerHeight) * 0.75;
     const steps = 32;
     const corners = 12;
@@ -58,6 +55,9 @@
       return `polygon(${x}px ${y}px, ${points.join(", ")})`;
     });
   }
+  function pinHeader() {
+    root.style.setProperty("--header-top", `${Math.max(0, scrollY)}px`);
+  }
 
   let latest;
   function toggleWithClock() {
@@ -69,6 +69,8 @@
 
     const hand = document.createElement("div");
     hand.className = "theme-hand";
+    pinHeader();
+    addEventListener("scroll", pinHeader);
     root.dataset.themeSwitch = "";
     const transition = document.startViewTransition(() => {
       document.querySelector(".theme-hand")?.remove();
@@ -80,14 +82,10 @@
     const timing = { duration: 850, easing: "cubic-bezier(0.6, 0, 0.3, 1)" };
     transition.ready.then(
       () => {
-        // On iOS, the header is a separate part, see base.css
-        const isIOS = CSS.supports("-webkit-touch-callout", "none");
-        for (const part of isIOS ? ["root", "site-header"] : ["root"]) {
-          root.animate(
-            { clipPath: getSweep(part) },
-            { ...timing, pseudoElement: `::view-transition-new(${part})` }
-          );
-        }
+        root.animate(
+          { clipPath: getSweep() },
+          { ...timing, pseudoElement: "::view-transition-new(root)" }
+        );
         const pseudoElement = "::view-transition-new(theme-hand)";
         root.animate(
           { rotate: ["0deg", "360deg"] },
@@ -102,7 +100,9 @@
     );
     transition.finished.finally(() => {
       hand.remove();
-      if (latest === transition) delete root.dataset.themeSwitch;
+      if (latest !== transition) return;
+      delete root.dataset.themeSwitch;
+      removeEventListener("scroll", pinHeader);
     });
   }
 

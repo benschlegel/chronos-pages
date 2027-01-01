@@ -94,6 +94,11 @@ const links = [
     z-index: 20;
     top: 0;
   }
+  /* Looks the same, see pinHeader in toggle-theme.js */
+  :global([data-theme-switch]) header {
+    position: relative;
+    top: var(--header-top);
+  }
   /* Has the name for view transitions, see base.css */
   .site-header {
     position: relative;

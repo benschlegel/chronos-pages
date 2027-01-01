@@ -200,22 +200,11 @@ html:not([data-theme-switch]) {
 
 /* ===== Changing the theme =====
    A clock hand does one full turn and reveals the new theme, see toggle-theme.js */
-@supports (-webkit-touch-callout: none) {
-  [data-theme-switch] .site-header {
-    view-transition-name: site-header;
-  }
-}
-[data-theme-switch]::view-transition-old(root),
-[data-theme-switch]::view-transition-old(site-header) {
-  display: block;
+[data-theme-switch]::view-transition-old(root) {
   z-index: -1;
   animation: none;
 }
-::view-transition-group(theme-hand) {
-  z-index: 2;
-}
 [data-theme-switch]::view-transition-new(root),
-[data-theme-switch]::view-transition-new(site-header),
 [data-theme-switch]::view-transition-new(theme-hand) {
   animation: none;
   mix-blend-mode: normal;
