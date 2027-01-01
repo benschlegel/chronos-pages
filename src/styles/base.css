@@ -177,6 +177,7 @@
 ::view-transition-new(root) {
   animation-duration: 140ms;
 }
+/* Not the sticky element itself, Safari on phones would leave it out once the page is scrolled */
 html:not([data-theme-switch]) {
   .site-header {
     view-transition-name: site-header;
@@ -199,11 +200,22 @@ html:not([data-theme-switch]) {
 
 /* ===== Changing the theme =====
    A clock hand does one full turn and reveals the new theme, see toggle-theme.js */
-[data-theme-switch]::view-transition-old(root) {
+@supports (-webkit-touch-callout: none) {
+  [data-theme-switch] .site-header {
+    view-transition-name: site-header;
+  }
+}
+[data-theme-switch]::view-transition-old(root),
+[data-theme-switch]::view-transition-old(site-header) {
+  display: block;
   z-index: -1;
   animation: none;
 }
+::view-transition-group(theme-hand) {
+  z-index: 2;
+}
 [data-theme-switch]::view-transition-new(root),
+[data-theme-switch]::view-transition-new(site-header),
 [data-theme-switch]::view-transition-new(theme-hand) {
   animation: none;
   mix-blend-mode: normal;
